@@ -6,14 +6,6 @@
     src: url('../assets/fonts/Inter-roman.var-latin.woff2') format('woff2');
 }
 
-@font-face {
-    font-family: 'JetBrains Mono';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 500;
-    src: url('../assets/fonts/JetBrainsMono-Medium.woff2') format('woff2');
-}
-
 :root {
     --ink: #1a1a1a;
     --paper: #ffffff;
@@ -27,7 +19,7 @@
     --mustard: #f5f09d;
 
     --font-sans: 'Inter var', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
     --shadow: 5px 5px 0 var(--ink);
     --radius: 18px;
