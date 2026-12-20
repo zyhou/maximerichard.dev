@@ -5,5 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
     site: 'https://maximerichard.dev',
+    prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
     integrations: [react(), mdx(), sitemap()],
 });
