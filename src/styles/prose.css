@@ -1,0 +1,131 @@
+.prose {
+    max-width: 68ch;
+}
+
+.prose > * + * {
+    margin-top: 1.3em;
+}
+
+.prose > h2:first-child {
+    margin-top: 0;
+}
+
+.prose h2 {
+    margin-top: 2em;
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.prose h2 {
+    background: linear-gradient(transparent 62%, var(--mustard) 62%, var(--mustard) 94%, transparent 94%);
+    width: fit-content;
+}
+
+.prose h3 {
+    margin-top: 1.8em;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.prose a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--plum);
+    transition: background 0.15s ease;
+}
+
+.prose a:hover {
+    background: var(--plum);
+    text-decoration-color: var(--ink);
+}
+
+.prose ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.prose li {
+    position: relative;
+    padding-left: 1.6em;
+}
+
+.prose li + li {
+    margin-top: 0.55em;
+}
+
+.prose li::before {
+    content: '';
+    position: absolute;
+    left: 0.15em;
+    top: 0.62em;
+    width: 0.62em;
+    height: 0.62em;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--mint);
+}
+
+.prose blockquote {
+    margin-inline: 0;
+    padding: 16px 22px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--mustard);
+    box-shadow: var(--shadow);
+    transform: rotate(-0.6deg);
+    font-weight: 500;
+}
+
+.prose blockquote > * + * {
+    margin-top: 0.6em;
+}
+
+.prose code {
+    padding: 0.1em 0.4em;
+    border-radius: 6px;
+    background: var(--grey-100);
+    font: 500 0.88em var(--font-mono);
+}
+
+.prose img {
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.prose abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.prose small {
+    color: var(--grey-700);
+}
+
+.prose .photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.prose .photos figure {
+    margin: 0;
+    max-width: 220px;
+}
+
+.prose .photos figcaption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--grey-700);
+}
+
+.prose .photos img {
+    background: var(--plum);
+}

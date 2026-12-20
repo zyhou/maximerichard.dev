@@ -1,0 +1,242 @@
+---
+import { getImage } from 'astro:assets';
+import avatar from '../assets/images/MAX_DARK_200.png';
+import '../styles/global.css';
+import { site, nav } from '../site';
+import Icons from '../components/Icons.astro';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.author}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL((await getImage({ src: avatar })).src, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#1a1a1a" />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:site" content="@rmaximedev" />
+    </head>
+    <body>
+        <a class="skip" href="#contenu">
+            Aller au contenu
+        </a>
+        <header class="top">
+            <div class="wrap top__in">
+                <a href="/" class="brand">
+                    <img src={avatar.src} width="44" height="44" alt="" class="brand__img" />
+                    <span>
+                        Maxime
+                        <br />
+                        Richard
+                    </span>
+                </a>
+                <nav aria-label="Navigation principale">
+                    <ul>
+                        {nav.map((item) => (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    aria-current={
+                                        item.href.replace(/\/$/, '') === path || (item.href === '/' && path === '/')
+                                            ? 'page'
+                                            : undefined
+                                    }
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main id="contenu">
+            <slot />
+        </main>
+        <footer class="foot">
+            <div class="wrap foot__in">
+                <p class="foot__big" aria-hidden="true">
+                    Salut.
+                </p>
+                <div class="foot__row">
+                    <p>
+                        © {year} {site.author}
+                    </p>
+                    <ul class="foot__social">
+                        <li>
+                            <a href={site.twitter} rel="me noopener noreferrer" aria-label="Twitter">
+                                <Icons name="twitter" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href={site.twitch} rel="me noopener noreferrer" aria-label="Twitch">
+                                <Icons name="twitch" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href={site.linkedin} rel="me noopener noreferrer" aria-label="LinkedIn">
+                                <Icons name="linkedin" />
+                            </a>
+                        </li>
+                        <li>
+                            <a href={site.github} rel="me noopener noreferrer" aria-label="GitHub">
+                                <Icons name="github" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
+
+<style is:global>
+    .top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+        border-bottom: 3px solid var(--ink);
+    }
+
+    .top__in {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 24px;
+        padding-block: 10px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 900;
+        font-size: 0.95rem;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+    }
+
+    .brand__img {
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--plum);
+    }
+
+    .top ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .top nav a {
+        display: block;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+    }
+
+    .top nav a:hover {
+        background: var(--mustard);
+    }
+
+    .top nav a[aria-current='page'] {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .foot {
+        margin-top: clamp(64px, 9vw, 120px);
+        background: var(--ink);
+        color: var(--paper);
+        overflow: hidden;
+    }
+
+    .foot__big {
+        margin: 0 0 -0.12em;
+        font-weight: 900;
+        font-size: clamp(5rem, 24vw, 19rem);
+        line-height: 0.85;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        color: #3d3d3d;
+        user-select: none;
+    }
+
+    .foot__in {
+        padding-top: 40px;
+    }
+
+    .foot__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 20px 28px;
+        border-top: 2px solid #3d3d3d;
+    }
+
+    .foot__row p {
+        margin: 0;
+    }
+
+    .foot__social {
+        display: flex;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .foot__social a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .foot__social a:hover {
+        background: var(--mint);
+        color: var(--ink);
+    }
+
+    .foot :focus-visible {
+        outline-color: var(--mint);
+    }
+</style>
