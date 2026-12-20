@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
+import ProseImage from '../components/ProseImage.astro';
 
 export async function getStaticPaths() {
     const pages = await getCollection('pages');
@@ -12,5 +13,5 @@ const { Content } = await render(page);
 ---
 
 <Page title={page.data.title} description={page.data.description} tint={page.data.tint}>
-    <Content />
+    <Content components={{ img: ProseImage }} />
 </Page>

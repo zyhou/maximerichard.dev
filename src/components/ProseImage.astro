@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+
+/** Dans MDX, `<img>` reçoit les métadonnées brutes de l'image : on les passe à `<Image>` avec un `sizes` adapté à la colonne de texte (~700px). */
+const { src, alt = '' } = Astro.props;
+---
+
+<Image src={src} alt={alt} widths={[480, 720, 960, 1400]} sizes="(min-width: 780px) 700px, 92vw" />
