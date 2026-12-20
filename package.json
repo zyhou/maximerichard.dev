@@ -1,0 +1,31 @@
+{
+    "name": "maximerichard-dev",
+    "private": true,
+    "description": "Site personnel de Maxime Richard",
+    "type": "module",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "check": "astro check",
+        "lint": "oxlint",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
+    },
+    "dependencies": {
+        "@astrojs/mdx": "^8.2.0",
+        "@astrojs/react": "^7.1.10",
+        "@astrojs/sitemap": "^3.7.8",
+        "astro": "^7.5.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    },
+    "devDependencies": {
+        "@astrojs/check": "^0.9.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "oxfmt": "^0.83.0",
+        "oxlint": "^1.98.0",
+        "typescript": "^7.1.2"
+    }
+}
