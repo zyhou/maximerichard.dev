@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import avatar from '../assets/images/MAX_DARK_200.png';
 import '../styles/global.css';
 import { site, nav } from '../site';
@@ -8,14 +7,40 @@ import Icons from '../components/Icons.astro';
 interface Props {
     title?: string;
     description?: string;
+    noindex?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.author}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL((await getImage({ src: avatar })).src, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const year = new Date().getFullYear();
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': `${Astro.site}#website`,
+            url: Astro.site,
+            name: site.author,
+            inLanguage: 'fr-FR',
+            author: { '@id': `${Astro.site}#person` },
+        },
+        {
+            '@type': 'Person',
+            '@id': `${Astro.site}#person`,
+            name: site.author,
+            alternateName: 'zyhou',
+            url: Astro.site,
+            image: ogImage,
+            jobTitle: 'Développeur full stack',
+            worksFor: { '@type': 'Organization', name: 'Tint', url: 'https://www.tint.ai/' },
+            address: { '@type': 'PostalAddress', addressLocality: 'Nancy', addressCountry: 'FR' },
+            sameAs: [site.twitter, site.github, site.linkedin, site.twitch],
+        },
+    ],
+};
 ---
 
 <!doctype html>
@@ -26,16 +51,30 @@ const year = new Date().getFullYear();
         <title>{fullTitle}</title>
         <meta name="description" content={description} />
         <meta name="theme-color" content="#1a1a1a" />
+        <meta name="author" content={site.author} />
+        <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
         <link rel="canonical" href={canonical} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.author} />
         <meta property="og:locale" content="fr_FR" />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Maxime Richard, développeur full stack" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@rmaximedev" />
+        <meta name="twitter:creator" content="@rmaximedev" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     </head>
     <body>
         <a class="skip" href="#contenu">
