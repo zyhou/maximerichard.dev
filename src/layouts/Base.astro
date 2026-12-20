@@ -1,5 +1,6 @@
 ---
 import avatar from '../assets/images/MAX_DARK_200.png';
+import interUrl from '../assets/fonts/Inter-roman.var-latin.woff2?url';
 import '../styles/global.css';
 import { site, nav } from '../site';
 import Icons from '../components/Icons.astro';
@@ -54,6 +55,7 @@ const jsonLd = {
         <meta name="author" content={site.author} />
         <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
         <link rel="canonical" href={canonical} />
+        <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
