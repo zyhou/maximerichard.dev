@@ -1,0 +1,56 @@
+---
+title: Infos
+tint: mustard
+description: Informations, photos et biographie sur Maxime Richard
+---
+
+import { Image } from 'astro:assets';
+import croppedPhoto from '../../assets/images/MAX_BLANK_200.png';
+import uncroppedPhoto from '../../assets/images/MAX_DARK_200.png';
+import croppedPhotoFull from '../../assets/images/MAX_BLANK.png';
+import uncroppedPhotoFull from '../../assets/images/MAX_DARK.png';
+
+## Photos
+
+> Clic droit pour enregistrer celle que vous voulez
+
+<div class="photos">
+    <figure>
+        <Image alt="Photo transparente de Maxime Richard" src={croppedPhoto} width={200} />
+        <figcaption>
+            Photo{' '}
+            <a href={croppedPhotoFull.src} rel="nofollow noopener noreferrer" target="_blank">
+                originale
+            </a>{' '}
+            transparente de Maxime
+        </figcaption>
+    </figure>
+    <figure>
+        <Image alt="Photo foncée de Maxime Richard" src={uncroppedPhoto} width={200} />
+        <figcaption>
+            Photo{' '}
+            <a href={uncroppedPhotoFull.src} rel="nofollow noopener noreferrer" target="_blank">
+                originale
+            </a>{' '}
+            foncée de Maxime
+        </figcaption>
+    </figure>
+</div>
+
+## Biographie
+
+### Présentation complète (1ère pers)
+
+Je m'appelle Maxime Richard, je suis développeur full stack chez [Tint](https://www.tint.ai/). Passionné par [l'open source](https://github.com/zyhou/), la personnalisation de Linux et les claviers mécaniques, je suis spécialisé dans la création rapide d'applications web. Aujourd'hui, je gère le [Meetup Apéro Web](https://aperowebnancy.netlify.app/) à Nancy. Habitué des bars nancéiens, j'adore parler de javascript et React autour d'une IPA.
+
+### Présentation complète (3ère pers)
+
+Maxime Richard est développeur full stack chez [Tint](https://www.tint.ai/). Passionné par [l'open source](https://github.com/zyhou/), la personnalisation de Linux et les claviers mécaniques, il est spécialisé dans la création rapide d'applications web. Aujourd'hui, Maxime gère le [Meetup Apéro Web](https://aperowebnancy.netlify.app/) à Nancy. Habitué des bars nancéiens, il adore parler de javascript et React autour d'une IPA.
+
+### Présentation courte (1ère pers)
+
+Je m'appelle Maxime Richard, je suis développeur full stack chez [Tint](https://www.tint.ai/). Passionné par [l'open source](https://github.com/zyhou/), la personnalisation de Linux et les claviers mécaniques, je suis spécialisé dans la création rapide d'applications web.
+
+### Présentation courte (3ère pers)
+
+Maxime Richard est développeur full stack chez [Tint](https://www.tint.ai/). Passionné par [l'open source](https://github.com/zyhou/), la personnalisation de Linux et les claviers mécaniques, il est spécialisé dans la création rapide d'applications web.

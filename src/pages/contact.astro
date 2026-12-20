@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import CopyEmail from '../components/CopyEmail';
+import { site } from '../site';
+---
+
+<Page
+    title="Contact"
+    description="Proposez une offre à Maxime Richard, posez une question, soumettez une issue ou donnez votre avis"
+    tint="plum"
+>
+    <p>
+        Merci à vous d'avoir pris le temps de lire mon contenu, j'espère qu'il vous sera utile ! J'adore partager ma
+        passion, c'est toujours un plaisir d'échanger !
+    </p>
+    <p>
+        Si vous avez des commentaires sur le site ou sur un article, n'hésitez pas à
+        <a href={site.twitter}>me tweeter, m'envoyer un dm</a> ou ouvrir
+        <a href="https://github.com/zyhou/maximerichard.dev/">une issue sur Github</a> !
+    </p>
+    <p>
+        Vous souhaitez que je prenne la parole lors de votre événement, m'inviter sur votre podcast ou que j'écrive un
+        article sur votre blog ?
+    </p>
+    <p>
+        <strong>Envoyez-moi un message ! Je vous répondrai le plus rapidement possible.</strong>
+    </p>
+    <CopyEmail email={site.email} client:visible />
+</Page>
+
+<style is:global>
+    .copy-email {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .copy-email .btn {
+        text-transform: none;
+        font-size: 1rem;
+    }
+</style>
