@@ -8,22 +8,42 @@
         <rect x="70" y="120" width="260" height="240" rx="46" fill="#1a1a1a"></rect>
         <rect x="62" y="104" width="260" height="236" rx="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="8"></rect>
         <rect x="96" y="132" width="192" height="150" rx="30" fill="#ebdcff"></rect>
-        <ellipse cx="132" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
-        <ellipse cx="252" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
-        <g class="mascot__eyes" stroke="#1a1a1a" stroke-width="7">
-            <ellipse cx="150" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
-            <ellipse cx="234" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
-            <circle cx="156" cy="200" r="10" fill="#1a1a1a" stroke="none"></circle>
-            <circle cx="240" cy="200" r="10" fill="#1a1a1a" stroke="none"></circle>
+        <g class="mascot__face">
+            <ellipse cx="132" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
+            <ellipse cx="252" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
+            <g class="mascot__eyes" stroke="#1a1a1a" stroke-width="7">
+                <ellipse cx="150" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
+                <ellipse cx="234" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
+                <circle
+                    class="mascot__pupil"
+                    data-cx="150"
+                    data-cy="196"
+                    cx="150"
+                    cy="196"
+                    r="10"
+                    fill="#1a1a1a"
+                    stroke="none"
+                ></circle>
+                <circle
+                    class="mascot__pupil"
+                    data-cx="234"
+                    data-cy="196"
+                    cx="234"
+                    cy="196"
+                    r="10"
+                    fill="#1a1a1a"
+                    stroke="none"
+                ></circle>
+            </g>
+            <path
+                d="M156 246 Q192 282 228 246 Z"
+                fill="#1a1a1a"
+                stroke="#1a1a1a"
+                stroke-width="7"
+                stroke-linejoin="round"
+            ></path>
+            <path d="M172 250 Q192 262 212 250" stroke="#fff" stroke-width="6" stroke-linecap="round"></path>
         </g>
-        <path
-            d="M156 246 Q192 282 228 246 Z"
-            fill="#1a1a1a"
-            stroke="#1a1a1a"
-            stroke-width="7"
-            stroke-linejoin="round"
-        ></path>
-        <path d="M172 250 Q192 262 212 250" stroke="#fff" stroke-width="6" stroke-linecap="round"></path>
         <text
             x="192"
             y="322"
@@ -73,6 +93,57 @@
     </g>
 </svg>
 
+<script>
+    /** Les pupilles suivent le pointeur et le visage glisse un peu dans la même direction. Ignoré avec prefers-reduced-motion. */
+    const svg = document.querySelector<SVGSVGElement>('.mascot');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (svg && !reduced) {
+        const pupils = [...svg.querySelectorAll<SVGCircleElement>('.mascot__pupil')];
+        const face = svg.querySelector<SVGGElement>('.mascot__face');
+        const FACE_CENTER = { x: 192, y: 200 };
+        let frame = 0;
+
+        const aim = (
+            el: SVGElement,
+            from: { x: number; y: number },
+            pointer: { x: number; y: number },
+            reach: number[],
+        ) => {
+            const dx = pointer.x - from.x;
+            const dy = pointer.y - from.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const strength = Math.min(dist / 280, 1);
+            el.style.transform = `translate(${(dx / dist) * strength * reach[0]}px, ${(dy / dist) * strength * reach[1]}px)`;
+        };
+
+        const look = (pointer: { x: number; y: number }) => {
+            const box = svg.getBoundingClientRect();
+            const scale = box.width / 420;
+            const at = (x: number, y: number) => ({ x: box.left + x * scale, y: box.top + y * scale });
+            pupils.forEach((pupil) => {
+                aim(pupil, at(Number(pupil.dataset.cx), Number(pupil.dataset.cy)), pointer, [9, 13]);
+            });
+            if (face) aim(face, at(FACE_CENTER.x, FACE_CENTER.y), pointer, [5, 5]);
+        };
+
+        window.addEventListener(
+            'pointermove',
+            (event) => {
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => look({ x: event.clientX, y: event.clientY }));
+            },
+            { passive: true },
+        );
+
+        document.documentElement.addEventListener('pointerleave', () => {
+            [...pupils, face].forEach((el) => {
+                if (el) el.style.transform = '';
+            });
+        });
+    }
+</script>
+
 <style>
     .mascot {
         width: 100%;
@@ -81,6 +152,11 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
+        .mascot__pupil,
+        .mascot__face {
+            transition: transform 0.12s ease-out;
+        }
+
         .mascot__body {
             animation: bob 3.6s ease-in-out infinite;
         }
