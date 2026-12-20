@@ -1,0 +1,121 @@
+---
+/** Personnage original : une touche de clavier mécanique qui salue. Dessiné en SVG, aucun emprunt. */
+---
+
+<svg class="mascot" viewBox="0 0 420 420" role="img" aria-label="Une touche de clavier souriante qui salue" fill="none">
+    <ellipse cx="205" cy="392" rx="120" ry="14" fill="#e8e8e8"></ellipse>
+    <g class="mascot__body">
+        <rect x="70" y="120" width="260" height="240" rx="46" fill="#1a1a1a"></rect>
+        <rect x="62" y="104" width="260" height="236" rx="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="8"></rect>
+        <rect x="96" y="132" width="192" height="150" rx="30" fill="#ebdcff"></rect>
+        <ellipse cx="132" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
+        <ellipse cx="252" cy="236" rx="16" ry="12" fill="#fcdcc2"></ellipse>
+        <g class="mascot__eyes" stroke="#1a1a1a" stroke-width="7">
+            <ellipse cx="150" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
+            <ellipse cx="234" cy="196" rx="24" ry="28" fill="#fff"></ellipse>
+            <circle cx="156" cy="200" r="10" fill="#1a1a1a" stroke="none"></circle>
+            <circle cx="240" cy="200" r="10" fill="#1a1a1a" stroke="none"></circle>
+        </g>
+        <path
+            d="M156 246 Q192 282 228 246 Z"
+            fill="#1a1a1a"
+            stroke="#1a1a1a"
+            stroke-width="7"
+            stroke-linejoin="round"
+        ></path>
+        <path d="M172 250 Q192 262 212 250" stroke="#fff" stroke-width="6" stroke-linecap="round"></path>
+        <text
+            x="192"
+            y="322"
+            text-anchor="middle"
+            font-family="ui-monospace, Menlo, monospace"
+            font-weight="700"
+            font-size="30"
+            fill="#1a1a1a"
+            opacity=".55"
+        >
+            ⌘ ⏎
+        </text>
+    </g>
+    <g class="mascot__arm">
+        <path d="M318 230 Q372 230 366 150" stroke="#1a1a1a" stroke-width="22" stroke-linecap="round"></path>
+        <path d="M318 230 Q372 230 366 150" stroke="#dec7ff" stroke-width="10" stroke-linecap="round"></path>
+        <circle cx="366" cy="138" r="26" fill="#c3f7f3" stroke="#1a1a1a" stroke-width="8"></circle>
+    </g>
+    <path
+        d="M300 40l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"
+        fill="#fcdcc2"
+        stroke="#1a1a1a"
+        stroke-width="6"
+        stroke-linejoin="round"
+        transform="translate(-60 -4)"
+    ></path>
+    <path
+        d="M330 80q15-16 30 0t30 0"
+        stroke="#1a1a1a"
+        stroke-width="6"
+        stroke-linecap="round"
+        transform="translate(-20 -20)"
+    ></path>
+    <rect
+        x="14"
+        y="270"
+        width="96"
+        height="76"
+        rx="8"
+        fill="#f5f09d"
+        stroke="#1a1a1a"
+        stroke-width="7"
+        transform="rotate(-8 62 308)"
+    ></rect>
+    <g stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" transform="rotate(-8 62 308)">
+        <path d="M32 292h56M32 308h56M32 324h34"></path>
+    </g>
+</svg>
+
+<style>
+    .mascot {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mascot__body {
+            animation: bob 3.6s ease-in-out infinite;
+        }
+
+        .mascot__arm {
+            transform-origin: 318px 230px;
+            animation: wave 2.4s ease-in-out infinite;
+        }
+
+        .mascot__eyes {
+            transform-origin: 192px 196px;
+            animation: blink 5s infinite;
+        }
+    }
+
+    @keyframes bob {
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+
+    @keyframes wave {
+        50% {
+            transform: rotate(-9deg);
+        }
+    }
+
+    @keyframes blink {
+        0%,
+        94%,
+        100% {
+            transform: scaleY(1);
+        }
+        97% {
+            transform: scaleY(0.1);
+        }
+    }
+</style>

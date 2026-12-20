@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Erreur 404">
+    <section class="wrap lost">
+        <h1 class="display display--xl">
+            Oups<span class="hl hl--plum">404</span>
+        </h1>
+        <p>
+            Désolé - peut-être une faute de frappe dans l'URL, ou peut-être que cette page a été déplacée ? Quoi qu'il
+            en soit, profitez de cette belle page d'erreur que j'ai faite pour vous.
+        </p>
+        <a class="btn" href="/">
+            Retourner à l'accueil →
+        </a>
+    </section>
+</Base>
+
+<style>
+    .lost {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding-block: clamp(48px, 8vw, 110px) 0;
+    }
+
+    .lost h1 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.2em;
+    }
+
+    .lost p {
+        max-width: 56ch;
+        margin: 0;
+        font-size: 1.15rem;
+    }
+</style>

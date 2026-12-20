@@ -1,0 +1,552 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Icons from '../components/Icons.astro';
+import { site } from '../site';
+import desk from '../assets/images/desk_me.jpg';
+import aperoWeb from '../assets/images/apero_web_logo.png';
+import lorraineTechHub from '../assets/images/lorraine_tech_hub.png';
+import gremlins from '../assets/images/gremlins.png';
+
+const projects = [
+    {
+        title: 'Apéro Web Nancy',
+        image: aperoWeb,
+        link: 'https://aperowebnancy.netlify.app/',
+        linkText: 'Voir le site web',
+        tint: 'var(--plum)',
+        tilt: '-1.2deg',
+        description:
+            "Je gère le Meetup, une fois par mois environ 40 développeurs se retrouvent pour parler technique autour d'une bière.",
+    },
+    {
+        title: 'Lorraine Tech Hub',
+        image: lorraineTechHub,
+        link: 'https://discord.gg/Q8X8Bxq',
+        linkText: 'Rejoindre le Discord',
+        tint: 'var(--mint)',
+        tilt: '1deg',
+        description:
+            "J'ai créé et j'anime un Discord communautaire qui rassemble les développeurs de Lorraine, c'est un endroit d'échanges et de partage.",
+    },
+    {
+        title: 'Gremlins.js',
+        image: gremlins,
+        link: 'https://github.com/marmelab/gremlins.js',
+        linkText: 'Voir sur GitHub',
+        tint: 'var(--peach)',
+        tilt: '-0.8deg',
+        description:
+            'Librairie de monkey testing pour vérifier la robustesse des applications web en libérant une horde de gremlins.',
+    },
+];
+
+const ticker = ['Développeur full stack', 'Open source', 'Claviers mécaniques', 'Linux', 'Apéro Web', 'React', 'IPA'];
+---
+
+<Base>
+    <section class="hero">
+        <div class="wrap hero__in">
+            <div class="hero__text">
+                <p class="hero__tag">
+                    <span class="pill">Nancy · télétravail</span>
+                    <a class="hero__more" href="/apropos/">
+                        Salut, moi c'est Maxime
+                    </a>
+                </p>
+                <h1 class="display display--xl">
+                    Développeur
+                    <br />
+                    <span class="hl">full stack.</span>
+                </h1>
+                <p class="hero__lead">
+                    Je travaille chez{' '}
+                    <a href="https://www.tint.ai/" rel="nofollow noopener noreferrer">
+                        Tint
+                    </a>{' '}
+                    en télétravail. J'aime{' '}
+                    <a href={site.github} rel="nofollow noopener noreferrer">
+                        l'open source
+                    </a>
+                    , utiliser des claviers mécaniques et <a href="/setup/">personnaliser Linux</a>.
+                </p>
+                <p class="hero__lead">
+                    Je partage ma veille technique sur{' '}
+                    <a href={site.twitter} rel="nofollow noopener noreferrer">
+                        Twitter
+                    </a>
+                    .
+                </p>
+                <div class="hero__cta">
+                    <a class="btn" href="/apropos/">
+                        En savoir plus →
+                    </a>
+                    <a class="btn btn--ghost" href="/contact/">
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+            <div class="hero__art">
+                <div class="hero__blob" aria-hidden="true"></div>
+                <div class="hero__mascot">
+                    <Mascot />
+                </div>
+                <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+                    <defs>
+                        <path id="seal-circle" d="M80 80m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"></path>
+                    </defs>
+                    <circle cx="80" cy="80" r="76" fill="#f5f09d" stroke="#1a1a1a" stroke-width="4"></circle>
+                    <circle cx="80" cy="80" r="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="3"></circle>
+                    <text font-family="Inter var, sans-serif" font-weight="800" font-size="15" fill="#1a1a1a">
+                        <textPath href="#seal-circle" textLength="340" lengthAdjust="spacing">
+                            OPEN SOURCE · FAIT À NANCY ·
+                        </textPath>
+                    </text>
+                    <text
+                        x="80"
+                        y="92"
+                        text-anchor="middle"
+                        font-family="Inter var, sans-serif"
+                        font-weight="900"
+                        font-size="34"
+                        fill="#1a1a1a"
+                    >
+                        &lt;/&gt;
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker-clip" aria-hidden="true">
+        <div class="ticker">
+            <div class="ticker__track">
+                {[0, 1].map(() => (
+                    <ul>
+                        {ticker.map((word, i) => (
+                            <li class={i % 2 ? 'outline' : undefined}>
+                                {word}
+                                <span class="star">✺</span>
+                            </li>
+                        ))}
+                    </ul>
+                ))}
+            </div>
+        </div>
+    </div>
+
+    <section class="wrap desk">
+        <figure class="desk__photo drop" style="--tilt: -1.5deg">
+            <Image
+                src={desk}
+                alt="Bureau de Maxime Richard"
+                widths={[480, 720, 960]}
+                sizes="(min-width: 900px) 520px, 90vw"
+            />
+        </figure>
+        <div class="desk__text">
+            <h2 class="display display--lg">
+                Un bureau,
+                <br />
+                <span class="hl hl--mint">un clavier,</span>
+                <br />
+                une IPA.
+            </h2>
+            <p>
+                Passionné par la création rapide d'applications web, je passe mon temps entre code, veille et
+                personnalisation de mon setup.
+            </p>
+            <a class="btn" href="/setup/">
+                Voir le setup →
+            </a>
+        </div>
+    </section>
+
+    <section class="wrap projects" aria-labelledby="projets">
+        <h2 id="projets" class="display display--lg">
+            Trois <span class="hl">projets</span>.
+        </h2>
+        <div class="projects__grid">
+            {projects.map((p) => (
+                <article
+                    class="card project drop wiggle"
+                    style={`background:${p.tint};--tilt:${p.tilt};transform:rotate(${p.tilt})`}
+                >
+                    <Image src={p.image} alt="" width={96} class="project__logo" />
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <a class="project__link" href={p.link} rel="nofollow noopener noreferrer" target="_blank">
+                        {p.linkText} <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="night">
+        <div class="wrap night__in">
+            <div>
+                <span class="pill pill--mint">En ligne</span>
+                <h2 class="display display--lg">
+                    Suis-moi,
+                    <br />
+                    <span class="night__plum">on partage.</span>
+                </h2>
+                <p>Veille technique, projets open source, live sur Twitch : ça se passe ici.</p>
+            </div>
+            <ul class="night__links">
+                <li>
+                    <a href={site.twitter} rel="me noopener noreferrer">
+                        <Icons name="twitter" /> Twitter
+                    </a>
+                </li>
+                <li>
+                    <a href={site.github} rel="me noopener noreferrer">
+                        <Icons name="github" /> GitHub
+                    </a>
+                </li>
+                <li>
+                    <a href={site.twitch} rel="me noopener noreferrer">
+                        <Icons name="twitch" /> Twitch
+                    </a>
+                </li>
+                <li>
+                    <a href={site.linkedin} rel="me noopener noreferrer">
+                        <Icons name="linkedin" /> LinkedIn
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="wrap cta__in">
+            <h2 class="display display--lg">
+                Une question ?<br />
+                Un talk à proposer ?
+            </h2>
+            <a class="btn" href="/contact/">
+                Écris-moi →
+            </a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .hero {
+        padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 96px);
+    }
+
+    .hero__in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+    }
+
+    .hero__tag {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        margin: 0 0 18px;
+    }
+
+    .hero__more {
+        font-weight: 600;
+        color: var(--grey-700);
+    }
+
+    .hero h1 {
+        margin-bottom: 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+    }
+
+    .hero .hl,
+    .desk .hl {
+        white-space: nowrap;
+    }
+
+    .ticker-clip {
+        overflow: hidden;
+        padding-block: 18px;
+    }
+
+    .hero__lead {
+        max-width: 52ch;
+        margin: 0 0 14px;
+        font-size: 1.15rem;
+    }
+
+    .hero__lead a {
+        font-weight: 700;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--plum);
+    }
+
+    .hero__lead a:hover {
+        background: var(--plum);
+    }
+
+    .hero__cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .hero__art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+    }
+
+    .hero__blob {
+        position: absolute;
+        inset: 6% 0 0 6%;
+        border-radius: 50%;
+        background: var(--blueberry);
+    }
+
+    .hero__mascot {
+        position: relative;
+        width: 88%;
+    }
+
+    .seal {
+        position: absolute;
+        top: -2%;
+        right: 0;
+        width: clamp(88px, 15vw, 150px);
+        transform: rotate(12deg);
+    }
+
+    .ticker {
+        padding-block: 14px;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--paper);
+        transform: rotate(-1.4deg);
+        margin-inline: -4vw;
+    }
+
+    .ticker__track {
+        display: flex;
+        width: max-content;
+    }
+
+    .ticker ul {
+        display: flex;
+        flex: none;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ticker li {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding-right: 28px;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .ticker .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--paper);
+    }
+
+    .star {
+        color: var(--mustard);
+        -webkit-text-stroke: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ticker__track {
+            animation: ticker 36s linear infinite;
+        }
+
+        @keyframes ticker {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    }
+
+    .desk {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        padding-block: clamp(72px, 10vw, 132px) 0;
+    }
+
+    .desk__photo {
+        margin: 0;
+        border: 4px solid var(--ink);
+        border-radius: var(--radius);
+        box-shadow:
+            10px 10px 0 var(--plum),
+            10px 10px 0 3px var(--ink);
+        overflow: hidden;
+        transform: rotate(-1.5deg);
+    }
+
+    .desk__photo img {
+        width: 100%;
+    }
+
+    .desk__text p {
+        max-width: 46ch;
+        margin: 22px 0 26px;
+        font-size: 1.15rem;
+    }
+
+    .projects {
+        padding-block: clamp(72px, 10vw, 132px) 0;
+    }
+
+    .projects__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 28px;
+        margin-top: 40px;
+    }
+
+    .project h3 {
+        margin: 6px 0 0;
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+
+    .project p {
+        margin: 0;
+    }
+
+    .project :global(.project__logo) {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        background: var(--paper);
+        padding: 6px;
+    }
+
+    .project__link {
+        margin-top: auto;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+    }
+
+    .night {
+        margin-top: clamp(72px, 10vw, 132px);
+        padding-block: clamp(56px, 8vw, 104px);
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .night__in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+    }
+
+    .night h2 {
+        margin: 14px 0 18px;
+    }
+
+    .night__plum {
+        color: var(--plum);
+    }
+
+    .night p {
+        max-width: 44ch;
+        margin: 0;
+        color: var(--grey-200);
+    }
+
+    .pill--mint {
+        background: var(--mint);
+        color: var(--ink);
+    }
+
+    .night__links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .night__links a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 20px;
+        border: 3px solid var(--paper);
+        border-radius: var(--radius);
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .night__links a:hover {
+        background: var(--plum);
+        color: var(--ink);
+    }
+
+    .night :focus-visible {
+        outline-color: var(--plum);
+    }
+
+    .cta {
+        padding-block: clamp(56px, 8vw, 104px);
+        background: var(--plum);
+        text-align: center;
+    }
+
+    .cta__in {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .cta :global(.btn:hover) {
+        box-shadow: 4px 4px 0 var(--paper);
+    }
+
+    @media (max-width: 860px) {
+        .hero__in,
+        .desk,
+        .night__in {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero__art {
+            max-width: 440px;
+            margin-inline: auto;
+        }
+    }
+</style>
