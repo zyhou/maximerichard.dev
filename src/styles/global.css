@@ -86,7 +86,6 @@ a {
     top: 12px;
 }
 
-/* Titres géants en capitales : l'échelle fait le fun, pas la police. */
 .display {
     margin: 0;
     font-weight: 900;

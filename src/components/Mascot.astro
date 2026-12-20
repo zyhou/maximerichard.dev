@@ -1,7 +1,3 @@
----
-/** Personnage original : une touche de clavier mécanique qui salue. Dessiné en SVG, aucun emprunt. */
----
-
 <svg class="mascot" viewBox="0 0 420 420" role="img" aria-label="Une touche de clavier souriante qui salue" fill="none">
     <ellipse cx="205" cy="392" rx="120" ry="14" fill="#e8e8e8"></ellipse>
     <g class="mascot__body">
@@ -94,7 +90,6 @@
 </svg>
 
 <script>
-    /** Les pupilles suivent le pointeur et le visage glisse un peu dans la même direction. Ignoré avec prefers-reduced-motion. */
     const svg = document.querySelector<SVGSVGElement>('.mascot');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
