@@ -24,5 +24,13 @@ export default defineConfig({
             },
         },
     ],
+    security: {
+        csp: {
+            directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'self'"],
+            styleDirective: {
+                resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+            },
+        },
+    },
     integrations: [react(), mdx(), sitemap()],
 });
