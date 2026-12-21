@@ -1,6 +1,6 @@
 ---
 import avatar from '../assets/images/MAX_DARK_200.png';
-import { Font } from 'astro:assets';
+import { Font, Image } from 'astro:assets';
 import '../styles/global.css';
 import { site, nav, social } from '../site';
 import Icons from '../components/Icons.astro';
@@ -102,7 +102,15 @@ const jsonLd = {
         <header class="top">
             <div class="wrap top__in">
                 <a href="/" class="brand" translate="no" aria-label="Maxime Richard, accueil">
-                    <img src={avatar.src} width="44" height="44" alt="" class="brand__img" />
+                    <Image
+                        src={avatar}
+                        width={44}
+                        height={44}
+                        densities={[1, 2]}
+                        alt=""
+                        class="brand__img"
+                        loading="eager"
+                    />
                     <span>
                         Maxime
                         <br />
