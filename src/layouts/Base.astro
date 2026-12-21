@@ -9,9 +9,10 @@ interface Props {
     title?: string;
     description?: string;
     noindex?: boolean;
+    modified?: Date;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, modified } = Astro.props;
 const fullTitle = title ? `${title} | ${site.author}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -28,6 +29,19 @@ const jsonLd = {
             inLanguage: 'fr-FR',
             author: { '@id': `${Astro.site}#person` },
         },
+        ...(modified
+            ? [
+                  {
+                      '@type': 'WebPage',
+                      '@id': `${canonical}#webpage`,
+                      url: canonical,
+                      name: fullTitle,
+                      inLanguage: 'fr-FR',
+                      isPartOf: { '@id': `${Astro.site}#website` },
+                      dateModified: modified.toISOString(),
+                  },
+              ]
+            : []),
         {
             '@type': 'Person',
             '@id': `${Astro.site}#person`,
