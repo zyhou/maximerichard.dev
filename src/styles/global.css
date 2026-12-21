@@ -38,12 +38,24 @@ html {
 }
 
 body {
+    min-height: 100dvh;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
     font: 400 1.0625rem/1.65 var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 img,
@@ -186,6 +198,10 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
     .wiggle:hover,
     .wiggle:focus-visible {
         animation: wiggle 0.45s ease-in-out;
