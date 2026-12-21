@@ -1,7 +1,7 @@
 export const site = {
     title: 'Maxime Richard - Développeur full stack',
     description:
-        "Site personnel de Maxime Richard (zyhou). Passionné par l'open source, la personnalisation de Linux et les claviers mécaniques.",
+        "Site personnel de Maxime Richard (zyhou). Passionné par React, l'open source, les claviers mécaniques, Obsidian et le CrossFit.",
     author: 'Maxime Richard',
     email: 'me@maximerichard.dev',
     twitter: 'https://twitter.com/rmaximedev/',
