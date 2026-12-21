@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import ProseImage from '../components/ProseImage.astro';
+import { lastModified } from '../lib/lastModified';
 
 export async function getStaticPaths() {
     const pages = await getCollection('pages');
@@ -10,8 +11,9 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+const updated = page.filePath ? lastModified(page.filePath) : undefined;
 ---
 
-<Page title={page.data.title} description={page.data.description} tint={page.data.tint}>
+<Page title={page.data.title} description={page.data.description} tint={page.data.tint} updated={updated}>
     <Content components={{ img: ProseImage }} />
 </Page>

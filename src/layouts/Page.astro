@@ -7,6 +7,7 @@ interface Props {
     title?: string;
     description?: string;
     tint?: string;
+    updated?: Date;
 }
 
 const fm = Astro.props.frontmatter ?? Astro.props;
@@ -18,14 +19,21 @@ const tints: Record<string, string> = {
     mustard: 'var(--mustard)',
 };
 const tint = tints[fm.tint ?? 'plum'];
+const { updated } = Astro.props;
+const updatedLabel = updated?.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<Base title={fm.title} description={fm.description}>
+<Base title={fm.title} description={fm.description} modified={updated}>
     <div class="page-head" style={`--tint:${tint}`}>
         <div class="wrap">
             <h1 class="display display--lg">
                 <span class="hl">{fm.title}</span>
             </h1>
+            {updated && (
+                <p class="updated">
+                    Mis à jour le <time datetime={updated.toISOString()}>{updatedLabel}</time>
+                </p>
+            )}
         </div>
     </div>
     <div class="wrap page-body">
@@ -42,6 +50,12 @@ const tint = tints[fm.tint ?? 'plum'];
 
     .page-head .hl {
         background: var(--tint);
+    }
+
+    .updated {
+        margin: 16px 0 0;
+        color: var(--grey-700);
+        font-size: 0.875rem;
     }
 
     .page-body {
