@@ -39,6 +39,7 @@ export default defineConfig({
             },
         },
     },
+    build: { inlineStylesheets: 'always' },
     integrations: [
         mdx(),
         sitemap({
