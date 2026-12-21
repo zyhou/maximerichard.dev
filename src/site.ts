@@ -6,7 +6,7 @@ export const site = {
     email: 'me@maximerichard.dev',
     twitter: 'https://twitter.com/rmaximedev/',
     github: 'https://github.com/zyhou/',
-    linkedin: 'https://www.linkedin.com/in/maximerichard9/',
+    linkedin: 'https://www.linkedin.com/in/rmaximedev/',
     twitch: 'https://www.twitch.tv/zyhou',
     npm: 'https://www.npmjs.com/~zyhou',
     talks: 'https://github.com/zyhou/talks',
