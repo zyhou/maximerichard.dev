@@ -1,12 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { site, projects } from '../site';
-
-const order = ['apropos', 'setup', 'infos', 'liens'];
+import { getOrderedPages, textHeaders } from '../lib/llms';
 
 export const GET: APIRoute = async ({ site: origin }) => {
     const url = (path: string) => new URL(path, origin).href;
-    const pages = (await getCollection('pages')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    const pages = await getOrderedPages();
 
     const lines = [
         `# ${site.author}`,
@@ -14,6 +12,8 @@ export const GET: APIRoute = async ({ site: origin }) => {
         `> ${site.summary}`,
         '',
         'Site personnel en français, en HTML statique.',
+        '',
+        `- [Tout le contenu en un seul fichier](${url('/llms-full.txt')})`,
         '',
         '## Pages',
         '',
@@ -40,5 +40,5 @@ export const GET: APIRoute = async ({ site: origin }) => {
         '',
     ];
 
-    return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    return new Response(lines.join('\n'), { headers: textHeaders });
 };
