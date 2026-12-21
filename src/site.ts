@@ -1,5 +1,5 @@
 export const site = {
-    title: 'Maxime Richard - Développeur full stack',
+    title: 'Maxime Richard - Staff Engineer',
     description:
         "Site personnel de Maxime Richard (zyhou). Passionné par React, l'open source, les claviers mécaniques, Obsidian et le CrossFit.",
     author: 'Maxime Richard',
@@ -10,8 +10,7 @@ export const site = {
     twitch: 'https://www.twitch.tv/zyhou',
     npm: 'https://www.npmjs.com/~zyhou',
     talks: 'https://github.com/zyhou/talks',
-    summary:
-        "Développeur full stack à Nancy, chez Tint en télétravail. Fan de React, d'open source et de claviers mécaniques.",
+    summary: "Staff Engineer chez Qonto, basé à Nancy. Fan de React, d'open source et de claviers mécaniques.",
 };
 
 export const projects = [
