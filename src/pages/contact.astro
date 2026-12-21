@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import CopyEmail from '../components/CopyEmail.astro';
-import { site } from '../site';
+import { site, social } from '../site';
 ---
 
 <Page
@@ -15,7 +15,7 @@ import { site } from '../site';
     </p>
     <p>
         Si vous avez des commentaires sur le site ou sur un article, n'hésitez pas à{' '}
-        <a href={site.twitter}>me tweeter, m'envoyer un dm</a> ou ouvrir{' '}
+        <a href={social.x.url}>me tweeter, m'envoyer un dm</a> ou ouvrir{' '}
         <a href="https://github.com/zyhou/maximerichard.dev/">une issue sur Github</a> !
     </p>
     <p>

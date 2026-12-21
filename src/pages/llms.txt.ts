@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, projects } from '../site';
+import { site, social, projects } from '../site';
 import { getOrderedPages, textHeaders } from '../lib/llms';
 
 export const GET: APIRoute = async ({ site: origin }) => {
@@ -27,12 +27,9 @@ export const GET: APIRoute = async ({ site: origin }) => {
         '',
         '## Profils',
         '',
-        `- [GitHub](${site.github})`,
         `- [npm](${site.npm})`,
         `- [Talks](${site.talks})`,
-        `- [LinkedIn](${site.linkedin})`,
-        `- [Twitter](${site.twitter})`,
-        `- [Twitch](${site.twitch})`,
+        ...Object.values(social).map(({ label, url }) => `- [${label}](${url})`),
         '',
         '## Contact',
         '',

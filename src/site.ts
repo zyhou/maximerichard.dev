@@ -4,14 +4,16 @@ export const site = {
         "Site personnel de Maxime Richard (zyhou). Passionné par React, l'open source, les claviers mécaniques, Obsidian et le CrossFit.",
     author: 'Maxime Richard',
     email: 'me@maximerichard.dev',
-    twitter: 'https://twitter.com/rmaximedev/',
-    github: 'https://github.com/zyhou/',
-    linkedin: 'https://www.linkedin.com/in/rmaximedev/',
-    twitch: 'https://www.twitch.tv/zyhou',
     npm: 'https://www.npmjs.com/~zyhou',
     talks: 'https://github.com/zyhou/talks',
     summary: "Staff Engineer chez Qonto, basé à Nancy. Fan de React, d'open source et de claviers mécaniques.",
 };
+
+export const social = {
+    x: { label: 'X', url: 'https://x.com/rmaximedev/' },
+    github: { label: 'GitHub', url: 'https://github.com/zyhou/' },
+    linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rmaximedev/' },
+} as const;
 
 export const projects = [
     {
@@ -19,7 +21,7 @@ export const projects = [
         link: 'https://aperowebnancy.netlify.app/',
         linkText: 'Voir le site web',
         description:
-            "Je gère le Meetup, une fois par mois environ 40 développeurs se retrouvent pour parler technique autour d'une bière.",
+            "Je gère le Meetup, une fois par mois environ 30-50 développeurs se retrouvent pour parler technique autour d'une bière.",
     },
     {
         title: 'Lorraine Tech Hub',

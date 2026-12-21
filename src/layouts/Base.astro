@@ -2,7 +2,7 @@
 import avatar from '../assets/images/MAX_DARK_200.png';
 import { Font } from 'astro:assets';
 import '../styles/global.css';
-import { site, nav } from '../site';
+import { site, nav, social } from '../site';
 import Icons from '../components/Icons.astro';
 
 interface Props {
@@ -54,7 +54,7 @@ const jsonLd = {
             knowsAbout: ['React', 'JavaScript', 'Open source', 'Claviers mécaniques', 'Obsidian'],
             worksFor: { '@type': 'Organization', name: 'Qonto', url: 'https://qonto.com/fr' },
             address: { '@type': 'PostalAddress', addressLocality: 'Nancy', addressCountry: 'FR' },
-            sameAs: [site.twitter, site.github, site.linkedin, site.twitch],
+            sameAs: Object.values(social).map((s) => s.url),
         },
     ],
 };
@@ -141,26 +141,13 @@ const jsonLd = {
                     </p>
                     <nav aria-label="Réseaux sociaux">
                         <ul class="foot__social">
-                            <li>
-                                <a href={site.twitter} rel="me noopener noreferrer" aria-label="Twitter">
-                                    <Icons name="twitter" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href={site.twitch} rel="me noopener noreferrer" aria-label="Twitch">
-                                    <Icons name="twitch" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href={site.linkedin} rel="me noopener noreferrer" aria-label="LinkedIn">
-                                    <Icons name="linkedin" />
-                                </a>
-                            </li>
-                            <li>
-                                <a href={site.github} rel="me noopener noreferrer" aria-label="GitHub">
-                                    <Icons name="github" />
-                                </a>
-                            </li>
+                            {Object.entries(social).map(([id, { label, url }]) => (
+                                <li>
+                                    <a href={url} rel="me noopener noreferrer" aria-label={label}>
+                                        <Icons name={id as keyof typeof social} />
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </nav>
                 </div>

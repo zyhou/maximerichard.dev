@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
 import Icons from '../components/Icons.astro';
-import { site, projects } from '../site';
+import { social, projects } from '../site';
 import desk from '../assets/images/desk_me.jpg';
 import aperoWeb from '../assets/images/apero_web_logo.png';
 import lorraineTechHub from '../assets/images/lorraine_tech_hub.png';
@@ -167,29 +167,16 @@ const ticker = [
                     <br />
                     <span class="night__plum">on partage.</span>
                 </h2>
-                <p>Veille technique, projets open source, live sur Twitch : ça se passe ici.</p>
+                <p>Veille technique, projets open source : ça se passe ici.</p>
             </div>
             <ul class="night__links">
-                <li>
-                    <a href={site.twitter} rel="me noopener noreferrer">
-                        <Icons name="twitter" /> Twitter
-                    </a>
-                </li>
-                <li>
-                    <a href={site.github} rel="me noopener noreferrer">
-                        <Icons name="github" /> GitHub
-                    </a>
-                </li>
-                <li>
-                    <a href={site.twitch} rel="me noopener noreferrer">
-                        <Icons name="twitch" /> Twitch
-                    </a>
-                </li>
-                <li>
-                    <a href={site.linkedin} rel="me noopener noreferrer">
-                        <Icons name="linkedin" /> LinkedIn
-                    </a>
-                </li>
+                {Object.entries(social).map(([id, { label, url }]) => (
+                    <li>
+                        <a href={url} rel="me noopener noreferrer">
+                            <Icons name={id as keyof typeof social} /> {label}
+                        </a>
+                    </li>
+                ))}
             </ul>
         </div>
     </section>
