@@ -26,9 +26,10 @@ export default function CopyEmail({ email }: Props) {
             <a className="btn" href={`mailto:${email}`}>
                 {email}
             </a>
-            <button type="button" className="btn btn--ghost" onClick={copy} aria-live="polite">
+            <button type="button" className="btn btn--ghost" onClick={copy}>
                 {copied ? 'Copié !' : 'Copier'}
             </button>
+            <output className="sr-only">{copied ? 'Adresse copiée' : ''}</output>
         </div>
     );
 }

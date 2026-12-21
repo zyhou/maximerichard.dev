@@ -1,6 +1,6 @@
 ---
 import avatar from '../assets/images/MAX_DARK_200.png';
-import interUrl from '../assets/fonts/Inter-roman.var-latin.woff2?url';
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { site, nav } from '../site';
 import Icons from '../components/Icons.astro';
@@ -57,7 +57,7 @@ const jsonLd = {
         <meta name="author" content={site.author} />
         <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
         <link rel="canonical" href={canonical} />
-        <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+        <Font cssVariable="--font-inter" preload />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -120,35 +120,35 @@ const jsonLd = {
         </main>
         <footer class="foot">
             <div class="wrap foot__in">
-                <p class="foot__big" aria-hidden="true">
-                    Salut.
-                </p>
+                <p class="foot__big" aria-hidden="true"></p>
                 <div class="foot__row">
                     <p translate="no">
                         © {year} {site.author}
                     </p>
-                    <ul class="foot__social">
-                        <li>
-                            <a href={site.twitter} rel="me noopener noreferrer" aria-label="Twitter">
-                                <Icons name="twitter" />
-                            </a>
-                        </li>
-                        <li>
-                            <a href={site.twitch} rel="me noopener noreferrer" aria-label="Twitch">
-                                <Icons name="twitch" />
-                            </a>
-                        </li>
-                        <li>
-                            <a href={site.linkedin} rel="me noopener noreferrer" aria-label="LinkedIn">
-                                <Icons name="linkedin" />
-                            </a>
-                        </li>
-                        <li>
-                            <a href={site.github} rel="me noopener noreferrer" aria-label="GitHub">
-                                <Icons name="github" />
-                            </a>
-                        </li>
-                    </ul>
+                    <nav aria-label="Réseaux sociaux">
+                        <ul class="foot__social">
+                            <li>
+                                <a href={site.twitter} rel="me noopener noreferrer" aria-label="Twitter">
+                                    <Icons name="twitter" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={site.twitch} rel="me noopener noreferrer" aria-label="Twitch">
+                                    <Icons name="twitch" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={site.linkedin} rel="me noopener noreferrer" aria-label="LinkedIn">
+                                    <Icons name="linkedin" />
+                                </a>
+                            </li>
+                            <li>
+                                <a href={site.github} rel="me noopener noreferrer" aria-label="GitHub">
+                                    <Icons name="github" />
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </footer>
@@ -253,6 +253,10 @@ const jsonLd = {
         background: var(--ink);
         color: var(--paper);
         overflow: hidden;
+    }
+
+    .foot__big::before {
+        content: 'Salut.';
     }
 
     .foot__big {

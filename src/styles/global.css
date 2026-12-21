@@ -1,11 +1,3 @@
-@font-face {
-    font-family: 'Inter var';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url('../assets/fonts/Inter-roman.var-latin.woff2') format('woff2');
-}
-
 :root {
     --ink: #1a1a1a;
     --paper: #ffffff;
@@ -18,7 +10,7 @@
     --peach: #fcdcc2;
     --mustard: #f5f09d;
 
-    --font-sans: 'Inter var', system-ui, sans-serif;
+    --font-sans: var(--font-inter), system-ui, sans-serif;
     --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
     --shadow: 5px 5px 0 var(--ink);
@@ -149,6 +141,17 @@ a {
     font: 500 0.78rem/1.6 var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .btn {
