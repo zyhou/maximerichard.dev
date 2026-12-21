@@ -1,5 +1,4 @@
 import { defineConfig, fontProviders } from 'astro/config';
-import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync } from 'node:fs';
@@ -41,7 +40,6 @@ export default defineConfig({
         },
     },
     integrations: [
-        react(),
         mdx(),
         sitemap({
             serialize(item) {

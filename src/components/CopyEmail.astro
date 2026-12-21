@@ -1,0 +1,40 @@
+---
+interface Props {
+    email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<div class="copy-email">
+    <a class="btn" href={`mailto:${email}`}>
+        {email}
+    </a>
+    <button type="button" class="btn btn--ghost" data-copy={email}>
+        Copier
+    </button>
+    <output class="sr-only"></output>
+</div>
+
+<script>
+    /** Le lien mailto reste le comportement par défaut sans JS : le bouton n'est qu'un raccourci. */
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+        const status = button.parentElement?.querySelector('output');
+
+        button.addEventListener('click', async () => {
+            const email = button.dataset.copy ?? '';
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch {
+                window.location.href = `mailto:${email}`;
+                return;
+            }
+            button.textContent = 'Copié !';
+            if (status) status.textContent = 'Adresse copiée';
+            setTimeout(() => {
+                button.textContent = 'Copier';
+                if (status) status.textContent = '';
+            }, 2000);
+        });
+    });
+</script>

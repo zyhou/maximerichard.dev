@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import CopyEmail from '../components/CopyEmail';
+import CopyEmail from '../components/CopyEmail.astro';
 import { site } from '../site';
 ---
 
@@ -25,7 +25,7 @@ import { site } from '../site';
     <p>
         <strong>Envoyez-moi un message ! Je vous répondrai le plus rapidement possible.</strong>
     </p>
-    <CopyEmail email={site.email} client:visible />
+    <CopyEmail email={site.email} />
 </Page>
 
 <style is:global>
