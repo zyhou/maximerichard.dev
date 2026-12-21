@@ -1,6 +1,6 @@
 # maximerichard.dev
 
-Site personnel de Maxime Richard. Astro + îlots React, pnpm.
+Site personnel de Maxime Richard. Astro, pnpm. Statique, sans framework côté client.
 
 ```sh
 pnpm install
@@ -12,5 +12,5 @@ pnpm format   # oxfmt
 
 - `src/pages` : accueil, contact, 404 et la route dynamique des pages MDX
 - `src/content/pages` : contenu (À propos, Infos, Liens, Setup) en MDX
-- `src/components/CopyEmail.tsx` : seul îlot React (copie du mail)
-- Déploiement Netlify : `netlify.toml`, redirections dans `public/_redirects`
+- `src/components/CopyEmail.astro` : bouton de copie du mail (petit script, pas de framework)
+- Déploiement Netlify : `netlify.toml`, redirections et en-têtes aussi dans `netlify.toml`

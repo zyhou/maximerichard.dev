@@ -2,6 +2,21 @@
 command = "pnpm build"
 publish = "dist"
 
+[[redirects]]
+from = "/me"
+to = "/apropos"
+status = 301
+
+[[redirects]]
+from = "/links"
+to = "/liens"
+status = 301
+
+[[redirects]]
+from = "/uses"
+to = "/setup"
+status = 301
+
 [[headers]]
 for = "/*"
 [headers.values]
