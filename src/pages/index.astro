@@ -3,44 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
 import Icons from '../components/Icons.astro';
-import { site } from '../site';
+import { site, projects } from '../site';
 import desk from '../assets/images/desk_me.jpg';
 import aperoWeb from '../assets/images/apero_web_logo.png';
 import lorraineTechHub from '../assets/images/lorraine_tech_hub.png';
 import gremlins from '../assets/images/gremlins.png';
 
-const projects = [
-    {
-        title: 'Apéro Web Nancy',
-        image: aperoWeb,
-        link: 'https://aperowebnancy.netlify.app/',
-        linkText: 'Voir le site web',
-        tint: 'var(--plum)',
-        tilt: '-1.2deg',
-        description:
-            "Je gère le Meetup, une fois par mois environ 40 développeurs se retrouvent pour parler technique autour d'une bière.",
-    },
-    {
-        title: 'Lorraine Tech Hub',
-        image: lorraineTechHub,
-        link: 'https://discord.gg/Q8X8Bxq',
-        linkText: 'Rejoindre le Discord',
-        tint: 'var(--mint)',
-        tilt: '1deg',
-        description:
-            "J'ai créé et j'anime un Discord communautaire qui rassemble les développeurs de Lorraine, c'est un endroit d'échanges et de partage.",
-    },
-    {
-        title: 'Gremlins.js',
-        image: gremlins,
-        link: 'https://github.com/marmelab/gremlins.js',
-        linkText: 'Voir sur GitHub',
-        tint: 'var(--peach)',
-        tilt: '-0.8deg',
-        description:
-            'Librairie de monkey testing pour vérifier la robustesse des applications web en libérant une horde de gremlins.',
-    },
+const looks = [
+    { image: aperoWeb, tint: 'var(--plum)', tilt: '-1.2deg' },
+    { image: lorraineTechHub, tint: 'var(--mint)', tilt: '1deg' },
+    { image: gremlins, tint: 'var(--peach)', tilt: '-0.8deg' },
 ];
+const cards = projects.map((project, i) => ({ ...project, ...looks[i] }));
 
 const ticker = [
     'Développeur full stack',
@@ -168,7 +142,7 @@ const ticker = [
             Trois <span class="hl">projets</span>.
         </h2>
         <div class="projects__grid">
-            {projects.map((p) => (
+            {cards.map((p) => (
                 <article
                     class="card project drop wiggle"
                     style={`background:${p.tint};--tilt:${p.tilt};transform:rotate(${p.tilt})`}
