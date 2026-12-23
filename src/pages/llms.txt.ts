@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
-import { site, social, projects } from '../site';
-import { getOrderedPages, textHeaders } from '../lib/llms';
+import { projects } from '../projects';
+import { site, social } from '../site';
+import { textHeaders } from '../lib/llms';
+import { getOrderedPages } from '../lib/pages';
 
 export const GET: APIRoute = async ({ site: origin }) => {
     const url = (path: string) => new URL(path, origin).href;

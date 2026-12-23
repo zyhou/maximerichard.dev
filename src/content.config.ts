@@ -8,6 +8,8 @@ const pages = defineCollection({
         title: z.string(),
         description: z.string(),
         tint: z.enum(['plum', 'blueberry', 'mint', 'peach', 'mustard']).default('plum'),
+        order: z.number(),
+        nav: z.boolean().default(false),
     }),
 });
 

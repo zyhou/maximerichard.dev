@@ -1,13 +1,4 @@
-import { getCollection } from 'astro:content';
-
-const order = ['about', 'uses', 'info', 'links'];
-
 export const textHeaders = { 'Content-Type': 'text/plain; charset=utf-8' };
-
-export async function getOrderedPages() {
-    const pages = await getCollection('pages');
-    return pages.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-}
 
 /** MDX pages mix text, imports and JSX: keep only the readable text, with absolute links. */
 export function toPlainMarkdown(body: string, origin: URL | undefined) {

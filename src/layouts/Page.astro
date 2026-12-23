@@ -1,33 +1,24 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import '../styles/prose.css';
 
 interface Props {
-    frontmatter?: { title: string; description?: string; tint?: string };
-    title?: string;
-    description?: string;
-    tint?: string;
+    title: string;
+    description: string;
+    tint: CollectionEntry<'pages'>['data']['tint'];
     updated?: Date;
 }
 
-const fm = Astro.props.frontmatter ?? Astro.props;
-const tints: Record<string, string> = {
-    plum: 'var(--plum)',
-    blueberry: 'var(--blueberry)',
-    mint: 'var(--mint)',
-    peach: 'var(--peach)',
-    mustard: 'var(--mustard)',
-};
-const tint = tints[fm.tint ?? 'plum'];
-const { updated } = Astro.props;
+const { title, description, tint, updated } = Astro.props;
 const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
-<Base title={fm.title} description={fm.description} modified={updated}>
-    <div class="page-head" style={`--tint:${tint}`}>
+<Base title={title} description={description} modified={updated}>
+    <div class="page-head" style={`--tint:var(--${tint})`}>
         <div class="wrap">
             <h1 class="display display--lg">
-                <span class="hl">{fm.title}</span>
+                <span class="hl">{title}</span>
             </h1>
             {updated && (
                 <p class="updated">

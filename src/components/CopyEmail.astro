@@ -51,6 +51,18 @@ const { email } = Astro.props;
 </script>
 
 <style>
+    .copy-email {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 76px;
+    }
+
+    .copy-email .btn {
+        text-transform: none;
+        font-size: 1rem;
+    }
+
     .copy-email__spot {
         position: relative;
         display: inline-flex;

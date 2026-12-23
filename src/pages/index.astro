@@ -6,18 +6,9 @@ import Icons from '../components/Icons.astro';
 import Cat from '../components/esc/Cat.astro';
 import BandRunner from '../components/esc/BandRunner.astro';
 import NightEyes from '../components/esc/NightEyes.astro';
-import { social, projects } from '../site';
+import { projects } from '../projects';
+import { social } from '../site';
 import desk from '../assets/images/desk_me.jpg';
-import aperoWeb from '../assets/images/apero_web_logo.png';
-import lorraineTechHub from '../assets/images/lorraine_tech_hub.png';
-import gremlins from '../assets/images/gremlins.png';
-
-const looks = [
-    { image: aperoWeb, tint: 'var(--plum)', tilt: '-1.2deg' },
-    { image: lorraineTechHub, tint: 'var(--mint)', tilt: '1deg' },
-    { image: gremlins, tint: 'var(--peach)', tilt: '-0.8deg' },
-];
-const cards = projects.map((project, i) => ({ ...project, ...looks[i] }));
 
 const ticker = [
     'Staff Engineer',
@@ -38,17 +29,17 @@ const ticker = [
                 <p class="hero__tag">
                     <span class="pill">France · remote</span>
                     <span class="hero__hi">
-                        Hi, I'm <span translate="no">Maxime</span>
+                        Hi, I'm <span translate="no">Maxime Richard</span>
                     </span>
                 </p>
-                <h1 class="display display--xl">
+                <h1 class="display">
                     Staff
                     <br />
                     <span class="hl">Engineer.</span>
                 </h1>
                 <p class="hero__lead">
                     I work at{' '}
-                    <a href="https://qonto.com/" rel="nofollow noopener noreferrer">
+                    <a href="https://qonto.com/" rel="noopener noreferrer">
                         Qonto
                     </a>
                     . Fan of React, <a href="/links/">open source</a> and <a href="/uses/">mechanical keyboards</a>.
@@ -73,20 +64,12 @@ const ticker = [
                     </defs>
                     <circle cx="80" cy="80" r="76" fill="#f5f09d" stroke="#1a1a1a" stroke-width="4"></circle>
                     <circle cx="80" cy="80" r="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="3"></circle>
-                    <text font-family="Inter var, sans-serif" font-weight="800" font-size="15" fill="#1a1a1a">
+                    <text font-weight="800" font-size="15" fill="#1a1a1a">
                         <textPath href="#seal-circle" textLength="340" lengthAdjust="spacing">
                             OPEN SOURCE · MADE IN FRANCE ·
                         </textPath>
                     </text>
-                    <text
-                        x="80"
-                        y="92"
-                        text-anchor="middle"
-                        font-family="Inter var, sans-serif"
-                        font-weight="900"
-                        font-size="34"
-                        fill="#1a1a1a"
-                    >
+                    <text x="80" y="92" text-anchor="middle" font-weight="900" font-size="34" fill="#1a1a1a">
                         &lt;/&gt;
                     </text>
                 </svg>
@@ -148,14 +131,14 @@ const ticker = [
             Three <span class="hl">projects</span>.
         </h2>
         <div class="projects__grid">
-            {cards.map((p) => (
+            {projects.map((p) => (
                 <div class="project-spot">
                     <svg class="peek" viewBox="112 96 296 300" aria-hidden="true">
                         <Cat tail={false} paws={false} />
                     </svg>
                     <article
                         class="card project drop wiggle"
-                        style={`background:${p.tint};--tilt:${p.tilt};transform:rotate(${p.tilt})`}
+                        style={`background:var(--${p.tint});--tilt:${p.tilt};transform:rotate(${p.tilt})`}
                     >
                         <svg class="peek__paws" viewBox="170 370 180 56" aria-hidden="true">
                             <g fill="#ebdcff" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round">
@@ -167,7 +150,7 @@ const ticker = [
                         <Image src={p.image} alt="" width={96} class="project__logo" />
                         <h3>{p.title}</h3>
                         <p>{p.description}</p>
-                        <a class="project__link" href={p.link} rel="nofollow noopener noreferrer" target="_blank">
+                        <a class="project__link" href={p.link} rel="noopener noreferrer" target="_blank">
                             {p.linkText} <span aria-hidden="true">→</span>
                             <span class="sr-only">(new tab)</span>
                         </a>
@@ -243,9 +226,6 @@ const ticker = [
 
     .hero h1 {
         margin-bottom: 28px;
-    }
-
-    .hero h1 {
         font-size: clamp(2.5rem, 6.4vw, 5.2rem);
     }
 
