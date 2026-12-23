@@ -1,7 +1,7 @@
 export const site = {
     title: 'Maxime Richard - Staff Engineer',
     description:
-        'Personal site of Maxime Richard (zyhou). Into React, open source, mechanical keyboards, Obsidian and CrossFit.',
+        'Personal site of Maxime Richard (zyhou), Staff Engineer at Qonto. Into React, open source, mechanical keyboards, Obsidian and CrossFit.',
     author: 'Maxime Richard',
     email: 'me@maximerichard.dev',
     npm: 'https://www.npmjs.com/~zyhou',

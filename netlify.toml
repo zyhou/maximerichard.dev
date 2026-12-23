@@ -4,27 +4,27 @@ publish = "dist"
 
 [[redirects]]
 from = "/me"
-to = "/about"
+to = "/about/"
 status = 301
 
 [[redirects]]
 from = "/apropos"
-to = "/about"
+to = "/about/"
 status = 301
 
 [[redirects]]
 from = "/liens"
-to = "/links"
+to = "/links/"
 status = 301
 
 [[redirects]]
 from = "/infos"
-to = "/info"
+to = "/info/"
 status = 301
 
 [[redirects]]
 from = "/setup"
-to = "/uses"
+to = "/uses/"
 status = 301
 
 [[headers]]
