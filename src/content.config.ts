@@ -10,6 +10,7 @@ const pages = defineCollection({
         tint: z.enum(['plum', 'blueberry', 'mint', 'peach', 'mustard']).default('plum'),
         order: z.number(),
         nav: z.boolean().default(false),
+        profile: z.boolean().default(false),
     }),
 });
 

@@ -5,10 +5,12 @@ export interface Props {
     title?: string;
     description?: string;
     noindex?: boolean;
+    /** The page presents the site's author: search engines get a `ProfilePage` tied to the `Person`. */
+    profile?: boolean;
     modified?: Date;
 }
 
-const { title, description = site.description, noindex = false, modified } = Astro.props;
+const { title, description = site.description, noindex = false, profile = false, modified } = Astro.props;
 const fullTitle = title ? `${title} | ${site.author}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -26,13 +28,14 @@ const jsonLd = {
         ...(modified
             ? [
                   {
-                      '@type': 'WebPage',
+                      '@type': profile ? 'ProfilePage' : 'WebPage',
                       '@id': `${canonical}#webpage`,
                       url: canonical,
                       name: fullTitle,
                       inLanguage: 'en',
                       isPartOf: { '@id': `${Astro.site}#website` },
                       dateModified: modified.toISOString(),
+                      ...(profile && { mainEntity: { '@id': `${Astro.site}#person` } }),
                   },
               ]
             : []),

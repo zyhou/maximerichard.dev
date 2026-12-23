@@ -16,6 +16,12 @@ const { Content } = await render(page);
 const updated = page.filePath ? lastModified(page.filePath) : undefined;
 ---
 
-<Page title={page.data.title} description={page.data.description} tint={page.data.tint} updated={updated}>
+<Page
+    title={page.data.title}
+    description={page.data.description}
+    tint={page.data.tint}
+    profile={page.data.profile}
+    updated={updated}
+>
     <Content components={{ h2: ProseH2, h3: ProseH3, img: ProseImage }} />
 </Page>

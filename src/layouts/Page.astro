@@ -7,14 +7,15 @@ interface Props {
     title: string;
     description: string;
     tint: CollectionEntry<'pages'>['data']['tint'];
+    profile?: boolean;
     updated?: Date;
 }
 
-const { title, description, tint, updated } = Astro.props;
+const { title, description, tint, profile, updated } = Astro.props;
 const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
-<Base title={title} description={description} modified={updated}>
+<Base title={title} description={description} profile={profile} modified={updated}>
     <div class="page-head" style={`--tint:var(--${tint})`}>
         <div class="wrap">
             <h1 class="display display--lg">
