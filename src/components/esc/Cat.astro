@@ -25,7 +25,7 @@ const tailPath = 'M356 372C452 384 462 310 428 276C404 250 430 214 456 234';
 
 <g fill="none" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
     {tail && (
-        <g class="esc-tail">
+        <g>
             <path d={tailPath} stroke-width="38"></path>
             <path d={tailPath} stroke="#dec7ff" stroke-width="22"></path>
         </g>
@@ -43,12 +43,10 @@ const tailPath = 'M356 372C452 384 462 310 428 276C404 250 430 214 456 234';
     <g transform={faceShift ? `translate(${faceShift} 0)` : undefined}>
         {look === 'open' && (
             <g class="esc-gaze" stroke="none">
-                <g class="esc-eyes">
-                    <ellipse cx="222" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
-                    <ellipse cx="298" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
-                    <circle cx="227" cy="237" r="5.5" fill="#fff"></circle>
-                    <circle cx="303" cy="237" r="5.5" fill="#fff"></circle>
-                </g>
+                <ellipse cx="222" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
+                <ellipse cx="298" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
+                <circle cx="227" cy="237" r="5.5" fill="#fff"></circle>
+                <circle cx="303" cy="237" r="5.5" fill="#fff"></circle>
             </g>
         )}
         {look === 'shut' && <path d="M206 246q16 13 32 0M282 246q16 13 32 0" stroke-width="7"></path>}
