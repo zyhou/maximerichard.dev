@@ -23,8 +23,8 @@ to = "/info"
 status = 301
 
 [[redirects]]
-from = "/uses"
-to = "/setup"
+from = "/setup"
+to = "/uses"
 status = 301
 
 [[headers]]

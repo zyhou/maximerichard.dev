@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 
-const order = ['about', 'setup', 'info', 'links'];
+const order = ['about', 'uses', 'info', 'links'];
 
 export const textHeaders = { 'Content-Type': 'text/plain; charset=utf-8' };
 

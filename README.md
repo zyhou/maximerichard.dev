@@ -11,6 +11,6 @@ pnpm format   # oxfmt
 ```
 
 - `src/pages`: home, contact, 404 and the dynamic route for MDX pages
-- `src/content/pages`: content (About, Info, Links, Setup) in MDX
+- `src/content/pages`: content (About, Info, Links, Uses) in MDX
 - `src/components/CopyEmail.astro`: copy-email button (small script, no framework)
 - Netlify deploy: build, redirects and headers in `netlify.toml`

@@ -39,7 +39,7 @@ export const projects = [
 
 export const nav = [
     { href: '/', label: 'Home' },
-    { href: '/setup/', label: 'Setup' },
+    { href: '/uses/', label: 'Uses' },
     { href: '/about/', label: 'About' },
     { href: '/contact/', label: 'Contact' },
 ];
