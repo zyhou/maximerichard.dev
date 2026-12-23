@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
-/** Dans MDX, `<img>` reçoit les métadonnées brutes de l'image : on les passe à `<Image>` avec un `sizes` adapté à la colonne de texte (~700px). */
+/** In MDX, `<img>` receives the raw image metadata: pass it to `<Image>` with a `sizes` that fits the text column (~700px). */
 const { src, alt = '' } = Astro.props;
 ---
 

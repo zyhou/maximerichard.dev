@@ -26,7 +26,7 @@ const jsonLd = {
             '@id': `${Astro.site}#website`,
             url: Astro.site,
             name: site.author,
-            inLanguage: 'fr-FR',
+            inLanguage: 'en',
             author: { '@id': `${Astro.site}#person` },
         },
         ...(modified
@@ -36,7 +36,7 @@ const jsonLd = {
                       '@id': `${canonical}#webpage`,
                       url: canonical,
                       name: fullTitle,
-                      inLanguage: 'fr-FR',
+                      inLanguage: 'en',
                       isPartOf: { '@id': `${Astro.site}#website` },
                       dateModified: modified.toISOString(),
                   },
@@ -51,8 +51,8 @@ const jsonLd = {
             image: ogImage,
             description: site.summary,
             jobTitle: 'Staff Software Engineer',
-            knowsAbout: ['React', 'JavaScript', 'Open source', 'Claviers mécaniques', 'Obsidian'],
-            worksFor: { '@type': 'Organization', name: 'Qonto', url: 'https://qonto.com/fr' },
+            knowsAbout: ['React', 'JavaScript', 'Open source', 'Mechanical keyboards', 'Obsidian'],
+            worksFor: { '@type': 'Organization', name: 'Qonto', url: 'https://qonto.com/' },
             address: { '@type': 'PostalAddress', addressLocality: 'Nancy', addressCountry: 'FR' },
             sameAs: Object.values(social).map((s) => s.url),
         },
@@ -61,7 +61,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,7 +79,7 @@ const jsonLd = {
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={site.author} />
-        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:locale" content="en_US" />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
@@ -96,12 +96,12 @@ const jsonLd = {
         <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     </head>
     <body>
-        <a class="skip" href="#contenu">
-            Aller au contenu
+        <a class="skip" href="#content">
+            Skip to content
         </a>
         <header class="top">
             <div class="wrap top__in">
-                <a href="/" class="brand" translate="no" aria-label="Maxime Richard, accueil">
+                <a href="/" class="brand" translate="no" aria-label="Maxime Richard, home">
                     <Image
                         src={avatar}
                         width={44}
@@ -117,7 +117,7 @@ const jsonLd = {
                         Richard
                     </span>
                 </a>
-                <nav aria-label="Navigation principale">
+                <nav aria-label="Main navigation">
                     <ul>
                         {nav.map((item) => (
                             <li>
@@ -137,7 +137,7 @@ const jsonLd = {
                 </nav>
             </div>
         </header>
-        <main id="contenu">
+        <main id="content">
             <slot />
         </main>
         <footer class="foot">
@@ -147,7 +147,7 @@ const jsonLd = {
                     <p translate="no">
                         © {year} {site.author}
                     </p>
-                    <nav aria-label="Réseaux sociaux">
+                    <nav aria-label="Social networks">
                         <ul class="foot__social">
                             {Object.entries(social).map(([id, { label, url }]) => (
                                 <li>
@@ -258,14 +258,13 @@ const jsonLd = {
     }
 
     .foot {
-        margin-top: clamp(64px, 9vw, 120px);
         background: var(--ink);
         color: var(--paper);
         overflow: hidden;
     }
 
     .foot__big::before {
-        content: 'Salut.';
+        content: 'Hello.';
     }
 
     .foot__big {

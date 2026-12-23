@@ -1,16 +1,16 @@
 # maximerichard.dev
 
-Site personnel de Maxime Richard. Astro, pnpm. Statique, sans framework côté client.
+Maxime Richard's personal site. Astro, pnpm. Static, no client-side framework.
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:4321
-pnpm build    # sortie statique dans dist/
+pnpm build    # static output in dist/
 pnpm lint     # oxlint
 pnpm format   # oxfmt
 ```
 
-- `src/pages` : accueil, contact, 404 et la route dynamique des pages MDX
-- `src/content/pages` : contenu (À propos, Infos, Liens, Setup) en MDX
-- `src/components/CopyEmail.astro` : bouton de copie du mail (petit script, pas de framework)
-- Déploiement Netlify : `netlify.toml`, redirections et en-têtes aussi dans `netlify.toml`
+- `src/pages`: home, contact, 404 and the dynamic route for MDX pages
+- `src/content/pages`: content (About, Info, Links, Setup) in MDX
+- `src/components/CopyEmail.astro`: copy-email button (small script, no framework)
+- Netlify deploy: build, redirects and headers in `netlify.toml`

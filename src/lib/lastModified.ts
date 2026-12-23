@@ -2,9 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { statSync } from 'node:fs';
 
 /**
- * Date du dernier commit qui touche le fichier. Repli sur le mtime quand Git est
- * indisponible ou que le fichier n'est pas encore commité.
- * Un clone superficiel (shallow) donne la date du clone, pas celle du contenu.
+ * Date of the last commit touching the file. Falls back to mtime when Git is
+ * unavailable or the file is not committed yet.
+ * A shallow clone gives the clone date, not the content date.
  */
 export function lastModified(filePath: string): Date | undefined {
     try {

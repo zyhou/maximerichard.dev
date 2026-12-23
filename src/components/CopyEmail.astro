@@ -11,13 +11,13 @@ const { email } = Astro.props;
         {email}
     </a>
     <button type="button" class="btn btn--ghost" data-copy={email}>
-        Copier
+        Copy
     </button>
     <output class="sr-only"></output>
 </div>
 
 <script>
-    /** Le lien mailto reste le comportement par défaut sans JS : le bouton n'est qu'un raccourci. */
+    /** The mailto link stays the default without JS: the button is only a shortcut. */
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
         const status = button.parentElement?.querySelector('output');
 
@@ -29,10 +29,10 @@ const { email } = Astro.props;
                 window.location.href = `mailto:${email}`;
                 return;
             }
-            button.textContent = 'Copié !';
-            if (status) status.textContent = 'Adresse copiée';
+            button.textContent = 'Copied!';
+            if (status) status.textContent = 'Address copied';
             setTimeout(() => {
-                button.textContent = 'Copier';
+                button.textContent = 'Copy';
                 if (status) status.textContent = '';
             }, 2000);
         });

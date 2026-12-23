@@ -7,27 +7,27 @@ export const GET: APIRoute = async ({ site: origin }) => {
     const pages = await getOrderedPages();
 
     const sections = [
-        [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site : ${url('/')}`].join('\n'),
+        [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site: ${url('/')}`].join('\n'),
         ...pages.map((page) =>
             [
                 `# ${page.data.title}`,
                 '',
-                `Source : ${url(`/${page.id}/`)}`,
+                `Source: ${url(`/${page.id}/`)}`,
                 '',
                 toPlainMarkdown(page.body ?? '', origin),
             ].join('\n'),
         ),
         [
-            '# Communautés et projets',
+            '# Communities and projects',
             '',
-            ...projects.map((project) => `- [${project.title}](${project.link}) : ${project.description}`),
+            ...projects.map((project) => `- [${project.title}](${project.link}): ${project.description}`),
         ].join('\n'),
         [
             '# Contact',
             '',
-            `Source : ${url('/contact/')}`,
+            `Source: ${url('/contact/')}`,
             '',
-            `- E-mail : ${site.email}`,
+            `- Email: ${site.email}`,
             ...Object.values(social).map(({ label, url }) => `- [${label}](${url})`),
         ].join('\n'),
     ];

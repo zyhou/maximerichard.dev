@@ -19,7 +19,7 @@ const cards = projects.map((project, i) => ({ ...project, ...looks[i] }));
 const ticker = [
     'Staff Engineer',
     'Open source',
-    'Claviers mécaniques',
+    'Mechanical keyboards',
     'React',
     'Obsidian',
     'CrossFit',
@@ -33,9 +33,9 @@ const ticker = [
         <div class="wrap hero__in">
             <div class="hero__text">
                 <p class="hero__tag">
-                    <span class="pill">Nancy · télétravail</span>
-                    <a class="hero__more" href="/apropos/">
-                        Salut, moi c'est <span translate="no">Maxime</span>
+                    <span class="pill">Nancy · remote</span>
+                    <a class="hero__more" href="/about/">
+                        Hi, I'm <span translate="no">Maxime</span>
                     </a>
                 </p>
                 <h1 class="display display--xl">
@@ -44,18 +44,18 @@ const ticker = [
                     <span class="hl">Engineer.</span>
                 </h1>
                 <p class="hero__lead">
-                    Je travaille chez{' '}
-                    <a href="https://qonto.com/fr" rel="nofollow noopener noreferrer">
+                    I work at{' '}
+                    <a href="https://qonto.com/" rel="nofollow noopener noreferrer">
                         Qonto
                     </a>
-                    . Fan de React, d'<a href="/liens/">open source</a> et de <a href="/setup/">claviers mécaniques</a>.
+                    . Fan of React, <a href="/links/">open source</a> and <a href="/setup/">mechanical keyboards</a>.
                 </p>
                 <div class="hero__cta">
-                    <a class="btn" href="/apropos/">
-                        En savoir plus →
+                    <a class="btn" href="/about/">
+                        Learn more →
                     </a>
                     <a class="btn btn--ghost" href="/contact/">
-                        Me contacter
+                        Get in touch
                     </a>
                 </div>
             </div>
@@ -72,7 +72,7 @@ const ticker = [
                     <circle cx="80" cy="80" r="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="3"></circle>
                     <text font-family="Inter var, sans-serif" font-weight="800" font-size="15" fill="#1a1a1a">
                         <textPath href="#seal-circle" textLength="340" lengthAdjust="spacing">
-                            OPEN SOURCE · FAIT À NANCY ·
+                            OPEN SOURCE · MADE IN FRANCE ·
                         </textPath>
                     </text>
                     <text
@@ -112,7 +112,7 @@ const ticker = [
         <figure class="desk__photo drop" style="--tilt: -1.5deg">
             <Image
                 src={desk}
-                alt="Bureau de Maxime Richard"
+                alt="Maxime Richard's desk"
                 width={960}
                 widths={[480, 720, 960]}
                 sizes="(min-width: 900px) 520px, 90vw"
@@ -120,25 +120,24 @@ const ticker = [
         </figure>
         <div class="desk__text">
             <h2 class="display display--lg">
-                Un bureau,
+                A desk,
                 <br />
-                <span class="hl hl--mint">un clavier,</span>
+                <span class="hl hl--mint">a keyboard,</span>
                 <br />
-                une IPA.
+                an IPA.
             </h2>
             <p>
-                Passionné par la création rapide d'applications web, je passe mon temps entre code, veille et
-                personnalisation de mon setup.
+                Passionate about building web apps fast, I spend my time between code, tech watch and tweaking my setup.
             </p>
             <a class="btn" href="/setup/">
-                Voir le setup →
+                See the setup →
             </a>
         </div>
     </section>
 
-    <section class="wrap projects" aria-labelledby="projets">
-        <h2 id="projets" class="display display--lg">
-            Trois <span class="hl">projets</span>.
+    <section class="wrap projects" aria-labelledby="projects">
+        <h2 id="projects" class="display display--lg">
+            Three <span class="hl">projects</span>.
         </h2>
         <div class="projects__grid">
             {cards.map((p) => (
@@ -151,7 +150,7 @@ const ticker = [
                     <p>{p.description}</p>
                     <a class="project__link" href={p.link} rel="nofollow noopener noreferrer" target="_blank">
                         {p.linkText} <span aria-hidden="true">→</span>
-                        <span class="sr-only">(nouvel onglet)</span>
+                        <span class="sr-only">(new tab)</span>
                     </a>
                 </article>
             ))}
@@ -161,13 +160,13 @@ const ticker = [
     <section class="night">
         <div class="wrap night__in">
             <div>
-                <span class="pill pill--mint">En ligne</span>
+                <span class="pill pill--mint">Online</span>
                 <h2 class="display display--lg">
-                    Suis-moi,
+                    Follow me,
                     <br />
-                    <span class="night__plum">on partage.</span>
+                    <span class="night__plum">let's share.</span>
                 </h2>
-                <p>Veille technique, projets open source : ça se passe ici.</p>
+                <p>Tech watch, open source projects: it all happens here.</p>
             </div>
             <ul class="night__links">
                 {Object.entries(social).map(([id, { label, url }]) => (
@@ -184,11 +183,12 @@ const ticker = [
     <section class="cta">
         <div class="wrap cta__in">
             <h2 class="display display--lg">
-                Une question ?<br />
-                Un talk à proposer ?
+                A question?
+                <br />
+                A talk to pitch?
             </h2>
             <a class="btn" href="/contact/">
-                Écris-moi →
+                Write to me →
             </a>
         </div>
     </section>
@@ -492,10 +492,6 @@ const ticker = [
         flex-direction: column;
         align-items: center;
         gap: 28px;
-    }
-
-    :global(.foot) {
-        margin-top: 0;
     }
 
     .cta :global(.btn:hover) {

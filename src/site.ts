@@ -1,12 +1,12 @@
 export const site = {
     title: 'Maxime Richard - Staff Engineer',
     description:
-        "Site personnel de Maxime Richard (zyhou). Passionné par React, l'open source, les claviers mécaniques, Obsidian et le CrossFit.",
+        'Personal site of Maxime Richard (zyhou). Into React, open source, mechanical keyboards, Obsidian and CrossFit.',
     author: 'Maxime Richard',
     email: 'me@maximerichard.dev',
     npm: 'https://www.npmjs.com/~zyhou',
     talks: 'https://github.com/zyhou/talks',
-    summary: "Staff Engineer chez Qonto, basé à Nancy. Fan de React, d'open source et de claviers mécaniques.",
+    summary: 'Staff Engineer at Qonto, based in Nancy, France. Fan of React, open source and mechanical keyboards.',
 };
 
 export const social = {
@@ -19,29 +19,27 @@ export const projects = [
     {
         title: 'Apéro Web Nancy',
         link: 'https://aperowebnancy.netlify.app/',
-        linkText: 'Voir le site web',
-        description:
-            "Je gère le Meetup, une fois par mois environ 30-50 développeurs se retrouvent pour parler technique autour d'une bière.",
+        linkText: 'Visit the website',
+        description: 'I run this Meetup: once a month, around 30-50 developers get together to talk tech over a beer.',
     },
     {
         title: 'Lorraine Tech Hub',
         link: 'https://discord.gg/Q8X8Bxq',
-        linkText: 'Rejoindre le Discord',
+        linkText: 'Join the Discord',
         description:
-            "J'ai créé et j'anime un Discord communautaire qui rassemble les développeurs de Lorraine, c'est un endroit d'échanges et de partage.",
+            'I created and run a community Discord that brings together developers from Lorraine, a place to swap ideas and share.',
     },
     {
         title: 'Gremlins.js',
         link: 'https://github.com/marmelab/gremlins.js',
-        linkText: 'Voir sur GitHub',
-        description:
-            'Librairie de monkey testing pour vérifier la robustesse des applications web en libérant une horde de gremlins.',
+        linkText: 'View on GitHub',
+        description: 'Monkey testing library that checks how robust web apps are by unleashing a horde of gremlins.',
     },
 ];
 
 export const nav = [
-    { href: '/', label: 'Accueil' },
+    { href: '/', label: 'Home' },
     { href: '/setup/', label: 'Setup' },
-    { href: '/apropos/', label: 'À propos' },
+    { href: '/about/', label: 'About' },
     { href: '/contact/', label: 'Contact' },
 ];
