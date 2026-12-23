@@ -1,6 +1,6 @@
 # maximerichard.dev
 
-Maxime Richard's personal site. Astro, pnpm. Static, no client-side framework.
+This is the codebase behind [maximerichard.dev](https://maximerichard.dev/), my personal site. Built with Astro, fully static, no client-side framework.
 
 ```sh
 pnpm install
