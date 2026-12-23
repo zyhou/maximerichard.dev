@@ -235,8 +235,11 @@ a {
         }
     }
 
+    /** Longhands only: the CSS minifier folds animation-timeline into the shorthand, which browsers reject. */
     .drop {
-        animation: drop-in linear both;
+        animation-name: drop-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 0% entry 55%;
     }
