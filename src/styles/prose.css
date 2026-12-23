@@ -24,13 +24,32 @@
 }
 
 .prose h3 {
+    position: relative;
+    width: fit-content;
     margin-top: 1.8em;
     font-size: 1.2rem;
     font-weight: 800;
     letter-spacing: -0.01em;
 }
 
-.prose a:not(.btn) {
+.prose .anchor {
+    text-decoration: none;
+}
+
+.prose .anchor::before {
+    content: '#';
+    content: '#' / '';
+    position: absolute;
+    right: calc(100% + 0.15em);
+    color: var(--grey-700);
+    opacity: 0;
+}
+
+.prose .anchor:is(:hover, :focus-visible)::before {
+    opacity: 1;
+}
+
+.prose a:not(.btn, .anchor) {
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -39,7 +58,7 @@
     transition: background 0.15s ease;
 }
 
-.prose a:not(.btn):hover {
+.prose a:not(.btn, .anchor):hover {
     background: var(--plum);
     color: var(--black);
     text-decoration-color: var(--black);
@@ -50,7 +69,15 @@
     list-style: none;
 }
 
-.prose li {
+.prose ol {
+    padding-left: 1.6em;
+}
+
+.prose ol > li::marker {
+    font-weight: 800;
+}
+
+.prose ul > li {
     position: relative;
     padding-left: 1.6em;
 }
@@ -59,7 +86,7 @@
     margin-top: 0.55em;
 }
 
-.prose li::before {
+.prose ul > li::before {
     content: '';
     position: absolute;
     left: 0.15em;
@@ -96,6 +123,35 @@
     border-radius: 6px;
     background: var(--grey-100);
     font: 500 0.88em var(--font-mono);
+}
+
+.prose pre {
+    padding: 18px 22px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    overflow-x: auto;
+}
+
+.prose pre code {
+    padding: 0;
+    background: none;
+}
+
+.prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    text-align: left;
+}
+
+.prose th {
+    background: var(--mark);
+    font-weight: 800;
 }
 
 .prose img {

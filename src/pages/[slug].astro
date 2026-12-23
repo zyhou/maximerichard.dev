@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Page from '../layouts/Page.astro';
+import ProseH2 from '../components/ProseH2.astro';
+import ProseH3 from '../components/ProseH3.astro';
 import ProseImage from '../components/ProseImage.astro';
 import { lastModified } from '../lib/lastModified';
 
@@ -15,5 +17,5 @@ const updated = page.filePath ? lastModified(page.filePath) : undefined;
 ---
 
 <Page title={page.data.title} description={page.data.description} tint={page.data.tint} updated={updated}>
-    <Content components={{ img: ProseImage }} />
+    <Content components={{ h2: ProseH2, h3: ProseH3, img: ProseImage }} />
 </Page>
