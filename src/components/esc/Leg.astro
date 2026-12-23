@@ -1,0 +1,95 @@
+---
+import Shoe from './Shoe.astro';
+
+interface Props {
+    x: number;
+    side: 'near' | 'far';
+}
+
+const { x, side } = Astro.props;
+---
+
+<g class:list={['leg', `leg--${side}`]} transform={`translate(${x} 390)`} fill="none" stroke-linecap="round">
+    {[
+        { color: '#1a1a1a', width: 36 },
+        { color: '#dec7ff', width: 20 },
+    ].map(({ color, width }, i) => (
+        <g class="leg__thigh" stroke={color} stroke-width={width}>
+            <path d="M0 0V46" />
+            <g transform="translate(0 46)">
+                <g class="leg__shin">
+                    <path d="M0 0V34" />
+                    {i === 1 && <Shoe x={0} y={40} color="#fcdcc2" />}
+                </g>
+            </g>
+        </g>
+    ))}
+</g>
+
+<style>
+    .leg {
+        --thigh: -66deg;
+        --shin: 52deg;
+    }
+
+    .leg--far {
+        --thigh: 38deg;
+        --shin: 48deg;
+    }
+
+    .leg__thigh {
+        transform: rotate(var(--thigh));
+    }
+
+    .leg__shin {
+        transform: rotate(var(--shin));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .leg__thigh {
+            animation: leg-thigh var(--stride) step-end infinite;
+        }
+
+        .leg__shin {
+            animation: leg-shin var(--stride) step-end infinite;
+        }
+
+        .leg--far :is(.leg__thigh, .leg__shin) {
+            animation-delay: calc(var(--stride) / -2);
+        }
+
+        :global(.is-leaping) :is(.leg__thigh, .leg__shin) {
+            animation: none;
+        }
+    }
+
+    @keyframes leg-thigh {
+        0% {
+            transform: rotate(-66deg);
+        }
+        25% {
+            transform: rotate(-12deg);
+        }
+        50% {
+            transform: rotate(38deg);
+        }
+        75% {
+            transform: rotate(-24deg);
+        }
+    }
+
+    @keyframes leg-shin {
+        0% {
+            transform: rotate(52deg);
+        }
+        25% {
+            transform: rotate(16deg);
+        }
+        50% {
+            transform: rotate(48deg);
+        }
+        75% {
+            transform: rotate(104deg);
+        }
+    }
+</style>
