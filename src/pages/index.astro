@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
 import Icons from '../components/Icons.astro';
+import Cat from '../components/esc/Cat.astro';
+import BandRunner from '../components/esc/BandRunner.astro';
+import NightEyes from '../components/esc/NightEyes.astro';
 import { social, projects } from '../site';
 import desk from '../assets/images/desk_me.jpg';
 import aperoWeb from '../assets/images/apero_web_logo.png';
@@ -93,17 +96,22 @@ const ticker = [
 
     <div class="ticker-clip" aria-hidden="true">
         <div class="ticker">
-            <div class="ticker__track">
-                {[0, 1].map(() => (
-                    <ul>
-                        {ticker.map((word, i) => (
-                            <li class={i % 2 ? 'outline' : undefined}>
-                                {word}
-                                <span class="star">✺</span>
-                            </li>
-                        ))}
-                    </ul>
-                ))}
+            <div class="ticker__runner">
+                <BandRunner />
+            </div>
+            <div class="ticker__band">
+                <div class="ticker__track">
+                    {[0, 1].map(() => (
+                        <ul>
+                            {ticker.map((word, i) => (
+                                <li class={i % 2 ? 'outline' : undefined}>
+                                    {word}
+                                    <span class="star">✺</span>
+                                </li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
             </div>
         </div>
     </div>
@@ -141,23 +149,38 @@ const ticker = [
         </h2>
         <div class="projects__grid">
             {cards.map((p) => (
-                <article
-                    class="card project drop wiggle"
-                    style={`background:${p.tint};--tilt:${p.tilt};transform:rotate(${p.tilt})`}
-                >
-                    <Image src={p.image} alt="" width={96} class="project__logo" />
-                    <h3>{p.title}</h3>
-                    <p>{p.description}</p>
-                    <a class="project__link" href={p.link} rel="nofollow noopener noreferrer" target="_blank">
-                        {p.linkText} <span aria-hidden="true">→</span>
-                        <span class="sr-only">(new tab)</span>
-                    </a>
-                </article>
+                <div class="project-spot">
+                    <svg class="peek" viewBox="112 96 296 300" aria-hidden="true">
+                        <Cat tail={false} paws={false} />
+                    </svg>
+                    <article
+                        class="card project drop wiggle"
+                        style={`background:${p.tint};--tilt:${p.tilt};transform:rotate(${p.tilt})`}
+                    >
+                        <svg class="peek__paws" viewBox="170 370 180 56" aria-hidden="true">
+                            <g fill="#ebdcff" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round">
+                                <ellipse cx="212" cy="398" rx="32" ry="20"></ellipse>
+                                <ellipse cx="308" cy="398" rx="32" ry="20"></ellipse>
+                                <path d="M204 398v10M220 398v10M300 398v10M316 398v10" stroke-width="5"></path>
+                            </g>
+                        </svg>
+                        <Image src={p.image} alt="" width={96} class="project__logo" />
+                        <h3>{p.title}</h3>
+                        <p>{p.description}</p>
+                        <a class="project__link" href={p.link} rel="nofollow noopener noreferrer" target="_blank">
+                            {p.linkText} <span aria-hidden="true">→</span>
+                            <span class="sr-only">(new tab)</span>
+                        </a>
+                    </article>
+                </div>
             ))}
         </div>
     </section>
 
     <section class="night">
+        <div class="wrap night__eyes">
+            <NightEyes />
+        </div>
         <div class="wrap night__in">
             <div>
                 <span class="pill pill--mint">Online</span>
@@ -232,7 +255,7 @@ const ticker = [
     }
 
     .ticker-clip {
-        overflow: hidden;
+        overflow-x: clip;
         padding-block: 18px;
     }
 
@@ -288,11 +311,23 @@ const ticker = [
         transform: rotate(12deg);
     }
 
-    .ticker {
+    .ticker__band {
         padding-block: 14px;
         overflow: hidden;
         background: var(--night);
         color: var(--white);
+    }
+
+    .ticker__runner {
+        position: absolute;
+        left: calc(4vw + max(var(--gutter), (100vw - 1180px) / 2 + var(--gutter)) + 40px);
+        bottom: calc(100% - 9px);
+        width: clamp(92px, 11vw, 132px);
+        pointer-events: none;
+    }
+
+    .ticker {
+        position: relative;
         transform: rotate(-1.4deg);
         margin-inline: -4vw;
     }
@@ -382,7 +417,50 @@ const ticker = [
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 28px;
-        margin-top: 40px;
+        margin-top: 72px;
+    }
+
+    .project-spot {
+        position: relative;
+        display: grid;
+    }
+
+    .peek,
+    .peek__paws {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .peek {
+        --esc-line: var(--ink);
+
+        right: 34px;
+        top: -70px;
+        width: 92px;
+        transform: translateY(70%);
+    }
+
+    .peek__paws {
+        right: 49px;
+        top: -11px;
+        width: 56px;
+    }
+
+    .project-spot:is(:hover, :focus-within) :is(.peek, .peek__paws) {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .peek {
+            transition:
+                transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+                opacity 0.1s ease;
+        }
+
+        .peek__paws {
+            transition: opacity 0.1s ease 0.12s;
+        }
     }
 
     .project h3 {
@@ -416,10 +494,22 @@ const ticker = [
     }
 
     .night {
+        position: relative;
         margin-top: clamp(72px, 10vw, 132px);
         padding-block: clamp(56px, 8vw, 104px);
         background: var(--night);
         color: var(--white);
+    }
+
+    .night__eyes {
+        position: absolute;
+        inset: 18px 0 auto;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .night__eyes :global(.eyes) {
+        width: clamp(92px, 14vw, 150px);
     }
 
     .night__in {

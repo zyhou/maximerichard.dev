@@ -1,0 +1,45 @@
+<svg class="eyes" viewBox="150 100 340 184" aria-hidden="true" fill="none" stroke-linecap="round">
+    <path
+        d="M226 236L232 128Q236 108 254 120L310 172M414 236L408 128Q404 108 386 120L330 172"
+        stroke="#5a5a5a"
+        stroke-width="6"
+    ></path>
+    <g class="eyes__pair">
+        <ellipse cx="276" cy="216" rx="24" ry="29" fill="#f5f09d"></ellipse>
+        <ellipse cx="364" cy="216" rx="24" ry="29" fill="#f5f09d"></ellipse>
+        <rect x="271" y="194" width="10" height="44" rx="5" fill="#1a1a1a"></rect>
+        <rect x="359" y="194" width="10" height="44" rx="5" fill="#1a1a1a"></rect>
+    </g>
+    <path d="M311 252h18l-9 10Z" fill="#fcdcc2" stroke="#fcdcc2" stroke-width="4" stroke-linejoin="round"></path>
+    <path d="M206 244l-48 -9M206 266l-48 8M434 244l48 -9M434 266l48 8" stroke="#fff" stroke-width="5"></path>
+</svg>
+
+<style>
+    .eyes {
+        display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .eyes {
+            display: block;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .eyes__pair {
+            transform-origin: 320px 216px;
+            animation: night-blink 6s infinite;
+        }
+    }
+
+    @keyframes night-blink {
+        0%,
+        92%,
+        100% {
+            transform: scaleY(1);
+        }
+        95% {
+            transform: scaleY(0.06);
+        }
+    }
+</style>

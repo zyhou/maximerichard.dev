@@ -1,0 +1,23 @@
+---
+import Cat from './Cat.astro';
+import Limb from './Limb.astro';
+import Paw from './Paw.astro';
+import Shoe from './Shoe.astro';
+---
+
+<g transform="translate(4 -36) rotate(9 260 280)">
+    <Limb d="M160 352C100 372 84 316 40 332" />
+    <Limb d="M216 380Q196 440 122 424">
+        <Shoe x={112} y={420} rotate={78} color="#fcdcc2" />
+    </Limb>
+    <Limb d="M162 296Q112 326 96 268">
+        <Paw x={96} y={262} />
+    </Limb>
+    <Cat tail={false} paws={false} band bib faceShift={14} />
+    <Limb d="M300 384Q374 380 378 424L362 464">
+        <Shoe x={362} y={474} rotate={-9} color="#fcdcc2" />
+    </Limb>
+    <Limb d="M358 316Q418 344 432 280">
+        <Paw x={434} y={272} />
+    </Limb>
+</g>

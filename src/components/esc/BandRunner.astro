@@ -1,0 +1,53 @@
+---
+import Runner from './Runner.astro';
+---
+
+<svg class="band-runner" viewBox="-60 44 546 440">
+    <path
+        class="band-runner__speed"
+        d="M-90 250h70M-120 296h62M-84 342h46"
+        stroke-width="9"
+        stroke-linecap="round"
+    ></path>
+    <g class="band-runner__body">
+        <Runner />
+    </g>
+</svg>
+
+<style>
+    .band-runner {
+        --esc-line: var(--ink);
+
+        overflow: visible;
+    }
+
+    .band-runner__speed {
+        stroke: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .band-runner__body {
+            transform-origin: 366px 470px;
+            animation: stride 0.45s ease-in-out infinite alternate;
+        }
+
+        .band-runner__speed {
+            animation: rush 0.45s ease-in-out infinite alternate;
+        }
+    }
+
+    @keyframes stride {
+        from {
+            transform: rotate(2deg);
+        }
+        to {
+            transform: translateY(-8px) rotate(-3deg);
+        }
+    }
+
+    @keyframes rush {
+        to {
+            transform: translateX(-16px);
+        }
+    }
+</style>

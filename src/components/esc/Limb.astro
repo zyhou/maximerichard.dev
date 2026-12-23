@@ -1,0 +1,13 @@
+---
+interface Props {
+    d: string;
+}
+
+const { d } = Astro.props;
+---
+
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d={d} stroke="#1a1a1a" stroke-width="36"></path>
+    <path d={d} stroke="#dec7ff" stroke-width="20"></path>
+    <slot />
+</g>

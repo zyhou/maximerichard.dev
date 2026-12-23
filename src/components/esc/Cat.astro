@@ -1,0 +1,97 @@
+---
+interface Props {
+    look?: 'open' | 'shut' | 'effort' | 'happy';
+    paws?: boolean;
+    tail?: boolean;
+    band?: boolean;
+    bib?: boolean;
+    grit?: boolean;
+    label?: boolean;
+    faceShift?: number;
+}
+
+const {
+    look = 'open',
+    paws = true,
+    tail = true,
+    band = false,
+    bib = false,
+    grit = false,
+    label = true,
+    faceShift = 0,
+} = Astro.props;
+const tailPath = 'M356 372C452 384 462 310 428 276C404 250 430 214 456 234';
+---
+
+<g fill="none" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    {tail && (
+        <g class="esc-tail">
+            <path d={tailPath} stroke-width="38"></path>
+            <path d={tailPath} stroke="#dec7ff" stroke-width="22"></path>
+        </g>
+    )}
+    <path d="M166 210L170 118Q174 100 190 110L252 168ZM354 210L350 118Q346 100 330 110L268 168Z" fill="#dec7ff"></path>
+    <path d="M183 170L186 136L212 162ZM337 170L334 136L308 162Z" fill="#fcdcc2" stroke="none"></path>
+    <rect x="156" y="178" width="224" height="232" rx="50" fill="#1a1a1a" stroke="none"></rect>
+    <rect x="148" y="164" width="224" height="232" rx="50" fill="#dec7ff"></rect>
+    <rect x="174" y="188" width="172" height="130" rx="38" fill="#ebdcff" stroke="none"></rect>
+    <g fill="#fcdcc2" stroke="none">
+        <ellipse cx="200" cy="276" rx="14" ry="9"></ellipse>
+        <ellipse cx="320" cy="276" rx="14" ry="9"></ellipse>
+    </g>
+    {band && <rect x="148" y="184" width="224" height="26" fill="#f5f09d" stroke-width="7"></rect>}
+    <g transform={faceShift ? `translate(${faceShift} 0)` : undefined}>
+        {look === 'open' && (
+            <g class="esc-gaze" stroke="none">
+                <g class="esc-eyes">
+                    <ellipse cx="222" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
+                    <ellipse cx="298" cy="244" rx="14" ry="18" fill="#1a1a1a"></ellipse>
+                    <circle cx="227" cy="237" r="5.5" fill="#fff"></circle>
+                    <circle cx="303" cy="237" r="5.5" fill="#fff"></circle>
+                </g>
+            </g>
+        )}
+        {look === 'shut' && <path d="M206 246q16 13 32 0M282 246q16 13 32 0" stroke-width="7"></path>}
+        {look === 'happy' && <path d="M206 252q16 -22 32 0M282 252q16 -22 32 0" stroke-width="7"></path>}
+        {look === 'effort' && <path d="M208 232l24 13l-24 13M312 232l-24 13l24 13" stroke-width="7"></path>}
+        <path d="M252 266h16l-8 9Z" fill="#1a1a1a" stroke-width="5"></path>
+        {grit ? (
+            <>
+                <rect x="236" y="282" width="48" height="22" rx="8" fill="#fff" stroke-width="6"></rect>
+                <path d="M252 284v18M268 284v18" stroke-width="4"></path>
+            </>
+        ) : (
+            <path d="M242 282q9 12 18 0q9 12 18 0" stroke-width="6"></path>
+        )}
+    </g>
+    <path d="M164 258l-20 -4M164 276l-20 3M356 258l20 -4M356 276l20 3" stroke-width="5"></path>
+    <path
+        d="M142 253.6l-18 -3.6M142 279.3l-18 2.7M382 252.8l14 -2.8M382 279.9l14 2.1"
+        stroke-width="5"
+        style="stroke: var(--esc-line, #1a1a1a)"
+    ></path>
+    {bib && <rect x="204" y="324" width="112" height="50" rx="6" fill="#fff" stroke-width="6"></rect>}
+    {label && (
+        <text
+            x="260"
+            y={bib ? 359 : 356}
+            text-anchor="middle"
+            font-family="ui-monospace, Menlo, monospace"
+            font-weight="700"
+            font-size="30"
+            letter-spacing="0"
+            fill="#1a1a1a"
+            stroke="none"
+            style="text-transform: none"
+        >
+            esc
+        </text>
+    )}
+    {paws && (
+        <>
+            <ellipse cx="212" cy="398" rx="32" ry="20" fill="#ebdcff"></ellipse>
+            <ellipse cx="308" cy="398" rx="32" ry="20" fill="#ebdcff"></ellipse>
+            <path d="M204 398v10M220 398v10M300 398v10M316 398v10" stroke-width="5"></path>
+        </>
+    )}
+</g>
