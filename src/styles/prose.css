@@ -11,6 +11,7 @@
 }
 
 .prose h2 {
+    position: relative;
     margin-top: 2em;
     font-size: clamp(1.7rem, 3.4vw, 2.3rem);
     font-weight: 900;
