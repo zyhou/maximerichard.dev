@@ -49,7 +49,7 @@ const jsonLd = {
             name: site.author,
             alternateName: 'zyhou',
             url: Astro.site,
-            image: ogImage,
+            image: new URL('/icon-512.png', Astro.site),
             description: site.summary,
             jobTitle: 'Staff Software Engineer',
             knowsAbout: ['React', 'JavaScript', 'Open source', 'Mechanical keyboards', 'Obsidian'],
