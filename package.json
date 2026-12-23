@@ -1,7 +1,7 @@
 {
     "name": "maximerichard-dev",
     "private": true,
-    "description": "Site personnel de Maxime Richard",
+    "description": "Maxime Richard's personal site",
     "type": "module",
     "scripts": {
         "dev": "astro dev",

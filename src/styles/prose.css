@@ -19,9 +19,6 @@
     letter-spacing: -0.03em;
     text-transform: uppercase;
     text-wrap: balance;
-}
-
-.prose h2 {
     background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 94%, transparent 94%);
     width: fit-content;
 }

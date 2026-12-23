@@ -105,16 +105,8 @@ a {
     text-wrap: balance;
 }
 
-.display--xl {
-    font-size: clamp(3rem, 11vw, 8.5rem);
-}
-
 .display--lg {
     font-size: clamp(2.4rem, 7vw, 5rem);
-}
-
-.display--md {
-    font-size: clamp(2rem, 4.6vw, 3.4rem);
 }
 
 .hl {
@@ -127,16 +119,8 @@ a {
     letter-spacing: -0.04em;
 }
 
-.hl--plum {
-    background: var(--plum);
-}
-
 .hl--mint {
     background: var(--mint);
-}
-
-.mono {
-    font-family: var(--font-mono);
 }
 
 .pill {
