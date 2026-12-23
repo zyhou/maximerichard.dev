@@ -67,6 +67,7 @@ const jsonLd = {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{fullTitle}</title>
         <meta name="description" content={description} />
+        <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#1a1a1a" />
         <meta name="author" content={site.author} />
         <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
@@ -224,6 +225,7 @@ const jsonLd = {
 
     .top nav a:hover {
         background: var(--mustard);
+        color: var(--black);
     }
 
     @media (max-width: 640px) {
@@ -258,8 +260,8 @@ const jsonLd = {
     }
 
     .foot {
-        background: var(--ink);
-        color: var(--paper);
+        background: var(--night);
+        color: var(--white);
         overflow: hidden;
     }
 
@@ -317,7 +319,7 @@ const jsonLd = {
 
     .foot__social a:hover {
         background: var(--mint);
-        color: var(--ink);
+        color: var(--black);
     }
 
     .foot :focus-visible {

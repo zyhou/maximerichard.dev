@@ -1,14 +1,20 @@
 :root {
-    --ink: #1a1a1a;
-    --paper: #ffffff;
-    --grey-700: #3d3d3d;
+    color-scheme: light dark;
+
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --ink: light-dark(var(--black), #f5f5f5);
+    --paper: light-dark(var(--white), var(--black));
+    --night: light-dark(var(--black), #242424);
+    --grey-700: light-dark(#3d3d3d, #bdbdbd);
     --grey-200: #e8e8e8;
-    --grey-100: #f5f5f5;
+    --grey-100: light-dark(#f5f5f5, #2a2a2a);
     --plum: #dec7ff;
     --blueberry: #cfdeff;
     --mint: #c3f7f3;
     --peach: #fcdcc2;
     --mustard: #f5f09d;
+    --mark: light-dark(var(--mustard), #4f4d33);
 
     --font-sans: var(--font-inter), system-ui, sans-serif;
     --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -116,6 +122,7 @@ a {
     padding: 0.02em 0.16em 0.06em;
     background: var(--mustard);
     border-radius: 0.14em;
+    color: var(--black);
     transform: rotate(-2deg);
     letter-spacing: -0.04em;
 }
@@ -138,6 +145,7 @@ a {
     border: 2px solid var(--ink);
     border-radius: 999px;
     background: var(--plum);
+    color: var(--black);
     font: 500 0.78rem/1.6 var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -197,7 +205,11 @@ a {
     border: 3px solid var(--ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    color: var(--ink);
+    color: var(--black);
+}
+
+.card :focus-visible {
+    outline-color: var(--black);
 }
 
 @media (prefers-reduced-motion: no-preference) {
