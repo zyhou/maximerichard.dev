@@ -1,0 +1,54 @@
+[build]
+command = "pnpm build"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "26"
+
+[[redirects]]
+from = "/me"
+to = "/about/"
+status = 301
+
+[[redirects]]
+from = "/apropos"
+to = "/about/"
+status = 301
+
+[[redirects]]
+from = "/liens"
+to = "/links/"
+status = 301
+
+[[redirects]]
+from = "/infos"
+to = "/info/"
+status = 301
+
+[[redirects]]
+from = "/setup"
+to = "/uses/"
+status = 301
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+Content-Security-Policy = "frame-ancestors 'none'"
+
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*.png"
+[headers.values]
+Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/favicon.svg"
+[headers.values]
+Cache-Control = "public, max-age=86400"

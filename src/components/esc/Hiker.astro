@@ -1,0 +1,40 @@
+---
+import Cat from './Cat.astro';
+import Limb from './Limb.astro';
+import Paw from './Paw.astro';
+import Shoe from './Shoe.astro';
+---
+
+<svg class="hiker" viewBox="124 96 272 340">
+    <Limb d="M214 384V426" />
+    <Limb d="M306 384V426" />
+    <Shoe x={206} y={436} color="#fcdcc2" flip />
+    <Shoe x={314} y={436} color="#fcdcc2" />
+    <Cat tail={false} paws={false} band />
+    <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M176 318L232 330L288 318L344 330V420L288 408L232 420L176 408Z" fill="#fff" stroke-width="7"></path>
+        <path d="M232 330V420M288 318V408" stroke-width="5"></path>
+        <path d="M194 392q20 -34 44 -18t40 -10" stroke-width="5" stroke-dasharray="3 11"></path>
+        <path d="M304 350l18 18M322 350l-18 18" stroke-width="6"></path>
+    </g>
+    <Paw x={172} y={366} />
+    <Paw x={348} y={372} />
+</svg>
+
+<script>
+    import { followPointer } from '../../lib/followPointer';
+
+    followPointer('.hiker');
+</script>
+
+<style>
+    .hiker {
+        overflow: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hiker :global(.esc-gaze) {
+            transition: transform 0.12s ease-out;
+        }
+    }
+</style>

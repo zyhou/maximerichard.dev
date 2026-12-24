@@ -1,0 +1,584 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Icons from '../components/Icons.astro';
+import Cat from '../components/esc/Cat.astro';
+import BandRunner from '../components/esc/BandRunner.astro';
+import NightEyes from '../components/esc/NightEyes.astro';
+import { projects } from '../projects';
+import { social } from '../site';
+import desk from '../assets/images/desk_me.jpg';
+
+const ticker = [
+    'Staff Engineer',
+    'Open source',
+    'Mechanical keyboards',
+    'React',
+    'Obsidian',
+    'CrossFit',
+    'Apéro Web',
+    'IPA',
+];
+---
+
+<Base>
+    <section class="hero">
+        <div class="wrap hero__in">
+            <div class="hero__text">
+                <p class="hero__tag">
+                    <span class="pill">France · remote</span>
+                    <span class="hero__hi">
+                        Hi, I'm <span translate="no">Maxime Richard</span>
+                    </span>
+                </p>
+                <h1 class="display">
+                    Staff
+                    <br />
+                    <span class="hl">Engineer.</span>
+                </h1>
+                <p class="hero__lead">
+                    I work at{' '}
+                    <a href="https://qonto.com/" rel="noopener noreferrer">
+                        Qonto
+                    </a>
+                    . Fan of React, <a href="/links/">open source</a> and <a href="/uses/">mechanical keyboards</a>.
+                </p>
+                <div class="hero__cta">
+                    <a class="btn" href="/about/">
+                        Learn more →
+                    </a>
+                    <a class="btn btn--ghost" href="/contact/">
+                        Get in touch
+                    </a>
+                </div>
+            </div>
+            <div class="hero__art">
+                <div class="hero__blob" aria-hidden="true"></div>
+                <div class="hero__mascot">
+                    <Mascot />
+                </div>
+                <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+                    <defs>
+                        <path id="seal-circle" d="M80 80m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"></path>
+                    </defs>
+                    <circle cx="80" cy="80" r="76" fill="#f5f09d" stroke="#1a1a1a" stroke-width="4"></circle>
+                    <circle cx="80" cy="80" r="46" fill="#dec7ff" stroke="#1a1a1a" stroke-width="3"></circle>
+                    <text font-weight="800" font-size="15" fill="#1a1a1a">
+                        <textPath href="#seal-circle" textLength="340" lengthAdjust="spacing">
+                            OPEN SOURCE · MADE IN FRANCE ·
+                        </textPath>
+                    </text>
+                    <text x="80" y="92" text-anchor="middle" font-weight="900" font-size="34" fill="#1a1a1a">
+                        &lt;/&gt;
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker-clip" aria-hidden="true">
+        <div class="ticker">
+            <div class="ticker__runner">
+                <BandRunner />
+            </div>
+            <div class="ticker__band">
+                <div class="ticker__track">
+                    {[0, 1].map(() => (
+                        <ul>
+                            {ticker.map((word, i) => (
+                                <li class={i % 2 ? 'outline' : undefined}>
+                                    {word}
+                                    <span class="star">✺</span>
+                                </li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="wrap desk">
+        <figure class="desk__photo drop" style="--tilt: -1.5deg">
+            <Image
+                src={desk}
+                alt="Maxime Richard's desk"
+                width={960}
+                widths={[480, 720, 960]}
+                sizes="(min-width: 900px) 520px, 90vw"
+            />
+        </figure>
+        <div class="desk__text">
+            <h2 class="display display--lg">
+                A desk,
+                <br />
+                <span class="hl hl--mint">a keyboard,</span>
+                <br />
+                an IPA.
+            </h2>
+            <p>
+                Passionate about building web apps fast, I spend my time between code, tech watch and tweaking my setup.
+            </p>
+            <a class="btn" href="/uses/">
+                See what I use →
+            </a>
+        </div>
+    </section>
+
+    <section class="wrap projects" aria-labelledby="projects">
+        <h2 id="projects" class="display display--lg">
+            Three <span class="hl">projects</span>.
+        </h2>
+        <div class="projects__grid">
+            {projects.map((p) => (
+                <div class="project-spot">
+                    <svg class="peek" viewBox="112 96 296 300" aria-hidden="true">
+                        <Cat tail={false} paws={false} />
+                    </svg>
+                    <article
+                        class="card project drop wiggle"
+                        style={`background:var(--${p.tint});--tilt:${p.tilt};transform:rotate(${p.tilt})`}
+                    >
+                        <svg class="peek__paws" viewBox="170 370 180 56" aria-hidden="true">
+                            <g fill="#ebdcff" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round">
+                                <ellipse cx="212" cy="398" rx="32" ry="20"></ellipse>
+                                <ellipse cx="308" cy="398" rx="32" ry="20"></ellipse>
+                                <path d="M204 398v10M220 398v10M300 398v10M316 398v10" stroke-width="5"></path>
+                            </g>
+                        </svg>
+                        <Image src={p.image} alt="" width={96} class="project__logo" />
+                        <h3>{p.title}</h3>
+                        <p>{p.description}</p>
+                        <a class="project__link" href={p.link} rel="noopener noreferrer" target="_blank">
+                            {p.linkText} <span aria-hidden="true">→</span>
+                            <span class="sr-only">(new tab)</span>
+                        </a>
+                    </article>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="night">
+        <div class="wrap night__eyes">
+            <NightEyes />
+        </div>
+        <div class="wrap night__in">
+            <div>
+                <span class="pill pill--mint">Online</span>
+                <h2 class="display display--lg">
+                    Follow me,
+                    <br />
+                    <span class="night__plum">let's share.</span>
+                </h2>
+                <p>Tech watch, open source projects: it all happens here.</p>
+            </div>
+            <ul class="night__links">
+                {Object.entries(social).map(([id, { label, url }]) => (
+                    <li>
+                        <a href={url} rel="me noopener noreferrer">
+                            <Icons name={id as keyof typeof social} /> {label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="wrap cta__in">
+            <h2 class="display display--lg">
+                A question?
+                <br />
+                A talk to pitch?
+            </h2>
+            <a class="btn" href="/contact/">
+                Write to me →
+            </a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .hero {
+        padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 96px);
+    }
+
+    .hero__in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+    }
+
+    .hero__tag {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        margin: 0 0 18px;
+    }
+
+    .hero__hi {
+        font-weight: 600;
+    }
+
+    .hero h1 {
+        margin-bottom: 28px;
+        font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+    }
+
+    .hero .hl,
+    .desk .hl {
+        white-space: nowrap;
+    }
+
+    .ticker-clip {
+        overflow-x: clip;
+        padding-block: 18px;
+    }
+
+    .hero__lead {
+        max-width: 52ch;
+        margin: 0 0 14px;
+        font-size: 1.15rem;
+    }
+
+    .hero__lead a {
+        font-weight: 700;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--plum);
+    }
+
+    .hero__lead a:hover {
+        background: var(--plum);
+        color: var(--black);
+    }
+
+    .hero__cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .hero__art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+    }
+
+    .hero__blob {
+        position: absolute;
+        inset: 6% 0 0 6%;
+        border-radius: 50%;
+        background: var(--blueberry);
+    }
+
+    .hero__mascot {
+        position: relative;
+        width: 88%;
+    }
+
+    .seal {
+        position: absolute;
+        top: -2%;
+        right: 0;
+        width: clamp(88px, 15vw, 150px);
+        transform: rotate(12deg);
+    }
+
+    .ticker__band {
+        padding-block: 14px;
+        overflow: hidden;
+        background: var(--night);
+        color: var(--white);
+    }
+
+    .ticker__runner {
+        position: absolute;
+        left: calc(4vw + max(var(--gutter), (100vw - 1180px) / 2 + var(--gutter)) + 40px);
+        bottom: calc(100% - 9px);
+        width: clamp(92px, 11vw, 132px);
+        pointer-events: none;
+    }
+
+    .ticker {
+        position: relative;
+        transform: rotate(-1.4deg);
+        margin-inline: -4vw;
+    }
+
+    .ticker__track {
+        display: flex;
+        width: max-content;
+    }
+
+    .ticker ul {
+        display: flex;
+        flex: none;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ticker li {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding-right: 28px;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .ticker .outline {
+        color: transparent;
+        -webkit-text-stroke: 2px var(--white);
+    }
+
+    .star {
+        color: var(--mustard);
+        -webkit-text-stroke: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ticker__track {
+            animation: ticker 36s linear infinite;
+        }
+
+        @keyframes ticker {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+    }
+
+    .desk {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        padding-block: clamp(72px, 10vw, 132px) 0;
+    }
+
+    .desk__photo {
+        margin: 0;
+        border: 4px solid var(--ink);
+        border-radius: var(--radius);
+        box-shadow:
+            10px 10px 0 var(--plum),
+            10px 10px 0 3px var(--ink);
+        overflow: hidden;
+        transform: rotate(-1.5deg);
+    }
+
+    .desk__photo img {
+        width: 100%;
+    }
+
+    .desk__text p {
+        max-width: 46ch;
+        margin: 22px 0 26px;
+        font-size: 1.15rem;
+    }
+
+    .projects {
+        padding-block: clamp(72px, 10vw, 132px) 0;
+    }
+
+    .projects__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 28px;
+        margin-top: 72px;
+    }
+
+    .project-spot {
+        position: relative;
+        display: grid;
+    }
+
+    .peek,
+    .peek__paws {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .peek {
+        --esc-line: var(--ink);
+
+        right: 34px;
+        top: -70px;
+        width: 92px;
+        transform: translateY(70%);
+    }
+
+    .peek__paws {
+        right: 49px;
+        top: -11px;
+        width: 56px;
+    }
+
+    .project-spot:is(:hover, :focus-within) :is(.peek, .peek__paws) {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .peek {
+            transition:
+                transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+                opacity 0.1s ease;
+        }
+
+        .peek__paws {
+            transition: opacity 0.1s ease 0.12s;
+        }
+    }
+
+    .project h3 {
+        margin: 6px 0 0;
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+
+    .project p {
+        margin: 0;
+    }
+
+    .project :global(.project__logo) {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        background: var(--white);
+        padding: 6px;
+    }
+
+    .project__link {
+        margin-top: auto;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+    }
+
+    .night {
+        position: relative;
+        margin-top: clamp(72px, 10vw, 132px);
+        padding-block: clamp(56px, 8vw, 104px);
+        background: var(--night);
+        color: var(--white);
+    }
+
+    .night__eyes {
+        position: absolute;
+        inset: 18px 0 auto;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .night__eyes :global(.eyes) {
+        width: clamp(92px, 14vw, 150px);
+    }
+
+    .night__in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+    }
+
+    .night h2 {
+        margin: 14px 0 18px;
+    }
+
+    .night__plum {
+        color: var(--plum);
+    }
+
+    .night p {
+        max-width: 44ch;
+        margin: 0;
+        color: var(--grey-200);
+    }
+
+    .pill--mint {
+        background: var(--mint);
+    }
+
+    .night__links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .night__links a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 20px;
+        border: 3px solid var(--white);
+        border-radius: var(--radius);
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .night__links a:hover {
+        background: var(--plum);
+        color: var(--black);
+    }
+
+    .night :focus-visible {
+        outline-color: var(--plum);
+    }
+
+    .cta {
+        padding-block: clamp(56px, 8vw, 104px);
+        color-scheme: light;
+        background: var(--plum);
+        color: var(--ink);
+        text-align: center;
+    }
+
+    .cta__in {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .cta :global(.btn:hover) {
+        box-shadow: 4px 4px 0 var(--paper);
+    }
+
+    @media (max-width: 860px) {
+        .hero__in,
+        .desk,
+        .night__in {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero__art {
+            max-width: 440px;
+            margin-inline: auto;
+        }
+    }
+</style>

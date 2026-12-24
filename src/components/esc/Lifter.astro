@@ -1,0 +1,51 @@
+---
+import Cat from './Cat.astro';
+import Limb from './Limb.astro';
+import Paw from './Paw.astro';
+import Shoe from './Shoe.astro';
+---
+
+<svg class="lifter" viewBox="-14 -20 552 536" aria-hidden="true">
+    <g>
+        <path d="M-6 74H530" stroke="#1a1a1a" stroke-width="20" stroke-linecap="round"></path>
+        <path d="M-6 74H530" stroke="#fff" stroke-width="7" stroke-linecap="round"></path>
+        {[
+            [84, -1],
+            [436, 1],
+        ].map(([x, side]) => (
+            <g transform={`translate(${x} 74) scale(${side} 1)`} stroke="#1a1a1a" stroke-width="8">
+                <rect y="-84" width="34" height="168" rx="13" fill="#f5f09d" />
+                <rect x="34" y="-66" width="28" height="132" rx="12" fill="#c3f7f3" />
+                <rect x="62" y="-34" width="20" height="68" rx="9" fill="#fcdcc2" />
+            </g>
+        ))}
+    </g>
+    <g transform="translate(0 48)">
+        <Limb d="M356 356C442 372 456 312 428 284C410 262 430 238 450 252" />
+        <Limb d="M210 384L196 424" />
+        <Limb d="M310 384L324 424" />
+        <Shoe x={198} y={426} color="#cfdeff" flip />
+        <Shoe x={322} y={426} color="#cfdeff" />
+        <Cat look="effort" tail={false} paws={false} band grit />
+    </g>
+    <Limb d="M150 326Q88 240 142 92">
+        <Paw x={143} y={76} />
+    </Limb>
+    <Limb d="M370 326Q432 240 378 92">
+        <Paw x={377} y={76} />
+    </Limb>
+</svg>
+
+<style>
+    :global(.prose h2:has(.lifter)) {
+        margin-top: 104px;
+    }
+
+    .lifter {
+        position: absolute;
+        left: calc(100% + 14px);
+        bottom: 0;
+        width: 108px;
+        max-width: none;
+    }
+</style>

@@ -1,0 +1,43 @@
+import type { APIRoute } from 'astro';
+import { projects } from '../projects';
+import { site, social } from '../site';
+import { textHeaders } from '../lib/llms';
+import { getOrderedPages } from '../lib/pages';
+
+export const GET: APIRoute = async ({ site: origin }) => {
+    const url = (path: string) => new URL(path, origin).href;
+    const pages = await getOrderedPages();
+
+    const lines = [
+        `# ${site.author}`,
+        '',
+        `> ${site.summary}`,
+        '',
+        'Personal site in English, static HTML.',
+        '',
+        `- [All content in a single file](${url('/llms-full.txt')})`,
+        '',
+        '## Pages',
+        '',
+        `- [Home](${url('/')}): ${site.description}`,
+        ...pages.map((page) => `- [${page.data.title}](${url(`/${page.id}/`)}): ${page.data.description}`),
+        `- [Contact](${url('/contact/')}): Email address and social networks to get in touch.`,
+        '',
+        '## Communities and projects',
+        '',
+        ...projects.map((project) => `- [${project.title}](${project.link}): ${project.description}`),
+        '',
+        '## Profiles',
+        '',
+        `- [npm](${site.npm})`,
+        `- [Talks](${site.talks})`,
+        ...Object.values(social).map(({ label, url }) => `- [${label}](${url})`),
+        '',
+        '## Contact',
+        '',
+        `- ${site.email}`,
+        '',
+    ];
+
+    return new Response(lines.join('\n'), { headers: textHeaders });
+};

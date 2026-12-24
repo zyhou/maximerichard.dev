@@ -1,0 +1,83 @@
+---
+import Cat from './esc/Cat.astro';
+
+const keys = [
+    { x: 48, color: '#f5f09d' },
+    { x: 112, color: '#fff' },
+    { x: 176, color: '#fff', width: 166 },
+    { x: 356, color: '#fff' },
+    { x: 420, color: '#fcdcc2' },
+];
+---
+
+<svg
+    class="mascot"
+    viewBox="-12 20 512 484"
+    role="img"
+    aria-label="Esc, a purple keycap cat, sitting on a keyboard next to a ball of cable"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+>
+    <rect x="34" y="404" width="462" height="96" rx="28" fill="#1a1a1a"></rect>
+    <g stroke="#1a1a1a" stroke-width="6">
+        <rect x="26" y="392" width="462" height="96" rx="28" fill="#c3f7f3" stroke-width="8"></rect>
+        {keys.map(({ x, color, width = 50 }) => (
+            <rect x={x} y="412" width={width} height="48" rx="13" fill={color} />
+        ))}
+    </g>
+    <Cat />
+    <path class="mascot__cable" d="M58 392C14 388 0 416 4 446" stroke-width="8"></path>
+    <g stroke="#1a1a1a" stroke-width="6">
+        <rect x="-8" y="444" width="24" height="30" rx="6" fill="#fcdcc2"></rect>
+        <path d="M-2 474v12h12v-12" fill="#fff"></path>
+        <circle cx="86" cy="368" r="38" fill="#f5f09d" stroke-width="8"></circle>
+        <path
+            d="M54 356Q86 338 118 352M50 374Q88 356 122 374M62 394Q92 376 116 390M72 334Q56 366 76 402"
+            stroke-width="5"
+        ></path>
+    </g>
+    <g transform="translate(20 62) rotate(-6)" stroke="#1a1a1a" stroke-width="6">
+        <path d="M90 50L118 82L120 48Z" fill="#fff"></path>
+        <rect width="144" height="54" rx="18" fill="#fff"></rect>
+        <rect x="93" y="42" width="24" height="9" fill="#fff" stroke="none"></rect>
+        <text
+            x="72"
+            y="35"
+            text-anchor="middle"
+            font-family="ui-monospace, Menlo, monospace"
+            font-weight="700"
+            font-size="22"
+            fill="#1a1a1a"
+            stroke="none"
+        >
+            git purr
+        </text>
+    </g>
+</svg>
+
+<script>
+    import { followPointer } from '../lib/followPointer';
+
+    followPointer('.mascot');
+</script>
+
+<style>
+    .mascot {
+        --esc-line: var(--black);
+
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .mascot__cable {
+        stroke: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mascot :global(.esc-gaze) {
+            transition: transform 0.12s ease-out;
+        }
+    }
+</style>

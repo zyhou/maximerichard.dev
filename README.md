@@ -1,7 +1,16 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/f22b221c-d838-4c3a-a3dc-778685397372/deploy-status)](https://app.netlify.com/sites/maximerichard/deploys)
+# maximerichard.dev
 
-Maxime's personal website running on Gatsby, React, MDX and Tailwindcss.
+This is the codebase behind [maximerichard.dev](https://maximerichard.dev/), my personal site. Built with Astro, fully static, no client-side framework.
 
-![Desk images](./src/images/desk.jpg)
+```sh
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # static output in dist/
+pnpm lint     # oxlint
+pnpm format   # oxfmt
+```
 
-This is the codebase behind [maximerichard.dev](https://maximerichard.dev/)
+- `src/pages`: home, contact, 404 and the dynamic route for MDX pages
+- `src/content/pages`: content (About, Info, Links, Uses) in MDX
+- `src/components/CopyEmail.astro`: copy-email button (small script, no framework)
+- Netlify deploy: build, redirects and headers in `netlify.toml`

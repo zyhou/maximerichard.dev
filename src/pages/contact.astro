@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import { site, social } from '../site';
+---
+
+<Page
+    title="Contact"
+    description="Send Maxime Richard an offer, ask a question, open an issue or share your feedback"
+    tint="plum"
+>
+    <p>
+        Thanks for taking the time to read my content, I hope you find it useful! I love sharing my passion, and it's
+        always a pleasure to chat!
+    </p>
+    <p>
+        If you have feedback on the site or an article, feel free to{' '}
+        <a href={social.x.url}>mention me or send me a DM on X</a>, or open{' '}
+        <a href="https://github.com/zyhou/maximerichard.dev/">an issue on GitHub</a>!
+    </p>
+    <p>Want me to speak at your event, join your podcast or write an article for your blog?</p>
+    <p>
+        <strong>Send me a message! I'll get back to you as soon as I can.</strong>
+    </p>
+    <CopyEmail email={site.email} />
+</Page>

@@ -1,0 +1,60 @@
+---
+title: Info
+tint: mustard
+order: 3
+description: 'Downloadable photos and short and long bios of Maxime Richard, in the first or third person.'
+---
+
+import { Image } from 'astro:assets';
+import croppedPhoto from '../../assets/images/MAX_BLANK_200.png';
+import uncroppedPhoto from '../../assets/images/MAX_DARK_200.png';
+import croppedPhotoFull from '../../assets/images/MAX_BLANK.png';
+import uncroppedPhotoFull from '../../assets/images/MAX_DARK.png';
+
+## Photos
+
+> Right-click to save the one you want
+
+<div class="photos">
+    <figure>
+        <Image alt="Maxime Richard, cut out on a transparent background" src={croppedPhoto} width={200} />
+        <figcaption>
+            <a href={croppedPhotoFull.src} rel="noopener noreferrer" target="_blank">
+                Original<span class="sr-only"> (new tab)</span>
+            </a>{' '}
+            transparent photo of <span translate="no">Maxime</span>
+        </figcaption>
+    </figure>
+    <figure>
+        <Image alt="Maxime Richard on a dark background" src={uncroppedPhoto} width={200} />
+        <figcaption>
+            <a href={uncroppedPhotoFull.src} rel="noopener noreferrer" target="_blank">
+                Original<span class="sr-only"> (new tab)</span>
+            </a>{' '}
+            dark photo of <span translate="no">Maxime</span>
+        </figcaption>
+    </figure>
+</div>
+
+## Bio
+
+### Long bio (first person)
+
+I'm <span translate="no">Maxime Richard</span>, a Staff Engineer at [Qonto](https://qonto.com/). Passionate about [open source](https://github.com/zyhou/), Linux customization and mechanical keyboards, I specialize in building web applications fast. I run the [Apéro Web Meetup](https://aperowebnancy.netlify.app/) in Nancy. A regular in Nancy's bars, I love talking JavaScript and React over an IPA.
+
+### Long bio (third person)
+
+<span translate="no">Maxime Richard</span> is a Staff Engineer at [Qonto](https://qonto.com/). Passionate about [open
+source](https://github.com/zyhou/), Linux customization and mechanical keyboards, he specializes in building web
+applications fast. Maxime runs the [Apéro Web Meetup](https://aperowebnancy.netlify.app/) in Nancy. A regular in Nancy's
+bars, he loves talking JavaScript and React over an IPA.
+
+### Short bio (first person)
+
+I'm <span translate="no">Maxime Richard</span>, a Staff Engineer at [Qonto](https://qonto.com/). Passionate about [open source](https://github.com/zyhou/), Linux customization and mechanical keyboards, I specialize in building web applications fast.
+
+### Short bio (third person)
+
+<span translate="no">Maxime Richard</span> is a Staff Engineer at [Qonto](https://qonto.com/). Passionate about [open
+source](https://github.com/zyhou/), Linux customization and mechanical keyboards, he specializes in building web
+applications fast.

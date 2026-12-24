@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import '../styles/prose.css';
+
+interface Props {
+    title: string;
+    description: string;
+    tint: CollectionEntry<'pages'>['data']['tint'];
+    profile?: boolean;
+    updated?: Date;
+}
+
+const { title, description, tint, profile, updated } = Astro.props;
+const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title={title} description={description} profile={profile} modified={updated}>
+    <div class="page-head" style={`--tint:var(--${tint})`}>
+        <div class="wrap">
+            <h1 class="display display--lg">
+                <span class="hl">{title}</span>
+            </h1>
+            {updated && (
+                <p class="updated">
+                    Updated <time datetime={updated.toISOString()}>{updatedLabel}</time>
+                </p>
+            )}
+        </div>
+    </div>
+    <div class="wrap page-body">
+        <div class="prose">
+            <slot />
+        </div>
+    </div>
+</Base>
+
+<style>
+    .page-head {
+        padding-block: clamp(36px, 6vw, 72px) clamp(20px, 3vw, 36px);
+    }
+
+    .page-head .hl {
+        background: var(--tint);
+    }
+
+    .updated {
+        margin: 16px 0 0;
+        color: var(--grey-700);
+        font-size: 0.875rem;
+    }
+
+    .page-body {
+        padding-block: 16px clamp(64px, 9vw, 120px);
+    }
+</style>

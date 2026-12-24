@@ -1,0 +1,10 @@
+---
+interface Props {
+    x: number;
+    y: number;
+}
+
+const { x, y } = Astro.props;
+---
+
+<circle cx={x} cy={y} r="20" fill="#ebdcff" stroke="#1a1a1a" stroke-width="8"></circle>

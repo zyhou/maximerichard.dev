@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import ProseH2 from '../components/ProseH2.astro';
+import ProseH3 from '../components/ProseH3.astro';
+import ProseImage from '../components/ProseImage.astro';
+import { lastModified } from '../lib/lastModified';
+
+export async function getStaticPaths() {
+    const pages = await getCollection('pages');
+    return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const updated = page.filePath ? lastModified(page.filePath) : undefined;
+---
+
+<Page
+    title={page.data.title}
+    description={page.data.description}
+    tint={page.data.tint}
+    profile={page.data.profile}
+    updated={updated}
+>
+    <Content components={{ h2: ProseH2, h3: ProseH3, img: ProseImage }} />
+</Page>

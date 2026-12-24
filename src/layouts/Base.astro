@@ -1,0 +1,39 @@
+---
+import { Font } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+
+type Props = ComponentProps<typeof Seo>;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Font cssVariable="--font-inter" preload />
+        <Seo {...Astro.props} />
+    </head>
+    <body>
+        <a class="skip" href="#content">
+            Skip to content
+        </a>
+        <Header />
+        <main id="content">
+            <slot />
+        </main>
+        <Footer />
+        <script>
+            console.log(
+                [
+                    ' /\\_/\\ ',
+                    '( o.o )  meow, fellow dev.',
+                    ' > ^ <   Source: https://github.com/zyhou/maximerichard.dev',
+                ].join('\n'),
+            );
+        </script>
+    </body>
+</html>

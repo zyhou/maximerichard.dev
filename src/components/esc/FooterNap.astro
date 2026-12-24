@@ -1,0 +1,50 @@
+---
+import Cat from './Cat.astro';
+---
+
+<svg class="nap" viewBox="112 40 370 386" aria-hidden="true">
+    <Cat look="shut" />
+    <g
+        class="nap__z"
+        fill="#f5f09d"
+        font-family="ui-monospace, Menlo, monospace"
+        font-weight="700"
+        letter-spacing="0"
+        style="text-transform: none"
+    >
+        <text x="392" y="150" font-size="44">
+            z
+        </text>
+        <text x="424" y="104" font-size="62">
+            Z
+        </text>
+    </g>
+</svg>
+
+<style>
+    .nap {
+        --esc-line: var(--white);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .nap__z text {
+            animation: doze 3.2s ease-in-out infinite;
+        }
+
+        .nap__z text:last-child {
+            animation-delay: 0.5s;
+        }
+    }
+
+    @keyframes doze {
+        0%,
+        100% {
+            opacity: 0.25;
+            transform: translateY(6px);
+        }
+        50% {
+            opacity: 1;
+            transform: translateY(-4px);
+        }
+    }
+</style>

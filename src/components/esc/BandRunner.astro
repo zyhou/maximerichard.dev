@@ -1,0 +1,180 @@
+---
+import Cat from './Cat.astro';
+import Leg from './Leg.astro';
+import Limb from './Limb.astro';
+import Paw from './Paw.astro';
+---
+
+<svg class="band-runner" viewBox="-60 44 546 440">
+    <path
+        class="band-runner__speed"
+        d="M-90 250h70M-120 296h62M-84 342h46"
+        stroke-width="9"
+        stroke-linecap="round"
+    ></path>
+    <g class="band-runner__leap">
+        <g transform="translate(4 -36) rotate(9 260 280)">
+            <g class="band-runner__body">
+                <g class="band-runner__tail">
+                    <Limb d="M160 352C100 372 84 316 40 332" />
+                </g>
+                <Leg x={236} side="far" />
+                <g class="band-runner__arm band-runner__arm--back">
+                    <Limb d="M162 296Q112 326 96 268">
+                        <Paw x={96} y={262} />
+                    </Limb>
+                </g>
+                <Cat tail={false} paws={false} band bib faceShift={14} />
+                <g class="band-runner__lamp">
+                    <linearGradient id="headlamp-beam" gradientUnits="userSpaceOnUse" x1="384" y1="0" x2="1400" y2="0">
+                        <stop stop-color="#f5f09d" stop-opacity=".6"></stop>
+                        <stop offset="1" stop-color="#f5f09d" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <path d="M384 172L1450 -86V340L384 196Z" fill="url(#headlamp-beam)"></path>
+                    <circle cx="374" cy="184" r="19" fill="#fff" stroke="#1a1a1a" stroke-width="7"></circle>
+                </g>
+                <Leg x={292} side="near" />
+                <g class="band-runner__arm band-runner__arm--front">
+                    <Limb d="M358 316Q418 344 432 280">
+                        <Paw x={434} y={272} />
+                    </Limb>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
+
+<script>
+    import { leapStars } from '../../lib/leapStars';
+
+    leapStars();
+</script>
+
+<style>
+    .band-runner {
+        --esc-line: var(--ink);
+        --stride: 0.44s;
+
+        overflow: visible;
+    }
+
+    .band-runner__speed {
+        stroke: var(--ink);
+    }
+
+    .band-runner__lamp {
+        display: none;
+    }
+
+    .band-runner__tail {
+        transform-origin: 160px 352px;
+    }
+
+    .band-runner__arm--back {
+        transform-origin: 162px 296px;
+    }
+
+    .band-runner__arm--front {
+        transform-origin: 358px 316px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .band-runner__lamp {
+            display: block;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .band-runner__body {
+            animation: band-bob calc(var(--stride) / 2) step-end infinite;
+        }
+
+        .band-runner__arm {
+            animation: band-swing var(--stride) step-end infinite;
+        }
+
+        .band-runner__arm--front {
+            animation-delay: calc(var(--stride) / -2);
+        }
+
+        .band-runner__tail {
+            animation: band-wag var(--stride) step-end infinite;
+        }
+
+        .band-runner__speed {
+            animation: band-blink var(--stride) step-end infinite;
+        }
+
+        .is-leaping {
+            .band-runner__leap {
+                animation: band-leap 0.72s;
+            }
+
+            .band-runner__body,
+            .band-runner__arm,
+            .band-runner__tail,
+            .band-runner__speed {
+                animation: none;
+            }
+
+            .band-runner__arm--back {
+                transform: rotate(24deg);
+            }
+
+            .band-runner__arm--front {
+                transform: rotate(-38deg);
+            }
+
+            .band-runner__tail {
+                transform: rotate(-14deg);
+            }
+
+            .band-runner__speed {
+                opacity: 0;
+            }
+        }
+    }
+
+    @keyframes band-bob {
+        0% {
+            transform: translateY(-14px);
+        }
+        50% {
+            transform: none;
+        }
+    }
+
+    @keyframes band-swing {
+        0% {
+            transform: rotate(-20deg);
+        }
+        50% {
+            transform: rotate(22deg);
+        }
+    }
+
+    @keyframes band-wag {
+        0% {
+            transform: rotate(-8deg);
+        }
+        50% {
+            transform: rotate(10deg);
+        }
+    }
+
+    @keyframes band-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes band-leap {
+        0% {
+            animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+        }
+        50% {
+            transform: translateY(-140px);
+            animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+        }
+    }
+</style>

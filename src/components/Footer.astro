@@ -1,0 +1,123 @@
+---
+import { site, social } from '../site';
+import Icons from './Icons.astro';
+import FooterNap from './esc/FooterNap.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+    <div class="wrap foot__in">
+        <p class="foot__big" aria-hidden="true">
+            <FooterNap />
+            <span class="foot__quit"></span>
+        </p>
+        <div class="foot__row">
+            <p translate="no">
+                © {year} {site.author}
+            </p>
+            <nav aria-label="Social networks">
+                <ul class="foot__social">
+                    {Object.entries(social).map(([id, { label, url }]) => (
+                        <li>
+                            <a href={url} rel="me noopener noreferrer" aria-label={label}>
+                                <Icons name={id as keyof typeof social} />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .foot {
+        background: var(--night);
+        color: var(--white);
+        overflow: hidden;
+    }
+
+    .foot__big {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.1em;
+        margin: 0;
+        font:
+            700 clamp(4.5rem, 23vw, 17.5rem) / 1 ui-monospace,
+            Menlo,
+            monospace;
+        user-select: none;
+    }
+
+    .foot__big :global(.nap) {
+        flex: none;
+        width: 1.25em;
+    }
+
+    .foot__quit {
+        display: flex;
+        align-items: center;
+        gap: 0.06em;
+        padding-bottom: 0.08em;
+        letter-spacing: -0.04em;
+    }
+
+    .foot__quit::before {
+        content: ':wq';
+    }
+
+    .foot__quit::after {
+        content: '';
+        width: 0.42em;
+        height: 0.84em;
+        border-radius: 0.04em;
+        background: var(--mustard);
+    }
+
+    .foot__in {
+        padding-top: 40px;
+    }
+
+    .foot__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 20px 28px;
+        border-top: 2px solid #3d3d3d;
+    }
+
+    .foot__row p {
+        margin: 0;
+    }
+
+    .foot__social {
+        display: flex;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .foot__social a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        transition:
+            background 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .foot__social a:hover {
+        background: var(--mint);
+        color: var(--black);
+    }
+
+    .foot :focus-visible {
+        outline-color: var(--mint);
+    }
+</style>
