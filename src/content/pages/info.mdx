@@ -9,7 +9,7 @@ import { Image } from 'astro:assets';
 import croppedPhoto from '../../assets/images/MAX_BLANK_200.png';
 import uncroppedPhoto from '../../assets/images/MAX_DARK_200.png';
 import croppedPhotoFull from '../../assets/images/MAX_BLANK.png';
-import uncroppedPhotoFull from '../../assets/images/MAX_DARK.png';
+import uncroppedPhotoFull from '../../assets/images/MAX_DARK.jpg';
 
 ## Photos
 
@@ -20,7 +20,7 @@ import uncroppedPhotoFull from '../../assets/images/MAX_DARK.png';
         <Image alt="Maxime Richard, cut out on a transparent background" src={croppedPhoto} width={200} />
         <figcaption>
             <a href={croppedPhotoFull.src} rel="noopener noreferrer" target="_blank">
-                Original<span class="sr-only"> (new tab)</span>
+                Large<span class="sr-only"> (new tab)</span>
             </a>{' '}
             transparent photo of <span translate="no">Maxime</span>
         </figcaption>
@@ -29,7 +29,7 @@ import uncroppedPhotoFull from '../../assets/images/MAX_DARK.png';
         <Image alt="Maxime Richard on a dark background" src={uncroppedPhoto} width={200} />
         <figcaption>
             <a href={uncroppedPhotoFull.src} rel="noopener noreferrer" target="_blank">
-                Original<span class="sr-only"> (new tab)</span>
+                Large<span class="sr-only"> (new tab)</span>
             </a>{' '}
             dark photo of <span translate="no">Maxime</span>
         </figcaption>
