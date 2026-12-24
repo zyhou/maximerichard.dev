@@ -20,6 +20,11 @@ The sitemap changed name, from `/sitemap.xml` to `/sitemap-index.xml`. There is 
 ## Bing
 
 - [ ] [Webmaster Tools](https://www.bing.com/webmasters), Sitemaps: remove `sitemap.xml`, submit `https://maximerichard.dev/sitemap-index.xml`. Bing can import the site from Search Console
+- [ ] Webmaster Tools, URL Submission: submit `/`, `/about/` and `/uses/`. Copilot relies on the Bing index
+
+## Brave
+
+- [ ] [Submit URL](https://search.brave.com/submit-url): submit `https://maximerichard.dev/` and `https://maximerichard.dev/about/`
 
 ## Social networks
 
