@@ -52,3 +52,8 @@ Cache-Control = "public, max-age=86400"
 for = "/favicon.svg"
 [headers.values]
 Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/site.webmanifest"
+[headers.values]
+Content-Type = "application/manifest+json"
