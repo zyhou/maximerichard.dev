@@ -1,5 +1,5 @@
 ---
-import Shoe from './Shoe.astro';
+import TrailShoe from './TrailShoe.astro';
 
 interface Props {
     x: number;
@@ -19,7 +19,11 @@ const { x, side } = Astro.props;
             <g transform="translate(0 46)">
                 <g class="leg__shin">
                     <path d="M0 0V34" />
-                    {i === 1 && <Shoe x={0} y={40} color="#fcdcc2" />}
+                    {i === 1 && (
+                        <g transform="translate(0 40)">
+                            <TrailShoe />
+                        </g>
+                    )}
                 </g>
             </g>
         </g>
@@ -56,10 +60,6 @@ const { x, side } = Astro.props;
 
         .leg--far :is(.leg__thigh, .leg__shin) {
             animation-delay: calc(var(--stride) / -2);
-        }
-
-        :global(.is-leaping) :is(.leg__thigh, .leg__shin) {
-            animation: none;
         }
     }
 
