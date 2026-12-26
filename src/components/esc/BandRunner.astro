@@ -1,8 +1,8 @@
 ---
-import Cat from './Cat.astro';
+import Arm from './Arm.astro';
+import CatSide from './CatSide.astro';
 import Leg from './Leg.astro';
 import Limb from './Limb.astro';
-import Paw from './Paw.astro';
 ---
 
 <svg class="band-runner" viewBox="-60 44 546 440">
@@ -17,13 +17,9 @@ import Paw from './Paw.astro';
             <g class="band-runner__tail">
                 <Limb d="M160 352C100 372 84 316 40 332" />
             </g>
-            <Leg x={236} side="far" />
-            <g class="band-runner__arm band-runner__arm--back">
-                <Limb d="M162 296Q112 326 96 268">
-                    <Paw x={96} y={262} />
-                </Limb>
-            </g>
-            <Cat tail={false} paws={false} band bib faceShift={14} />
+            <Arm x={322} y={316} side="far" />
+            <Leg x={246} side="far" />
+            <CatSide />
             <g class="band-runner__lamp">
                 <linearGradient id="headlamp-beam" gradientUnits="userSpaceOnUse" x1="384" y1="0" x2="1400" y2="0">
                     <stop stop-color="#f5f09d" stop-opacity=".6"></stop>
@@ -32,19 +28,14 @@ import Paw from './Paw.astro';
                 <path d="M384 172L1450 -86V340L384 196Z" fill="url(#headlamp-beam)"></path>
                 <circle cx="374" cy="184" r="19" fill="#fff" stroke="#1a1a1a" stroke-width="7"></circle>
             </g>
-            <Leg x={292} side="near" />
-            <g class="band-runner__arm band-runner__arm--front">
-                <Limb d="M358 316Q418 344 432 280">
-                    <Paw x={434} y={272} />
-                </Limb>
-            </g>
+            <Leg x={278} side="near" />
+            <Arm x={308} y={318} side="near" />
         </g>
     </g>
 </svg>
 
 <style>
     .band-runner {
-        --esc-line: var(--ink);
         --gear-line: light-dark(var(--black), #8f8f8f);
         --stride: 0.44s;
 
@@ -63,19 +54,6 @@ import Paw from './Paw.astro';
         transform-origin: 160px 352px;
     }
 
-    /** The arms mirror each other: the same rotation lifts one hand and lowers the other. */
-    .band-runner__arm {
-        transform: rotate(34deg);
-    }
-
-    .band-runner__arm--back {
-        transform-origin: 162px 296px;
-    }
-
-    .band-runner__arm--front {
-        transform-origin: 358px 316px;
-    }
-
     @media (prefers-color-scheme: dark) {
         .band-runner__lamp {
             display: block;
@@ -85,10 +63,6 @@ import Paw from './Paw.astro';
     @media (prefers-reduced-motion: no-preference) {
         .band-runner__body {
             animation: band-bob calc(var(--stride) / 2) step-end infinite;
-        }
-
-        .band-runner__arm {
-            animation: band-swing var(--stride) step-end infinite;
         }
 
         .band-runner__tail {
@@ -106,21 +80,6 @@ import Paw from './Paw.astro';
         }
         50% {
             transform: none;
-        }
-    }
-
-    @keyframes band-swing {
-        0% {
-            transform: rotate(34deg);
-        }
-        25% {
-            transform: rotate(4deg);
-        }
-        50% {
-            transform: rotate(-34deg);
-        }
-        75% {
-            transform: rotate(-4deg);
         }
     }
 

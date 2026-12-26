@@ -1,0 +1,90 @@
+---
+import Paw from './Paw.astro';
+
+interface Props {
+    x: number;
+    y: number;
+    side: 'near' | 'far';
+}
+
+const { x, y, side } = Astro.props;
+---
+
+<g class:list={['arm', `arm--${side}`]} transform={`translate(${x} ${y})`} fill="none" stroke-linecap="round">
+    {[
+        { color: '#1a1a1a', width: 36 },
+        { color: '#dec7ff', width: 20 },
+    ].map(({ color, width }, i) => (
+        <g class="arm__upper" stroke={color} stroke-width={width}>
+            <path d="M0 0V46" />
+            <g transform="translate(0 46)">
+                <g class="arm__lower">
+                    <path d="M0 0V40" />
+                    {i === 1 && <Paw x={0} y={46} />}
+                </g>
+            </g>
+        </g>
+    ))}
+</g>
+
+<style>
+    .arm__upper {
+        transform: rotate(58deg);
+    }
+
+    .arm__lower {
+        transform: rotate(-84deg);
+    }
+
+    .arm--far .arm__upper {
+        transform: rotate(-38deg);
+    }
+
+    .arm--far .arm__lower {
+        transform: rotate(-76deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .arm__upper {
+            animation: arm-upper var(--stride) step-end infinite;
+        }
+
+        .arm__lower {
+            animation: arm-lower var(--stride) step-end infinite;
+        }
+
+        .arm--far :is(.arm__upper, .arm__lower) {
+            animation-delay: calc(var(--stride) / -2);
+        }
+    }
+
+    @keyframes arm-upper {
+        0% {
+            transform: rotate(58deg);
+        }
+        25% {
+            transform: rotate(34deg);
+        }
+        50% {
+            transform: rotate(-38deg);
+        }
+        75% {
+            transform: rotate(-2deg);
+        }
+    }
+
+    @keyframes arm-lower {
+        0% {
+            transform: rotate(-84deg);
+        }
+        25% {
+            transform: rotate(-78deg);
+        }
+        50% {
+            transform: rotate(-76deg);
+        }
+        75% {
+            transform: rotate(-82deg);
+        }
+    }
+</style>
