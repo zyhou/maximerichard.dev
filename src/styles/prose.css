@@ -19,8 +19,12 @@
     letter-spacing: -0.03em;
     text-transform: uppercase;
     text-wrap: balance;
-    background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 94%, transparent 94%);
     width: fit-content;
+}
+
+/** On the inline link rather than the block, so each line of a wrapped heading is highlighted over its own width. */
+.prose h2 .anchor {
+    background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 88%, transparent 88%);
 }
 
 .prose h3 {
