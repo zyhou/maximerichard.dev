@@ -1,0 +1,140 @@
+---
+import Cat from './Cat.astro';
+import Limb from './Limb.astro';
+import Paw from './Paw.astro';
+import TrailShoe from './TrailShoe.astro';
+
+/** One side of the cat: the other is its mirror image. */
+const sides = ['translate(0 0)', 'translate(520 0) scale(-1 1)'];
+const stars = [
+    [70, 110, 1],
+    [452, 190, 0.8],
+    [120, 40, 0.6],
+    [478, 330, 0.55],
+    [44, 236, 0.7],
+];
+---
+
+<svg class="trail-cat" viewBox="20 10 480 466" aria-hidden="true">
+    <g class="trail-cat__night">
+        <path d="M436 34a42 42 0 1 0 36 62a34 34 0 0 1 -36 -62Z" fill="#f5f09d"></path>
+        {stars.map(([x, y, scale]) => (
+            <g transform={`translate(${x} ${y}) scale(${scale})`}>
+                <path class="trail-cat__star" d="M0 -18L4 -4L18 0L4 4L0 18L-4 4L-18 0L-4 -4Z" fill="#fff"></path>
+            </g>
+        ))}
+    </g>
+
+    <path class="trail-cat__ground" d="M40 462H480" stroke-width="7" stroke-linecap="round" fill="none"></path>
+
+    <Limb d="M214 384V424" />
+    <Limb d="M306 384V424" />
+    <g transform="translate(206 434) scale(-1 1)">
+        <TrailShoe />
+    </g>
+    <g transform="translate(314 434)">
+        <TrailShoe />
+    </g>
+
+    <Cat tail={false} paws={false} band />
+
+    <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M162 214Q196 262 196 322V394H164Q150 394 150 374V222Z" fill="#c3f7f3"></path>
+        <path d="M358 214Q324 262 324 322V394H356Q370 394 370 374V222Z" fill="#c3f7f3"></path>
+        <rect x="164" y="304" width="24" height="54" rx="10" fill="#fff" stroke-width="5"></rect>
+        <rect x="332" y="304" width="24" height="54" rx="10" fill="#fff" stroke-width="5"></rect>
+        <path d="M169 304v-12h14v12M337 304v-12h14v12" fill="#fcdcc2" stroke-width="5"></path>
+        <path d="M196 326H324" stroke-width="6"></path>
+    </g>
+
+    {sides.map((transform) => (
+        <g transform={transform} fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M114 300L62 456" stroke="#1a1a1a" stroke-width="17"></path>
+            <path d="M114 300L62 456" stroke="#fff" stroke-width="6"></path>
+            <path d="M123 273L108 318" stroke="#1a1a1a" stroke-width="28"></path>
+            <path d="M123 273L108 318" stroke="#fcdcc2" stroke-width="14"></path>
+            <path d="M58 432L84 441" stroke="#1a1a1a" stroke-width="12"></path>
+            <Limb d="M162 326Q136 352 116 306">
+                <Paw x={114} y={300} />
+            </Limb>
+        </g>
+    ))}
+
+    <g class="trail-cat__night">
+        <circle class="trail-cat__glow" cx="260" cy="197" r="86" fill="url(#trail-cat-glow)"></circle>
+        <path
+            class="trail-cat__rays"
+            d="M260 148V112M222 160L198 132M298 160L322 132"
+            stroke="#f5f09d"
+            stroke-width="8"
+            stroke-linecap="round"
+        ></path>
+    </g>
+    <radialGradient id="trail-cat-glow">
+        <stop offset="0.1" stop-color="#f5f09d" stop-opacity="0.6"></stop>
+        <stop offset="1" stop-color="#f5f09d" stop-opacity="0"></stop>
+    </radialGradient>
+    <circle class="trail-cat__lamp" cx="260" cy="197" r="20" stroke="#1a1a1a" stroke-width="7"></circle>
+</svg>
+
+<style>
+    .trail-cat {
+        --gear-line: light-dark(var(--black), #8f8f8f);
+
+        overflow: visible;
+    }
+
+    .trail-cat__ground {
+        stroke: var(--ink);
+    }
+
+    .trail-cat__lamp {
+        fill: #fff;
+    }
+
+    .trail-cat__night {
+        display: none;
+        pointer-events: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .trail-cat__night {
+            display: block;
+        }
+
+        .trail-cat__lamp {
+            fill: var(--mustard);
+        }
+    }
+
+    @media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) {
+        .trail-cat__glow {
+            transform-origin: 260px 197px;
+            animation: trail-cat-glow 2.4s ease-in-out infinite;
+        }
+
+        .trail-cat__rays {
+            animation: trail-cat-blink 2.4s ease-in-out infinite;
+        }
+
+        .trail-cat__star {
+            animation: trail-cat-blink 3s ease-in-out infinite;
+        }
+
+        g:nth-of-type(odd) > .trail-cat__star {
+            animation-delay: -1.5s;
+        }
+    }
+
+    @keyframes trail-cat-glow {
+        50% {
+            transform: scale(1.18);
+        }
+    }
+
+    @keyframes trail-cat-blink {
+        50% {
+            opacity: 0.2;
+        }
+    }
+</style>

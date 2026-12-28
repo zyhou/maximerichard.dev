@@ -1,0 +1,469 @@
+---
+import Page from '../layouts/Page.astro';
+import TrailCat from '../components/esc/TrailCat.astro';
+import { lastModified } from '../lib/lastModified';
+import { formatDate, getRunning } from '../lib/running';
+import type { Race, Shoe } from '../lib/running';
+
+const description = 'Maxime Richard’s road and trail races: personal bests, a timeline of results and running shoes.';
+const { races, shoes, personalBests } = await getRunning();
+const bests = new Map(personalBests.map(({ label, race }) => [race, label]));
+const years = [...Map.groupBy(races, (race) => race.date.slice(0, 4))];
+const shoeGroups = [
+    { retired: false, list: shoes.filter((shoe) => !shoe.retired) },
+    { retired: true, list: shoes.filter((shoe) => shoe.retired) },
+];
+const number = (value: number) => value.toLocaleString('en-US');
+const surface = { road: 'Road', trail: 'Trail' };
+const place = (race: Race) => race.place && `Place ${race.place[0]}/${race.place[1]}`;
+const bought = ({ bought }: Shoe) =>
+    bought.length === 4 ? bought : formatDate(bought, { month: 'short', year: 'numeric' });
+---
+
+<Page
+    title="Running"
+    description={description}
+    tint="mustard"
+    updated={lastModified('src/content/running/running.yaml')}
+    wide
+>
+    <div class="running">
+        <div class="mascot">
+            <TrailCat />
+        </div>
+
+        <section aria-labelledby="bests">
+            <h2 id="bests" class="display">
+                Personal bests
+            </h2>
+            <ul class="bests">
+                {personalBests.map(({ label, tint, race, pace }) => (
+                    <li class="card best" style={`background:var(--${tint})`}>
+                        <span class="best__label">{label}</span>
+                        <strong>{race.time}</strong>
+                        <span class="best__pace">{pace} min/km</span>
+                        <span>
+                            {race.name}
+                            <br />
+                            <time datetime={race.date}>
+                                {formatDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' })}
+                            </time>
+                        </span>
+                    </li>
+                ))}
+            </ul>
+            <p class="note">Road races only.</p>
+        </section>
+
+        <section aria-labelledby="races">
+            <h2 id="races" class="display">
+                Races
+            </h2>
+            <p class="sides" aria-hidden="true">
+                <span>Road · time</span>
+                <span>Trail · climb</span>
+            </p>
+            {years.map(([year, list]) => (
+                <div class="year">
+                    <h3>{year}</h3>
+                    <ol class="timeline">
+                        {list.map((race) => (
+                            <li class={race.surface}>
+                                <article class="race">
+                                    <time datetime={race.date}>
+                                        {formatDate(race.date, { month: 'short', day: 'numeric' })}
+                                    </time>
+                                    <h4>{race.name}</h4>
+                                    <p class="race__meta">
+                                        {[surface[race.surface], place(race)].filter(Boolean).join(' · ')}
+                                        {bests.has(race) && <span class="tag tag--best">PB {bests.get(race)}</span>}
+                                    </p>
+                                    <p class="race__main">
+                                        {race.climb && race.surface === 'trail' ? (
+                                            <>
+                                                {number(race.climb)} m <small>D+</small>
+                                            </>
+                                        ) : (
+                                            race.time
+                                        )}
+                                    </p>
+                                    <p class="race__sub">
+                                        {race.km} km{race.surface === 'trail' && ` · ${race.time}`}
+                                    </p>
+                                </article>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            ))}
+        </section>
+
+        <section aria-labelledby="shoes">
+            <h2 id="shoes" class="display">
+                Shoes
+            </h2>
+            {shoeGroups.map(({ retired, list }) => (
+                <>
+                    {retired && <h3 class="retired">Retired</h3>}
+                    <ul class:list={['shoes', { 'shoes--retired': retired }]}>
+                        {list.map((shoe) => (
+                            <li>
+                                <span class={`code ${shoe.surface}`}>{surface[shoe.surface]}</span>
+                                <strong>{shoe.name}</strong>
+                                <span class="shoes__meta">
+                                    {shoe.km && `${number(shoe.km)} km · `}bought {bought(shoe)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            ))}
+        </section>
+    </div>
+</Page>
+
+<style>
+    .running {
+        position: relative;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Sits beside the page title, which belongs to the layout. */
+    .mascot {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 24px);
+        width: clamp(104px, 18vw, 210px);
+    }
+
+    ul,
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    h2 {
+        margin: 56px 0 24px;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    h3,
+    h4,
+    .race p {
+        margin: 0;
+    }
+
+    .bests {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .best {
+        gap: 4px;
+        padding: 14px 16px;
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .best__label {
+        font: 500 0.72rem var(--font-mono);
+        text-transform: uppercase;
+    }
+
+    .best strong {
+        font-size: clamp(1.55rem, 3.4vw, 2.4rem);
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+    }
+
+    .best__pace {
+        margin-bottom: 4px;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .note {
+        margin: 16px 0 0;
+        color: var(--grey-700);
+        font-size: 0.875rem;
+    }
+
+    .sides {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        margin: 0;
+        font: 600 0.75rem var(--font-mono);
+        text-transform: uppercase;
+    }
+
+    .sides span:first-child {
+        text-align: right;
+    }
+
+    .year {
+        padding-top: 20px;
+        text-align: center;
+    }
+
+    .year h3 {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        padding: 2px 16px;
+        border: 3px solid var(--black);
+        border-radius: 999px;
+        background: var(--mustard);
+        color: var(--black);
+        font-weight: 900;
+    }
+
+    .timeline {
+        position: relative;
+        padding-top: 8px;
+        text-align: left;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        bottom: -24px;
+        left: 50%;
+        margin-left: -1.5px;
+        border-left: 3px solid var(--ink);
+    }
+
+    .year:last-child .timeline::before {
+        bottom: 0;
+    }
+
+    .timeline li {
+        position: relative;
+        width: 50%;
+        padding: 7px 36px 7px 0;
+    }
+
+    .timeline li.trail {
+        margin-left: 50%;
+        padding: 7px 0 7px 36px;
+    }
+
+    .timeline li::before {
+        content: '';
+        position: absolute;
+        top: 28px;
+        right: -8px;
+        width: 16px;
+        height: 16px;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--blueberry);
+    }
+
+    .timeline li.trail::before {
+        right: auto;
+        left: -8px;
+        background: var(--mint);
+    }
+
+    .timeline li::after {
+        content: '';
+        position: absolute;
+        top: 35px;
+        right: 8px;
+        width: 28px;
+        border-top: 3px solid var(--ink);
+    }
+
+    .timeline li.trail::after {
+        right: auto;
+        left: 8px;
+    }
+
+    .race {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 16px;
+        align-items: center;
+        padding: 11px 16px;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+    }
+
+    .race time,
+    .race__meta,
+    .race__sub {
+        color: var(--grey-700);
+        font-size: 0.8rem;
+    }
+
+    .race time {
+        grid-area: 1 / 1;
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+    }
+
+    .race h4 {
+        grid-area: 2 / 1;
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .race__meta {
+        grid-area: 3 / 1;
+    }
+
+    .race__main {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: end;
+        font-size: 1.45rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .race__main small {
+        font-size: 0.8rem;
+    }
+
+    .race__sub {
+        grid-area: 3 / 2;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .tag,
+    .code {
+        display: inline-block;
+        border: 2px solid var(--ink);
+        font: 600 0.68rem/1.7 var(--font-mono);
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .tag {
+        margin-left: 8px;
+        padding: 0 7px;
+        border-radius: 999px;
+    }
+
+    .tag--best,
+    .code {
+        border-color: var(--black);
+        color: var(--black);
+    }
+
+    .tag--best {
+        background: var(--mustard);
+    }
+
+    .code {
+        flex: none;
+        min-width: 56px;
+        border-radius: 6px;
+        background: var(--blueberry);
+        text-align: center;
+    }
+
+    .code.trail {
+        background: var(--mint);
+    }
+
+    .shoes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 40px;
+    }
+
+    .shoes li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        padding-block: 11px;
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+    }
+
+    .shoes__meta {
+        margin-left: auto;
+        color: var(--grey-700);
+        font-size: 0.85rem;
+    }
+
+    .retired {
+        margin: 32px 0 4px;
+        font-size: 1.15rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .retired,
+    .shoes--retired {
+        color: var(--grey-700);
+    }
+
+    .shoes--retired .code {
+        border-color: currentColor;
+        background: transparent;
+        color: inherit;
+    }
+
+    @media (max-width: 760px) {
+        .bests {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .shoes {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .sides {
+            display: none;
+        }
+
+        .year {
+            text-align: left;
+        }
+
+        .timeline::before {
+            left: 8px;
+        }
+
+        .timeline li,
+        .timeline li.trail {
+            width: auto;
+            margin: 0;
+            padding: 6px 0 6px 28px;
+        }
+
+        .timeline li::before,
+        .timeline li.trail::before {
+            top: 26px;
+            right: auto;
+            left: 0;
+        }
+
+        .timeline li::after,
+        .timeline li.trail::after {
+            top: 33px;
+            right: auto;
+            left: 16px;
+            width: 12px;
+        }
+
+        .race {
+            column-gap: 10px;
+            padding: 10px 12px;
+        }
+
+        .race__main {
+            font-size: 1.2rem;
+        }
+    }
+</style>

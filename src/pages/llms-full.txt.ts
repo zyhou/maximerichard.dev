@@ -3,10 +3,12 @@ import { projects } from '../projects';
 import { site, social } from '../site';
 import { textHeaders, toPlainMarkdown } from '../lib/llms';
 import { getOrderedPages } from '../lib/pages';
+import { getRunning } from '../lib/running';
 
 export const GET: APIRoute = async ({ site: origin }) => {
     const url = (path: string) => new URL(path, origin).href;
     const pages = await getOrderedPages();
+    const { races, shoes, personalBests } = await getRunning();
 
     const sections = [
         [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site: ${url('/')}`].join('\n'),
@@ -23,6 +25,28 @@ export const GET: APIRoute = async ({ site: origin }) => {
             '# Communities and projects',
             '',
             ...projects.map((project) => `- [${project.title}](${project.link}): ${project.description}`),
+        ].join('\n'),
+        [
+            '# Running',
+            '',
+            `Source: ${url('/running/')}`,
+            '',
+            '## Personal bests (road)',
+            '',
+            ...personalBests.map(
+                ({ label, race, pace }) => `- ${label}: ${race.time} (${pace} min/km), ${race.name}, ${race.date}`,
+            ),
+            '',
+            '## Races',
+            '',
+            ...races.map((race) => {
+                const climb = race.climb ? `, ${race.climb} m D+` : '';
+                return `- ${race.date}: ${race.name}, ${race.surface}, ${race.km} km${climb}, ${race.time}`;
+            }),
+            '',
+            '## Shoes',
+            '',
+            ...shoes.map((shoe) => `- ${shoe.name} (${shoe.surface}${shoe.retired ? ', retired' : ''})`),
         ].join('\n'),
         [
             '# Contact',

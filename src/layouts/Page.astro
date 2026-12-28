@@ -9,9 +9,10 @@ interface Props {
     tint: CollectionEntry<'pages'>['data']['tint'];
     profile?: boolean;
     updated?: Date;
+    wide?: boolean;
 }
 
-const { title, description, tint, profile, updated } = Astro.props;
+const { title, description, tint, profile, updated, wide = false } = Astro.props;
 const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
@@ -29,7 +30,7 @@ const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 
         </div>
     </div>
     <div class="wrap page-body">
-        <div class="prose">
+        <div class:list={{ prose: !wide }}>
             <slot />
         </div>
     </div>

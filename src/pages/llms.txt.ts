@@ -21,6 +21,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
         '',
         `- [Home](${url('/')}): ${site.description}`,
         ...pages.map((page) => `- [${page.data.title}](${url(`/${page.id}/`)}): ${page.data.description}`),
+        `- [Running](${url('/running/')}): Road and trail race results, personal bests and running shoes.`,
         `- [Contact](${url('/contact/')}): Email address and social networks to get in touch.`,
         '',
         '## Communities and projects',

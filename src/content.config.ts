@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const pages = defineCollection({
@@ -14,4 +14,39 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { pages };
+const surface = z.enum(['road', 'trail']);
+
+/** YAML turns a full date into a Date object: pages work with the `YYYY-MM-DD` text. */
+const day = z.union([z.date().transform((date) => date.toISOString().slice(0, 10)), z.iso.date()]);
+
+const running = defineCollection({
+    loader: file('./src/content/running/running.yaml'),
+    schema: z.object({
+        races: z
+            .array(
+                z.object({
+                    name: z.string(),
+                    date: day,
+                    surface,
+                    km: z.number(),
+                    climb: z.number().optional(),
+                    time: z.string().regex(/^(\d+:)?\d{1,2}:\d{2}$/, 'Expected 18:26 or 1:12:00'),
+                    place: z.tuple([z.number(), z.number()]).optional(),
+                }),
+            )
+            .default([]),
+        shoes: z
+            .array(
+                z.object({
+                    name: z.string(),
+                    surface,
+                    bought: z.union([z.int(), z.string().regex(/^\d{4}-\d{2}$/)]).transform(String),
+                    km: z.number().optional(),
+                    retired: z.boolean().default(false),
+                }),
+            )
+            .default([]),
+    }),
+});
+
+export const collections = { pages, running };
