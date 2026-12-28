@@ -1,0 +1,27 @@
+---
+import Cat from './Cat.astro';
+
+const band = 'M134 232C134 118 200 142 260 142S386 118 386 232';
+---
+
+<svg class="listener" viewBox="96 90 320 322" aria-hidden="true">
+    <Cat look="happy" paws={false} tail={false} />
+    <g fill="none" stroke-linecap="round">
+        <path class="listener__line" d={band} stroke-width="26"></path>
+        <path d={band} stroke="#f5f09d" stroke-width="12"></path>
+        <g class="listener__line" fill="#f5f09d" stroke-width="7">
+            <rect x="108" y="214" width="46" height="86" rx="20"></rect>
+            <rect x="366" y="214" width="46" height="86" rx="20"></rect>
+        </g>
+    </g>
+</svg>
+
+<style>
+    .listener {
+        width: 100%;
+    }
+
+    .listener__line {
+        stroke: var(--ink);
+    }
+</style>

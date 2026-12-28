@@ -10,6 +10,11 @@ const lastmodByPath = new Map(
         .map((f) => [`/${f.replace(/\.mdx$/, '')}/`, lastModified(`./src/content/pages/${f}`)]),
 );
 lastmodByPath.set('/running/', lastModified('./src/content/running/running.yaml'));
+lastmodByPath.set('/music/', lastModified('./src/content/music/music.yaml'));
+for (const [index, file] of readdirSync('./src/content/reading').sort().reverse().entries()) {
+    const path = index ? `/reading/${file.replace(/\.yaml$/, '')}/` : '/reading/';
+    lastmodByPath.set(path, lastModified(`./src/content/reading/${file}`));
+}
 
 export default defineConfig({
     site: 'https://maximerichard.dev',

@@ -1,0 +1,8 @@
+---
+import Log from '../../components/reading/Log.astro';
+import { getReadingYears } from '../../lib/reading';
+
+const years = await getReadingYears();
+---
+
+<Log years={years} />
