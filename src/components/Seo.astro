@@ -51,7 +51,7 @@ const jsonLd = {
             knowsAbout: ['React', 'JavaScript', 'Open source', 'Mechanical keyboards', 'Obsidian'],
             worksFor: { '@type': 'Organization', name: 'Qonto', url: 'https://qonto.com/' },
             address: { '@type': 'PostalAddress', addressLocality: 'Nancy', addressCountry: 'FR' },
-            sameAs: Object.values(social).map((s) => s.url),
+            sameAs: [...Object.values(social).map((s) => s.url), site.bluesky],
         },
     ],
 };
@@ -65,6 +65,7 @@ const jsonLd = {
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 <meta name="msvalidate.01" content="A407135BD2DF1681C365752490C5BBF1" />
 <link rel="canonical" href={canonical} />
+<link rel="me" href={site.bluesky} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
