@@ -11,7 +11,6 @@ const nav = [
     { href: '/contact/', label: 'Contact' },
 ];
 const current = Astro.url.pathname.replace(/\/?$/, '/');
-/** A page under a menu entry, such as an older year of Reading, keeps its entry highlighted. */
 const state = (href: string) => {
     if (href === current) return 'page';
     return href !== '/' && current.startsWith(href) ? 'true' : undefined;

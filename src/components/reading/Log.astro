@@ -9,7 +9,6 @@ import type { getReadingYears } from '../../lib/reading';
 
 interface Props {
     years: Awaited<ReturnType<typeof getReadingYears>>;
-    /** An older year. Without it, the page shows the newest year with its last link on top. */
     year?: string;
 }
 
@@ -22,7 +21,6 @@ const months = [
         (link) => link.date.slice(0, 7),
     ),
 ];
-/** The end of the line, coiled like a keyboard cable. Its center is at x = 71.5, as the line. */
 const coil =
     'M71.5 0V14C112 20 104 40 71.5 34C38 28 36 52 71.5 52C112 52 104 74 71.5 68C38 62 42 82 62 84Q71.5 85 71.5 96';
 const description = year
@@ -163,7 +161,6 @@ const description = year
         margin: 0;
     }
 
-    /** The button wraps under the sentence: Esc comes out beside it, not over the text. */
     @media (max-width: 640px) {
         .intro :global(.copy__spot) {
             left: 100%;
@@ -202,7 +199,6 @@ const description = year
         color: var(--paper);
     }
 
-    /** A big key that goes down under the pointer. The whole key opens the link. */
     .latest {
         position: relative;
         z-index: 1;
@@ -220,7 +216,6 @@ const description = year
         inset: 0;
     }
 
-    /** The travel of the key: its bottom edge stays in place, so the cable stays plugged. */
     .latest:is(:hover, :focus-within) {
         translate: 0 8px;
         box-shadow: 0 4px 0 var(--ink);
@@ -283,7 +278,6 @@ const description = year
         font-size: 0.85rem;
     }
 
-    /** The line of the Music page, ending as a keyboard cable. Its center is at 71.5px, under the dots. */
     .timeline {
         position: relative;
         padding-top: 40px;
@@ -302,7 +296,6 @@ const description = year
         background: var(--mustard);
     }
 
-    /** The line comes out of the key above, through a plug. */
     .timeline--plugged::before {
         top: 0;
     }
@@ -342,7 +335,6 @@ const description = year
         background: var(--plum);
     }
 
-    /** The `#` of the anchor shows inside the dot of the month, not over its edge. */
     .month :global(.anchor::before) {
         top: 50%;
         right: auto;
@@ -426,7 +418,6 @@ const description = year
         font-size: 0.95rem;
     }
 
-    /** Esc takes the place of the dot on the line. */
     .esc {
         position: absolute;
         z-index: 1;

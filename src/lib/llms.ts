@@ -1,6 +1,5 @@
 export const textHeaders = { 'Content-Type': 'text/plain; charset=utf-8' };
 
-/** MDX pages mix text, imports and JSX: keep only the readable text, with absolute links. */
 export function toPlainMarkdown(body: string, origin: URL | undefined) {
     return body
         .replace(/^import\s.+$/gm, '')

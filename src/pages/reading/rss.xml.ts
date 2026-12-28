@@ -17,7 +17,6 @@ export const GET: APIRoute = async ({ site: origin }) => {
         title: `${site.author}: Reading`,
         description: 'One link a day: something I read or liked.',
         site: url('/reading/'),
-        // Articles live on other sites: their URL must stay as it is.
         trailingSlash: false,
         xmlns: { atom: 'http://www.w3.org/2005/Atom' },
         customData: `<language>en-us</language><atom:link href="${url('/reading/rss.xml')}" rel="self" type="application/rss+xml"/>`,
@@ -28,7 +27,6 @@ export const GET: APIRoute = async ({ site: origin }) => {
                 title: link.title,
                 link: link.url,
                 pubDate: new Date(link.date),
-                // HTML, so the note is escaped here; the library escapes it again for XML.
                 description: `${note}<p>${escape(link.source)} · <a href="${back}">On my reading list</a></p>`,
             };
         }),

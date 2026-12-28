@@ -7,7 +7,6 @@
 # @raycast.icon 📖
 # @raycast.argument1 { "type": "text", "placeholder": "Note (optional)", "optional": true }
 
-# Publishes the page of the active Chrome tab. Raycast starts scripts with a short PATH.
 export PATH="$PATH:$HOME/.local/share/pnpm/bin:/opt/homebrew/bin:/usr/local/bin"
 
 url=$(osascript -e 'tell application "Google Chrome" to get URL of active tab of front window') || {

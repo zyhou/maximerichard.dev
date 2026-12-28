@@ -61,7 +61,6 @@ p {
     text-wrap: pretty;
 }
 
-/** `anywhere` here: headings sized with `fit-content` ignore `break-word`. */
 h1,
 h2,
 h3,
@@ -136,7 +135,6 @@ a {
     background: var(--mint);
 }
 
-/** Link inside a heading to its own section. The heading needs `position: relative` to place the #. */
 .anchor {
     text-decoration: none;
 }
@@ -250,7 +248,6 @@ a {
         }
     }
 
-    /** Longhands only: the CSS minifier folds animation-timeline into the shorthand, which browsers reject. */
     .drop {
         animation-name: drop-in;
         animation-timing-function: linear;

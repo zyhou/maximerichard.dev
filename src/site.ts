@@ -5,7 +5,6 @@ export const site = {
     author: 'Maxime Richard',
     email: 'me@maximerichard.dev',
     npm: 'https://www.npmjs.com/~zyhou',
-    /** Kept out of `social`: the profile is linked for identity only, with nothing visible on the pages. */
     bluesky: 'https://bsky.app/profile/maximerichard.dev',
     talks: 'https://github.com/zyhou/talks',
     summary: 'Staff Engineer at Qonto, based in Nancy, France. Fan of React, open source and mechanical keyboards.',

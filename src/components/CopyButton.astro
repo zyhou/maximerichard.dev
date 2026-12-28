@@ -2,11 +2,8 @@
 import Cat from './esc/Cat.astro';
 
 interface Props {
-    /** Where the link goes without JavaScript, with a modified click, or if the copy fails. */
     href: string;
-    /** The text to copy. A path starting with `/` is copied as a full URL. */
     copy: string;
-    /** Read by screen readers once copied. */
     status: string;
 }
 
@@ -62,7 +59,6 @@ const { href, copy, status } = Astro.props;
         max-width: 100%;
     }
 
-    /** Always over Esc: without it, the button is on top only while the hover moves it. */
     .copy :global(.btn) {
         position: relative;
         z-index: 1;

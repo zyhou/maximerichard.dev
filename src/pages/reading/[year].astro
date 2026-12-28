@@ -2,7 +2,6 @@
 import Log from '../../components/reading/Log.astro';
 import { getReadingYears } from '../../lib/reading';
 
-/** The newest year lives at `/reading/`. */
 export async function getStaticPaths() {
     const years = await getReadingYears();
     return years.slice(1).map(({ year }) => ({ params: { year }, props: { years, year } }));

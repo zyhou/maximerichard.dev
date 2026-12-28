@@ -12,7 +12,6 @@ const slug = (text: string) =>
         .replace(/^-|-$/g, '')
         .slice(0, 60);
 
-/** Years with at least one link, newest first. Links of a same day keep the order of the file. */
 export async function getReadingYears() {
     const used = new Map<string, number>();
     return (await getCollection('reading'))

@@ -1,4 +1,3 @@
-# Fake links, to delete before the deployment.
 links:
     - title: "Article title 60"
       url: "https://example.com/2026/post-60"

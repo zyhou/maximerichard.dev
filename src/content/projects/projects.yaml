@@ -1,7 +1,4 @@
 # yaml-language-server: $schema=../../../.astro/collections/projects.schema.json
-#
-# The projects on the home page, sorted by "order". The images are in this folder.
-# tint: plum, blueberry, mint, peach or mustard. tilt: angle of the card.
 
 apero-web-nancy:
     order: 1

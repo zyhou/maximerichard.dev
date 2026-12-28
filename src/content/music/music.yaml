@@ -1,8 +1,4 @@
 # yaml-language-server: $schema=../../../.astro/collections/music.schema.json
-#
-# One block per year, in any order: the page sorts them, newest first.
-# "playlist" and "cover" are optional. A cover is an image placed in this folder, such as ./fauna.jpg.
-# Everything below is placeholder data.
 
 2026:
     playlist: https://example.com/

@@ -44,7 +44,6 @@ const music = defineCollection({
 
 const surface = z.enum(['road', 'trail']);
 
-/** YAML turns a full date into a Date object: pages work with the `YYYY-MM-DD` text. */
 const day = z.union([z.date().transform((date) => date.toISOString().slice(0, 10)), z.iso.date()]);
 
 const running = defineCollection({

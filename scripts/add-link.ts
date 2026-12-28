@@ -1,5 +1,3 @@
-// pnpm add-link <url> ["note"]            publish a link: commit and push
-// pnpm add-link --local <url> ["note"]    only write the file, without git
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -8,7 +6,6 @@ const local = process.argv.includes('--local');
 const [rawUrl = '', note = '', fallbackTitle = ''] = process.argv.slice(2).filter((arg) => arg !== '--local');
 
 const root = `${import.meta.dirname}/..`;
-// A clone kept for links only, so that unfinished work is never pushed to production.
 const folder = local ? root : `${homedir()}/.reading-links`;
 const git = (at: string, ...args: string[]) => execFileSync('git', ['-C', at, ...args], { encoding: 'utf8' }).trim();
 
@@ -59,7 +56,6 @@ async function main() {
         ...(note ? [`      note: ${JSON.stringify(note)}`] : []),
     ].join('\n');
     mkdirSync(`${folder}/src/content/reading`, { recursive: true });
-    // The newest link goes first.
     writeFileSync(
         file,
         links.replace(/^links:.*$/m, () => `links:\n${entry}`),
