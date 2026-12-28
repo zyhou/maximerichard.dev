@@ -5,12 +5,10 @@ import Paw from './Paw.astro';
 import TrailShoe from './TrailShoe.astro';
 
 interface Props {
-    /** Unique in the page: the lamp gradient needs its own id. */
     id: string;
 }
 
 const glow = `trail-cat-${Astro.props.id}`;
-/** One side of the cat: the other is its mirror image. */
 const sides = ['translate(0 0)', 'translate(520 0) scale(-1 1)'];
 const stars = [
     [70, 110, 1],

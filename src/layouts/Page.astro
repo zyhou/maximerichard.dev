@@ -5,6 +5,7 @@ import '../styles/prose.css';
 
 interface Props {
     title: string;
+    metaTitle?: string;
     description: string;
     tint: CollectionEntry<'pages'>['data']['tint'];
     profile?: boolean;
@@ -12,11 +13,11 @@ interface Props {
     wide?: boolean;
 }
 
-const { title, description, tint, profile, updated, wide = false } = Astro.props;
+const { title, metaTitle = title, description, tint, profile, updated, wide = false } = Astro.props;
 const updatedLabel = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
-<Base title={title} description={description} profile={profile} modified={updated}>
+<Base title={metaTitle} description={description} profile={profile} modified={updated}>
     <div class="page-head" style={`--tint:var(--${tint})`}>
         <div class="wrap">
             <h1 class="display display--lg">

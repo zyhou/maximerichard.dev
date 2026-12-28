@@ -1,11 +1,4 @@
 # yaml-language-server: $schema=../../../.astro/collections/running.schema.json
-#
-# One block per year. Order does not matter for races: the page sorts them, newest first.
-# Only races that already have a result belong here: this repository is public, and upcoming races stay private.
-#
-# races: "climb" (meters of elevation gain) and "place" (rank, finishers) are optional.
-# start: the very first run, shown at the end of the timeline. It has no time.
-# shoes: "bought" is a year or a year and a month. "km" and "retired" are optional.
 
 2026:
     races:

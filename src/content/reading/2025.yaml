@@ -1,0 +1,25 @@
+links:
+    - title: "Article title 8"
+      url: "https://example.com/2025/post-8"
+      date: 2025-12-31
+    - title: "Article title that runs a little longer than usual 7"
+      url: "https://example.com/2025/post-7"
+      date: 2025-12-30
+    - title: "Short title 6"
+      url: "https://blog.example.com/2025/post-6"
+      date: 2025-12-29
+    - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 5"
+      url: "https://blog.example.com/2025/post-5"
+      date: 2025-12-27
+    - title: "Article title 4"
+      url: "https://docs.example.org/2025/post-4"
+      date: 2025-12-26
+    - title: "Article title that runs a little longer than usual 3"
+      url: "https://docs.example.org/2025/post-3"
+      date: 2025-12-25
+    - title: "Short title 2"
+      url: "https://news.example.net/2025/post-2"
+      date: 2025-12-24
+    - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 1"
+      url: "https://news.example.net/2025/post-1"
+      date: 2025-12-23

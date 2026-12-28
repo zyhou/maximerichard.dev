@@ -7,9 +7,14 @@ const pages = await getOrderedPages();
 const nav = [
     { href: '/', label: 'Home' },
     ...pages.filter((page) => page.data.nav).map((page) => ({ href: `/${page.id}/`, label: page.data.title })),
+    { href: '/reading/', label: 'Reading' },
     { href: '/contact/', label: 'Contact' },
 ];
 const current = Astro.url.pathname.replace(/\/?$/, '/');
+const state = (href: string) => {
+    if (href === current) return 'page';
+    return href !== '/' && current.startsWith(href) ? 'true' : undefined;
+};
 ---
 
 <header class="top">
@@ -26,7 +31,7 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
             <ul>
                 {nav.map(({ href, label }) => (
                     <li>
-                        <a href={href} aria-current={href === current ? 'page' : undefined}>
+                        <a href={href} aria-current={state(href)}>
                             {label}
                         </a>
                     </li>
@@ -117,15 +122,16 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
         .top ul {
             flex-wrap: nowrap;
             justify-content: space-between;
+            gap: 0;
         }
 
         .top nav a {
-            padding: 8px 10px;
+            padding: 8px clamp(4px, (100vw - 280px) / 10, 10px);
             font-size: 0.75rem;
         }
     }
 
-    .top nav a[aria-current='page'] {
+    .top nav a[aria-current] {
         background: var(--ink);
         color: var(--paper);
     }

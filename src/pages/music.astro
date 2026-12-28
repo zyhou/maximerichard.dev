@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Listener from '../components/esc/Listener.astro';
+import Album from '../components/music/Album.astro';
+import { lastModified } from '../lib/lastModified';
+import { getMusicYears } from '../lib/music';
+
+const years = await getMusicYears();
+---
+
+<Base
+    title="Music"
+    description="The albums and playlists Maxime Richard listens to, year by year"
+    modified={lastModified('src/content/music/music.yaml')}
+>
+    <div class="wrap music">
+        <div class="timeline">
+            <div class="hello">
+                <div class="hello__esc">
+                    <Listener />
+                </div>
+                <h1 class="display display--lg">
+                    <span class="hl">Music</span>
+                </h1>
+            </div>
+            {years.map(({ id, data }, y) => (
+                <section class="year" aria-labelledby={`y${id}`}>
+                    <div class="year__head">
+                        <h2 id={`y${id}`} class="display">
+                            <a class="anchor" href={`#y${id}`}>
+                                {id}
+                            </a>
+                        </h2>
+                        {data.playlist && (
+                            <a class="btn btn--ghost" href={data.playlist} rel="noopener noreferrer">
+                                <span>
+                                    My <span class="sr-only">{id}</span> playlist →
+                                </span>
+                            </a>
+                        )}
+                    </div>
+                    {data.albums.length > 0 && (
+                        <ul class="year__albums">
+                            {data.albums.map((album, i) => (
+                                <li>
+                                    <Album album={album} seed={y * 3 + i} />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+            ))}
+            <svg class="jack" viewBox="0 0 30 64" aria-hidden="true">
+                <g stroke-width="3" stroke-linejoin="round">
+                    <path d="M11 30H19V54L15 61L11 54Z" fill="#fff"></path>
+                    <path d="M11 42H19"></path>
+                    <rect x="5" y="2" width="20" height="30" rx="5" fill="#dec7ff"></rect>
+                </g>
+            </svg>
+        </div>
+    </div>
+</Base>
+
+<style>
+    .music {
+        padding-block: clamp(28px, 4vw, 48px) clamp(64px, 9vw, 120px);
+    }
+
+    .timeline {
+        --esc: 158px;
+        --cable: calc(var(--esc) * 0.11);
+        position: relative;
+        padding-bottom: 56px;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: calc(20px + var(--esc) * 0.55);
+        bottom: 56px;
+        left: calc(var(--cable) - 9px);
+        width: 18px;
+        border: solid var(--ink);
+        border-width: 0 3px;
+        background: var(--mustard);
+    }
+
+    .hello {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        gap: 28px;
+        padding-block: 20px 48px;
+    }
+
+    .hello__esc {
+        flex: none;
+        width: var(--esc);
+    }
+
+    .year {
+        position: relative;
+        padding: 0 0 60px 62px;
+    }
+
+    .year::before {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: calc(var(--cable) - 18px);
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--plum);
+    }
+
+    .year__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 24px;
+        min-height: 44px;
+    }
+
+    .year h2 {
+        position: relative;
+        font-size: clamp(2.4rem, 5vw, 3.4rem);
+    }
+
+    .year__albums {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 32px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .jack {
+        position: absolute;
+        bottom: 0;
+        left: calc(var(--cable) - 15px);
+        width: 30px;
+        stroke: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+        .timeline {
+            --esc: 128px;
+        }
+
+        .hello {
+            gap: 16px;
+        }
+
+        .year {
+            padding-left: 48px;
+        }
+
+        .year__albums {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

@@ -1,0 +1,452 @@
+---
+import Page from '../../layouts/Page.astro';
+import ProseH2 from '../ProseH2.astro';
+import CopyButton from '../CopyButton.astro';
+import Cat from '../esc/Cat.astro';
+import { lastModified } from '../../lib/lastModified';
+import { formatDate } from '../../lib/running';
+import type { getReadingYears } from '../../lib/reading';
+
+interface Props {
+    years: Awaited<ReturnType<typeof getReadingYears>>;
+    year?: string;
+}
+
+const { years, year } = Astro.props;
+const shown = year ? years.find((y) => y.year === year) : years[0];
+const [latest, ...rest] = year ? [undefined, ...(shown?.links ?? [])] : (shown?.links ?? []);
+const months = [
+    ...Map.groupBy(
+        rest.filter((link) => link !== undefined),
+        (link) => link.date.slice(0, 7),
+    ),
+];
+const coil =
+    'M71.5 0V14C112 20 104 40 71.5 34C38 28 36 52 71.5 52C112 52 104 74 71.5 68C38 62 42 82 62 84Q71.5 85 71.5 96';
+const description = year
+    ? `Articles and links Maxime Richard read or liked in ${year}, one a day.`
+    : 'One link a day: articles Maxime Richard read or liked, with the source. Also as an RSS feed.';
+---
+
+<Page
+    title="Reading"
+    metaTitle={year && `Reading in ${year}`}
+    description={description}
+    tint="plum"
+    updated={shown && lastModified(`src/content/reading/${shown.year}.yaml`)}
+    wide
+>
+    <div class="reading">
+        <div class="intro">
+            <p>One link a day: something I read or liked.</p>
+            <CopyButton href="/reading/rss.xml" copy="/reading/rss.xml" status="Feed URL copied">
+                <svg class="rss" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2 2a12 12 0 0 1 12 12M2 7.5A6.5 6.5 0 0 1 8.5 14" />
+                    <circle cx="3" cy="13" r="1.4" />
+                </svg>
+                RSS feed
+            </CopyButton>
+        </div>
+
+        {years.length > 1 && (
+            <nav aria-label="Years">
+                <ul class="years">
+                    {years.map((y, index) => (
+                        <li>
+                            <a
+                                href={index ? `/reading/${y.year}/` : '/reading/'}
+                                aria-current={y === shown ? 'page' : undefined}
+                            >
+                                {y.year}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+        )}
+
+        {latest && (
+            <article class="latest" id={latest.id}>
+                <span class="latest__tag">
+                    Latest ·{' '}
+                    <time datetime={latest.date}>{formatDate(latest.date, { month: 'short', day: 'numeric' })}</time>
+                </span>
+                <h2>
+                    <a href={latest.url} target="_blank" rel="noopener noreferrer">
+                        {latest.title}
+                    </a>
+                </h2>
+                <p class="source">{latest.source}</p>
+                <span class="latest__enter" aria-hidden="true">
+                    ↵
+                </span>
+            </article>
+        )}
+
+        {months.length > 0 && (
+            <div class:list={['timeline', { 'timeline--plugged': latest }]}>
+                {months.map(([month, links]) => (
+                    <section>
+                        <div class="prose month">
+                            <ProseH2 id={month}>
+                                {formatDate(`${month}-01`, { month: 'long', year: 'numeric' })}
+                            </ProseH2>
+                        </div>
+                        <ol class="log">
+                            {links.map((link) => (
+                                <li id={link.id}>
+                                    <time datetime={link.date}>
+                                        <b>{formatDate(link.date, { day: 'numeric' })}</b>
+                                        {formatDate(link.date, { weekday: 'short' })}
+                                    </time>
+                                    <svg class="esc" viewBox="112 96 296 320" aria-hidden="true">
+                                        <Cat paws={false} tail={false} label={false} />
+                                    </svg>
+                                    <div>
+                                        <h3>
+                                            <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                                {link.title}
+                                            </a>
+                                        </h3>
+                                        <p class="source">{link.source}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+                ))}
+                <svg class="cable" viewBox="32 0 80 134" aria-hidden="true">
+                    <path class="cable__edge" d={coil} />
+                    <path class="cable__core" d={coil} />
+                    <rect class="cable__plug" x="59" y="86" width="25" height="32" rx="7" />
+                    <rect class="cable__plug" x="61" y="1.5" width="21" height="13" rx="4" />
+                    <rect class="cable__tip" x="63" y="118" width="17" height="14" rx="5" />
+                </svg>
+            </div>
+        )}
+    </div>
+</Page>
+
+<style>
+    .reading {
+        max-width: 820px;
+        margin-top: -16px;
+    }
+
+    ol,
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    h2,
+    h3,
+    .latest p,
+    .log p {
+        margin: 0;
+    }
+
+    .intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+    }
+
+    .intro p {
+        margin: 0;
+    }
+
+    .intro :global(.copy__bubble) {
+        right: calc(100% + 4px);
+        left: auto;
+        border-radius: 999px 999px 2px;
+    }
+
+    @media (max-width: 560px) {
+        .intro {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .intro :global(.copy__spot) {
+            left: 100%;
+            bottom: 0;
+            margin-left: 4px;
+        }
+
+        .intro :global(.copy__bubble) {
+            right: auto;
+            left: calc(100% + 4px);
+            border-radius: 999px 999px 999px 2px;
+        }
+    }
+
+    .rss {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+    }
+
+    .years {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .years a {
+        display: block;
+        padding: 6px 16px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .years a[aria-current] {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .latest {
+        position: relative;
+        z-index: 1;
+        margin: 24px 0 12px;
+        padding: 28px 72px 28px clamp(18px, 4vw, 40px);
+        border: 3px solid var(--ink);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 0 var(--ink);
+        background: var(--paper);
+    }
+
+    .latest h2 a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    .latest:is(:hover, :focus-within) {
+        translate: 0 8px;
+        box-shadow: 0 4px 0 var(--ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .latest {
+            transition:
+                translate 0.1s ease,
+                box-shadow 0.1s ease;
+        }
+    }
+
+    .latest__enter {
+        position: absolute;
+        right: 24px;
+        bottom: 16px;
+        font-size: 2.5rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .latest__tag {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 999px;
+        background: var(--mustard);
+        color: var(--black);
+        font: 600 0.72rem/1.6 var(--font-mono);
+        text-transform: uppercase;
+    }
+
+    .latest h2 {
+        margin-top: 14px;
+        font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+    }
+
+    h2 a,
+    h3 a {
+        text-decoration: none;
+    }
+
+    h2 a:hover,
+    h3 a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+    }
+
+    .source {
+        color: var(--grey-700);
+        font-size: 0.85rem;
+    }
+
+    .timeline {
+        position: relative;
+        padding-top: 40px;
+        padding-bottom: 133px;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 62px;
+        bottom: 133px;
+        left: 62.5px;
+        width: 18px;
+        border: solid var(--ink);
+        border-width: 0 3px;
+        background: var(--mustard);
+    }
+
+    .timeline--plugged::before {
+        top: 0;
+    }
+
+    .timeline--plugged::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 56.5px;
+        width: 30px;
+        height: 18px;
+        border: 3px solid var(--ink);
+        border-radius: 0 0 8px 8px;
+        background: var(--plum);
+    }
+
+    .month {
+        position: relative;
+        margin-bottom: 16px;
+        padding-left: 96px;
+    }
+
+    .timeline section + section .month {
+        margin-top: 40px;
+    }
+
+    .month::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 53.5px;
+        width: 36px;
+        height: 36px;
+        translate: 0 -50%;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--plum);
+    }
+
+    .month :global(.anchor::before) {
+        top: 50%;
+        right: auto;
+        left: -24.5px;
+        translate: -50% -50%;
+        color: var(--black);
+        font-size: 1.25rem;
+        line-height: 1;
+    }
+
+    .cable {
+        position: absolute;
+        bottom: 0;
+        left: 32px;
+        width: 80px;
+        fill: none;
+        stroke: var(--ink);
+        stroke-linejoin: round;
+    }
+
+    .cable__edge {
+        stroke-width: 15;
+    }
+
+    .cable__core {
+        stroke: var(--mustard);
+        stroke-width: 9;
+    }
+
+    .cable__plug {
+        fill: var(--plum);
+        stroke-width: 3;
+    }
+
+    .cable__tip {
+        fill: var(--paper);
+        stroke-width: 3;
+    }
+
+    .log li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 44px;
+        padding-block: 12px;
+    }
+
+    .log li::after {
+        content: '';
+        position: absolute;
+        top: 16px;
+        left: 59.5px;
+        width: 24px;
+        height: 24px;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--paper);
+    }
+
+    .log time {
+        font: 600 0.72rem/1.15 var(--font-mono);
+        text-align: right;
+        text-transform: uppercase;
+        color: var(--grey-700);
+    }
+
+    .log time b {
+        display: block;
+        font: 900 1.5rem/1.15 var(--font-sans);
+        color: var(--ink);
+    }
+
+    .log h3 {
+        font-size: 1.0625rem;
+        font-weight: 800;
+        line-height: 1.4;
+        text-wrap: pretty;
+    }
+
+    .esc {
+        position: absolute;
+        z-index: 1;
+        top: 11px;
+        left: 54.5px;
+        width: 34px;
+        opacity: 0;
+    }
+
+    .log li:is(:hover, :focus-within) .esc {
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .esc {
+            scale: 0.4;
+            transition:
+                opacity 0.15s ease,
+                scale 0.15s ease;
+        }
+
+        .log li:is(:hover, :focus-within) .esc {
+            scale: 1;
+        }
+    }
+</style>

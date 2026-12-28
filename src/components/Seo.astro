@@ -5,7 +5,6 @@ export interface Props {
     title?: string;
     description?: string;
     noindex?: boolean;
-    /** The page presents the site's author: search engines get a `ProfilePage` tied to the `Person`. */
     profile?: boolean;
     modified?: Date;
 }
@@ -70,6 +69,7 @@ const jsonLd = {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" href="/reading/rss.xml" title={`${site.author}: Reading`} />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.author} />

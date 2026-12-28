@@ -10,10 +10,12 @@
         "check": "astro check",
         "lint": "oxlint",
         "format": "oxfmt",
-        "format:check": "oxfmt --check"
+        "format:check": "oxfmt --check",
+        "add-link": "node scripts/add-link.ts"
     },
     "dependencies": {
         "@astrojs/mdx": "^8.2.1",
+        "@astrojs/rss": "^4.0.20",
         "@astrojs/sitemap": "^3.7.8",
         "astro": "^7.5.3"
     },

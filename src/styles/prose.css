@@ -21,7 +21,6 @@
     width: fit-content;
 }
 
-/** On the inline link rather than the block, so each line of a wrapped heading is highlighted over its own width. */
 .prose h2 .anchor {
     background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 88%, transparent 88%);
 }

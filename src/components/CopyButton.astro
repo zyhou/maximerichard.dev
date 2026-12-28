@@ -1,0 +1,113 @@
+---
+import Cat from './esc/Cat.astro';
+
+interface Props {
+    href: string;
+    copy: string;
+    status: string;
+}
+
+const { href, copy, status } = Astro.props;
+---
+
+<span class="copy">
+    <span class="copy__spot" aria-hidden="true">
+        <span class="copy__cat">
+            <svg viewBox="112 96 296 250">
+                <Cat look="happy" tail={false} paws={false} label={false} />
+            </svg>
+        </span>
+        <span class="copy__bubble">Copied!</span>
+    </span>
+    <a class="btn" href={href} data-copy={copy} data-status={status}>
+        <slot />
+    </a>
+    <output class="sr-only"></output>
+</span>
+
+<script>
+    document.querySelectorAll<HTMLAnchorElement>('a[data-copy]').forEach((link) => {
+        const box = link.closest('.copy');
+        const output = box?.querySelector('output');
+        let timer: number | undefined;
+
+        link.addEventListener('click', async (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const { copy = '', status = '' } = link.dataset;
+            try {
+                await navigator.clipboard.writeText(copy.startsWith('/') ? new URL(copy, location.origin).href : copy);
+            } catch {
+                location.href = link.href;
+                return;
+            }
+            box?.classList.add('is-copied');
+            if (output) output.textContent = status;
+            clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                box?.classList.remove('is-copied');
+                if (output) output.textContent = '';
+            }, 2000);
+        });
+    });
+</script>
+
+<style>
+    .copy {
+        position: relative;
+        display: inline-flex;
+        max-width: 100%;
+    }
+
+    .copy :global(.btn) {
+        position: relative;
+        z-index: 1;
+    }
+
+    .copy__spot {
+        --esc-line: var(--ink);
+
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% - 6px);
+        width: 64px;
+        margin-left: -32px;
+        pointer-events: none;
+    }
+
+    .copy__cat {
+        display: block;
+        overflow: hidden;
+    }
+
+    .copy__cat svg {
+        transform: translateY(101%);
+    }
+
+    .copy__bubble {
+        position: absolute;
+        left: calc(100% + 4px);
+        top: 0;
+        padding: 2px 10px;
+        border: 2px solid var(--ink);
+        border-radius: 999px 999px 999px 2px;
+        background: var(--paper);
+        font: 600 0.75rem/1.6 var(--font-mono);
+        white-space: nowrap;
+        visibility: hidden;
+    }
+
+    .is-copied .copy__cat svg {
+        transform: none;
+    }
+
+    .is-copied .copy__bubble {
+        visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .copy__cat svg {
+            transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+        }
+    }
+</style>

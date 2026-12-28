@@ -1,0 +1,43 @@
+---
+interface Props {
+    seed: number;
+}
+
+const { seed } = Astro.props;
+const tints = ['#dec7ff', '#f5f09d', '#c3f7f3', '#fcdcc2', '#cfdeff'];
+const back = tints[seed % tints.length];
+const front = tints[(seed + 2) % tints.length];
+const pattern = seed % 4;
+---
+
+<svg viewBox="0 0 200 200" aria-hidden="true">
+    <rect width="200" height="200" fill={back}></rect>
+    <g fill={front} stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round">
+        {pattern === 0 && (
+            <>
+                <circle cx="136" cy="68" r="34" />
+                <path d="M-6 206V150L52 92L98 140L128 112L206 176V206Z" fill="#fff" />
+            </>
+        )}
+        {pattern === 1 &&
+            [92, 68, 44, 20].map((r, i) => <circle cx="100" cy="100" r={r} fill={i % 2 ? front : '#fff'} />)}
+        {pattern === 2 &&
+            [56, 104, 78, 132, 90, 48].map((height, i) => (
+                <rect
+                    x={22 + i * 27}
+                    y={168 - height}
+                    width="21"
+                    height={height}
+                    rx="6"
+                    fill={i % 2 ? front : '#fff'}
+                />
+            ))}
+        {pattern === 3 && (
+            <>
+                <path d="M-6 -6H100V100H-6ZM100 100H206V206H100Z" />
+                <circle cx="150" cy="50" r="30" fill="#fff" />
+                <path d="M50 118L84 182H16Z" fill="#fff" />
+            </>
+        )}
+    </g>
+</svg>

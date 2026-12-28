@@ -31,9 +31,19 @@ const projects = defineCollection({
         }),
 });
 
+const music = defineCollection({
+    loader: file('./src/content/music/music.yaml'),
+    schema: ({ image }) =>
+        z.object({
+            playlist: z.url().optional(),
+            albums: z
+                .array(z.object({ title: z.string(), artist: z.string(), url: z.url(), cover: image().optional() }))
+                .default([]),
+        }),
+});
+
 const surface = z.enum(['road', 'trail']);
 
-/** YAML turns a full date into a Date object: pages work with the `YYYY-MM-DD` text. */
 const day = z.union([z.date().transform((date) => date.toISOString().slice(0, 10)), z.iso.date()]);
 
 const running = defineCollection({
@@ -67,4 +77,19 @@ const running = defineCollection({
     }),
 });
 
-export const collections = { pages, projects, running };
+const reading = defineCollection({
+    loader: glob({ pattern: '*.yaml', base: './src/content/reading' }),
+    schema: z.object({
+        links: z
+            .array(
+                z.object({
+                    title: z.string(),
+                    url: z.url({ protocol: /^https?$/ }),
+                    date: day,
+                }),
+            )
+            .default([]),
+    }),
+});
+
+export const collections = { pages, projects, music, running, reading };

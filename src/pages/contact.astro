@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import CopyEmail from '../components/CopyEmail.astro';
+import CopyButton from '../components/CopyButton.astro';
 import { site, social } from '../site';
 ---
 
@@ -22,5 +22,20 @@ import { site, social } from '../site';
     <p>
         <strong>Send me a message! I'll get back to you as soon as I can.</strong>
     </p>
-    <CopyEmail email={site.email} />
+    <p class="email">
+        <CopyButton href={`mailto:${site.email}`} copy={site.email} status="Address copied">
+            {site.email}
+        </CopyButton>
+    </p>
 </Page>
+
+<style>
+    .email {
+        margin-top: 76px;
+    }
+
+    .email :global(.btn) {
+        text-transform: none;
+        font-size: 1rem;
+    }
+</style>

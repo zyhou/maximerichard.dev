@@ -1,6 +1,5 @@
 const REACH = { x: 13, y: 9 };
 
-/** Makes the eyes of Esc follow the pointer, unless the visitor asked for less motion. */
 export function followPointer(root: string) {
     const gaze = document.querySelector<SVGGElement>(`${root} .esc-gaze`);
     if (!gaze || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

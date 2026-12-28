@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site, social } from '../site';
 import { textHeaders, toPlainMarkdown } from '../lib/llms';
+import { getMusicYears } from '../lib/music';
 import { getOrderedPages } from '../lib/pages';
 import { getOrderedProjects } from '../lib/projects';
 import { getRunning } from '../lib/running';
@@ -10,6 +11,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
     const pages = await getOrderedPages();
     const projects = await getOrderedProjects();
     const { races, shoes, start, personalBests } = await getRunning();
+    const musicYears = await getMusicYears();
 
     const sections = [
         [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site: ${url('/')}`].join('\n'),
@@ -49,6 +51,25 @@ export const GET: APIRoute = async ({ site: origin }) => {
             '## Shoes',
             '',
             ...shoes.map((shoe) => `- ${shoe.name} (${shoe.surface}${shoe.retired ? ', retired' : ''})`),
+        ].join('\n'),
+        [
+            '# Music',
+            '',
+            `Source: ${url('/music/')}`,
+            ...musicYears.flatMap(({ id, data }) => [
+                '',
+                `## ${id}`,
+                '',
+                ...(data.playlist ? [`- [${id} playlist](${data.playlist})`] : []),
+                ...data.albums.map((album) => `- [${album.title}](${album.url}), ${album.artist}`),
+            ]),
+        ].join('\n'),
+        [
+            '# Reading',
+            '',
+            `Source: ${url('/reading/')}`,
+            '',
+            `The full list of links is in a separate file: ${url('/reading/llms.txt')}`,
         ].join('\n'),
         [
             '# Contact',
