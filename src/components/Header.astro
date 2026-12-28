@@ -122,10 +122,11 @@ const state = (href: string) => {
         .top ul {
             flex-wrap: nowrap;
             justify-content: space-between;
+            gap: 0;
         }
 
         .top nav a {
-            padding: 8px 10px;
+            padding: 8px clamp(4px, (100vw - 280px) / 10, 10px);
             font-size: 0.75rem;
         }
     }
