@@ -8,7 +8,7 @@ import { getRunning } from '../lib/running';
 export const GET: APIRoute = async ({ site: origin }) => {
     const url = (path: string) => new URL(path, origin).href;
     const pages = await getOrderedPages();
-    const { races, shoes, personalBests } = await getRunning();
+    const { races, shoes, start, personalBests } = await getRunning();
 
     const sections = [
         [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site: ${url('/')}`].join('\n'),
@@ -44,6 +44,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
                 return `- ${race.date}: ${race.name}, ${race.surface}, ${race.km} km${climb}, ${race.time}`;
             }),
             '',
+            ...(start ? [`Start of running: ${start.date}, ${start.name}, ${start.km} km`, ''] : []),
             '## Shoes',
             '',
             ...shoes.map((shoe) => `- ${shoe.name} (${shoe.surface}${shoe.retired ? ', retired' : ''})`),

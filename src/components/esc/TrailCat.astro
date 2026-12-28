@@ -4,6 +4,12 @@ import Limb from './Limb.astro';
 import Paw from './Paw.astro';
 import TrailShoe from './TrailShoe.astro';
 
+interface Props {
+    /** Unique in the page: the lamp gradient needs its own id. */
+    id: string;
+}
+
+const glow = `trail-cat-${Astro.props.id}`;
 /** One side of the cat: the other is its mirror image. */
 const sides = ['translate(0 0)', 'translate(520 0) scale(-1 1)'];
 const stars = [
@@ -24,8 +30,6 @@ const stars = [
             </g>
         ))}
     </g>
-
-    <path class="trail-cat__ground" d="M40 462H480" stroke-width="7" stroke-linecap="round" fill="none"></path>
 
     <Limb d="M214 384V424" />
     <Limb d="M306 384V424" />
@@ -61,7 +65,7 @@ const stars = [
     ))}
 
     <g class="trail-cat__night">
-        <circle class="trail-cat__glow" cx="260" cy="197" r="86" fill="url(#trail-cat-glow)"></circle>
+        <circle class="trail-cat__glow" cx="260" cy="197" r="86" fill={`url(#${glow})`}></circle>
         <path
             class="trail-cat__rays"
             d="M260 148V112M222 160L198 132M298 160L322 132"
@@ -70,7 +74,7 @@ const stars = [
             stroke-linecap="round"
         ></path>
     </g>
-    <radialGradient id="trail-cat-glow">
+    <radialGradient id={glow}>
         <stop offset="0.1" stop-color="#f5f09d" stop-opacity="0.6"></stop>
         <stop offset="1" stop-color="#f5f09d" stop-opacity="0"></stop>
     </radialGradient>
@@ -82,10 +86,6 @@ const stars = [
         --gear-line: light-dark(var(--black), #8f8f8f);
 
         overflow: visible;
-    }
-
-    .trail-cat__ground {
-        stroke: var(--ink);
     }
 
     .trail-cat__lamp {

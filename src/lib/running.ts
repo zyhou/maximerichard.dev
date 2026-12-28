@@ -25,13 +25,14 @@ export async function getRunning() {
     const years = (await getCollection('running')).sort((a, b) => Number(b.id) - Number(a.id));
     const races = years.flatMap((year) => year.data.races).sort((a, b) => b.date.localeCompare(a.date));
     const shoes = years.flatMap((year) => year.data.shoes);
+    const start = years.find((year) => year.data.start)?.data.start;
     const personalBests = distances.flatMap(({ label, km, official, tint }) => {
         const [race] = races
             .filter((r) => r.surface === 'road' && r.km === km)
             .sort((a, b) => seconds(a.time) - seconds(b.time));
         return race ? [{ label, tint, race, pace: pace(race.time, official) }] : [];
     });
-    return { races, shoes, personalBests };
+    return { races, shoes, start, personalBests };
 }
 
 export function formatDate(date: string, options: Intl.DateTimeFormatOptions) {

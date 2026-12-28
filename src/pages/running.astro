@@ -1,12 +1,14 @@
 ---
 import Page from '../layouts/Page.astro';
-import TrailCat from '../components/esc/TrailCat.astro';
+import ProseH2 from '../components/ProseH2.astro';
+import ProseH3 from '../components/ProseH3.astro';
+import Bib from '../components/running/Bib.astro';
 import { lastModified } from '../lib/lastModified';
 import { formatDate, getRunning } from '../lib/running';
 import type { Race, Shoe } from '../lib/running';
 
 const description = 'Maxime Richard’s road and trail races: personal bests, a timeline of results and running shoes.';
-const { races, shoes, personalBests } = await getRunning();
+const { races, shoes, start, personalBests } = await getRunning();
 const bests = new Map(personalBests.map(({ label, race }) => [race, label]));
 const years = [...Map.groupBy(races, (race) => race.date.slice(0, 4))];
 const shoeGroups = [
@@ -28,44 +30,35 @@ const bought = ({ bought }: Shoe) =>
     wide
 >
     <div class="running">
-        <div class="mascot">
-            <TrailCat />
-        </div>
-
         <section aria-labelledby="bests">
-            <h2 id="bests" class="display">
+            <h2 id="bests" class="sr-only">
                 Personal bests
             </h2>
             <ul class="bests">
-                {personalBests.map(({ label, tint, race, pace }) => (
-                    <li class="card best" style={`background:var(--${tint})`}>
-                        <span class="best__label">{label}</span>
-                        <strong>{race.time}</strong>
-                        <span class="best__pace">{pace} min/km</span>
-                        <span>
-                            {race.name}
-                            <br />
-                            <time datetime={race.date}>
-                                {formatDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' })}
-                            </time>
-                        </span>
+                {personalBests.map((best) => (
+                    <li>
+                        <Bib {...best} />
                     </li>
                 ))}
             </ul>
-            <p class="note">Road races only.</p>
+            <p class="note">Personal bests, road races only.</p>
         </section>
 
         <section aria-labelledby="races">
-            <h2 id="races" class="display">
-                Races
-            </h2>
+            <div class="prose title">
+                <ProseH2 id="races">Races</ProseH2>
+            </div>
             <p class="sides" aria-hidden="true">
                 <span>Road · time</span>
                 <span>Trail · climb</span>
             </p>
             {years.map(([year, list]) => (
                 <div class="year">
-                    <h3>{year}</h3>
+                    <h3 id={year}>
+                        <a class="anchor" href={`#${year}`}>
+                            {year}
+                        </a>
+                    </h3>
                     <ol class="timeline">
                         {list.map((race) => (
                             <li class={race.surface}>
@@ -96,15 +89,35 @@ const bought = ({ bought }: Shoe) =>
                     </ol>
                 </div>
             ))}
+            {start && (
+                <div class="start">
+                    <h3 id="start">
+                        <a class="anchor" href="#start">
+                            Start of running
+                        </a>
+                    </h3>
+                    <p class="start__name">{start.name}</p>
+                    <p class="start__meta">
+                        <time datetime={start.date}>
+                            {formatDate(start.date, { month: 'short', day: 'numeric', year: 'numeric' })}
+                        </time>{' '}
+                        · {start.km} km
+                    </p>
+                </div>
+            )}
         </section>
 
         <section aria-labelledby="shoes">
-            <h2 id="shoes" class="display">
-                Shoes
-            </h2>
+            <div class="prose title">
+                <ProseH2 id="shoes">Shoes</ProseH2>
+            </div>
             {shoeGroups.map(({ retired, list }) => (
                 <>
-                    {retired && <h3 class="retired">Retired</h3>}
+                    {retired && (
+                        <div class="prose title title--sub">
+                            <ProseH3 id="retired">Retired</ProseH3>
+                        </div>
+                    )}
                     <ul class:list={['shoes', { 'shoes--retired': retired }]}>
                         {list.map((shoe) => (
                             <li>
@@ -124,16 +137,7 @@ const bought = ({ bought }: Shoe) =>
 
 <style>
     .running {
-        position: relative;
         font-variant-numeric: tabular-nums;
-    }
-
-    /* Sits beside the page title, which belongs to the layout. */
-    .mascot {
-        position: absolute;
-        right: 0;
-        bottom: calc(100% + 24px);
-        width: clamp(104px, 18vw, 210px);
     }
 
     ul,
@@ -143,9 +147,12 @@ const bought = ({ bought }: Shoe) =>
         list-style: none;
     }
 
-    h2 {
-        margin: 56px 0 24px;
-        font-size: clamp(1.8rem, 5vw, 3rem);
+    .title {
+        margin: 64px 0 24px;
+    }
+
+    .title--sub {
+        margin: 32px 0 4px;
     }
 
     h3,
@@ -157,36 +164,19 @@ const bought = ({ bought }: Shoe) =>
     .bests {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
+        gap: 24px 20px;
     }
 
-    .best {
-        gap: 4px;
-        padding: 14px 16px;
-        font-size: 0.8rem;
-        line-height: 1.4;
+    .bests li:nth-child(odd) {
+        --tilt: -1.4deg;
     }
 
-    .best__label {
-        font: 500 0.72rem var(--font-mono);
-        text-transform: uppercase;
-    }
-
-    .best strong {
-        font-size: clamp(1.55rem, 3.4vw, 2.4rem);
-        font-weight: 900;
-        line-height: 1.2;
-        letter-spacing: -0.04em;
-    }
-
-    .best__pace {
-        margin-bottom: 4px;
-        font-size: 0.95rem;
-        font-weight: 700;
+    .bests li:nth-child(even) {
+        --tilt: 1deg;
     }
 
     .note {
-        margin: 16px 0 0;
+        margin: 24px 0 0;
         color: var(--grey-700);
         font-size: 0.875rem;
     }
@@ -209,7 +199,8 @@ const bought = ({ bought }: Shoe) =>
         text-align: center;
     }
 
-    .year h3 {
+    .year h3,
+    .start h3 {
         position: relative;
         z-index: 1;
         display: inline-block;
@@ -239,6 +230,38 @@ const bought = ({ bought }: Shoe) =>
 
     .year:last-child .timeline::before {
         bottom: 0;
+    }
+
+    .start {
+        position: relative;
+        width: fit-content;
+        margin: 24px auto 0;
+        padding: 0 32px 16px;
+        border: 3px solid var(--ink);
+        border-radius: 18px;
+        background: var(--paper);
+        text-align: center;
+    }
+
+    .start h3 {
+        margin-top: -20px;
+        background: var(--peach);
+    }
+
+    .start p {
+        margin: 0;
+    }
+
+    .start__name {
+        padding-top: 8px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .start__meta {
+        color: var(--grey-700);
+        font-size: 0.875rem;
     }
 
     .timeline li {
@@ -395,14 +418,6 @@ const bought = ({ bought }: Shoe) =>
         font-size: 0.85rem;
     }
 
-    .retired {
-        margin: 32px 0 4px;
-        font-size: 1.15rem;
-        font-weight: 900;
-        text-transform: uppercase;
-    }
-
-    .retired,
     .shoes--retired {
         color: var(--grey-700);
     }
@@ -455,6 +470,11 @@ const bought = ({ bought }: Shoe) =>
             right: auto;
             left: 16px;
             width: 12px;
+        }
+
+        .start {
+            width: auto;
+            padding-inline: 16px;
         }
 
         .race {

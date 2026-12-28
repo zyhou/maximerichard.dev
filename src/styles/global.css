@@ -123,6 +123,24 @@ a {
     background: var(--mint);
 }
 
+/** Link inside a heading to its own section. The heading needs `position: relative` to place the #. */
+.anchor {
+    text-decoration: none;
+}
+
+.anchor::before {
+    content: '#';
+    content: '#' / '';
+    position: absolute;
+    right: calc(100% + 0.15em);
+    color: var(--grey-700);
+    opacity: 0;
+}
+
+.anchor:is(:hover, :focus-visible)::before {
+    opacity: 1;
+}
+
 .pill {
     display: inline-block;
     padding: 3px 14px;

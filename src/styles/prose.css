@@ -36,23 +36,6 @@
     letter-spacing: -0.01em;
 }
 
-.prose .anchor {
-    text-decoration: none;
-}
-
-.prose .anchor::before {
-    content: '#';
-    content: '#' / '';
-    position: absolute;
-    right: calc(100% + 0.15em);
-    color: var(--grey-700);
-    opacity: 0;
-}
-
-.prose .anchor:is(:hover, :focus-visible)::before {
-    opacity: 1;
-}
-
 .prose a:not(.btn, .anchor) {
     font-weight: 600;
     text-decoration: underline;

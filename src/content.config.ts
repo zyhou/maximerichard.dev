@@ -22,6 +22,7 @@ const day = z.union([z.date().transform((date) => date.toISOString().slice(0, 10
 const running = defineCollection({
     loader: file('./src/content/running/running.yaml'),
     schema: z.object({
+        start: z.object({ name: z.string(), date: day, km: z.number() }).optional(),
         races: z
             .array(
                 z.object({

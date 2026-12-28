@@ -1,0 +1,142 @@
+---
+import TrailCat from '../esc/TrailCat.astro';
+import { formatDate } from '../../lib/running';
+import type { getRunning } from '../../lib/running';
+
+type Props = Awaited<ReturnType<typeof getRunning>>['personalBests'][number];
+
+const { label, tint, race, pace } = Astro.props;
+---
+
+<div class="spot">
+    <div class="spot__cat">
+        <TrailCat id={label} />
+    </div>
+    <div class="bib wiggle" style={`--tint:var(--${tint})`}>
+        {['left', 'right'].map((side) => (
+            <svg class={`bib__pin bib__pin--${side}`} viewBox="0 0 44 20" aria-hidden="true">
+                <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="12" r="4.5" fill="#fff" stroke-width="2" />
+                    <circle cx="33" cy="12" r="4.5" fill="#fff" stroke-width="2" />
+                    <path d="M9 12C15 15 27 15 34 11M36 7C28 3 14 4 7 9A3 3 0 0 0 9 12" stroke-width="2.2" />
+                    <path d="M33 5.5L39 4Q42 8 39 12L33 12.5Q35 9 33 5.5Z" fill="#8f8f8f" stroke-width="2" />
+                </g>
+            </svg>
+        ))}
+        <span class="bib__distance">{label}</span>
+        <strong class="bib__time">{race.time}</strong>
+        <span class="bib__pace">{pace} min/km</span>
+        <span class="bib__race">
+            <span>{race.name}</span>
+            <time datetime={race.date}>
+                {formatDate(race.date, { month: 'short', day: 'numeric', year: 'numeric' })}
+            </time>
+        </span>
+    </div>
+</div>
+
+<style>
+    .spot {
+        position: relative;
+        height: 100%;
+    }
+
+    /** Above the row of bibs on top of it, where the cat stands. */
+    .spot:hover {
+        z-index: 1;
+    }
+
+    .spot__cat {
+        position: absolute;
+        bottom: calc(100% - 6px);
+        left: 50%;
+        width: clamp(76px, 9vw, 112px);
+        translate: -50%;
+        opacity: 0;
+        transform: translateY(70%);
+        pointer-events: none;
+    }
+
+    .spot:hover .spot__cat {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .spot__cat {
+            transition:
+                transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+                opacity 0.1s ease;
+        }
+    }
+
+    /** Printed paper: it stays white with black ink in the dark theme too. */
+    .bib {
+        container-type: inline-size;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border: 3px solid var(--black);
+        border-radius: 12px;
+        background: var(--white);
+        color: var(--black);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transform: rotate(var(--tilt, 0deg));
+        overflow: hidden;
+    }
+
+    .bib__pin {
+        position: absolute;
+        top: 5px;
+        width: 36px;
+    }
+
+    .bib__pin--left {
+        left: 6px;
+    }
+
+    .bib__pin--right {
+        right: 6px;
+        transform: scaleX(-1);
+    }
+
+    .bib__distance {
+        padding: 26px 8px 7px;
+        border-bottom: 3px solid var(--black);
+        background: var(--tint);
+        font-size: 1.15rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+    }
+
+    .bib__time {
+        padding-top: 14px;
+        font-size: clamp(1.9rem, 22cqi, 3.6rem);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.05em;
+    }
+
+    .bib__pace {
+        padding: 6px 8px 14px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .bib__race {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        padding: 10px 10px 12px;
+        border-top: 2px dashed var(--black);
+        font-size: 0.8rem;
+        line-height: 1.4;
+        text-wrap: balance;
+    }
+</style>

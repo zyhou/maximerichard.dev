@@ -4,6 +4,7 @@
 # Only races that already have a result belong here: this repository is public, and upcoming races stay private.
 #
 # races: "climb" (meters of elevation gain) and "place" (rank, finishers) are optional.
+# start: the very first run, shown at the end of the timeline. It has no time.
 # shoes: "bought" is a year or a year and a month. "km" and "retired" are optional.
 
 2026:
@@ -179,6 +180,10 @@
           bought: 2025-07
 
 2024:
+    start:
+        name: Marche-Course Octobre rose
+        date: 2024-10-13
+        km: 5
     races:
         - name: Courses de Saint-Nicolas
           date: 2024-11-24
