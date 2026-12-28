@@ -9,6 +9,7 @@ const lastmodByPath = new Map(
         .filter((f) => f.endsWith('.mdx'))
         .map((f) => [`/${f.replace(/\.mdx$/, '')}/`, lastModified(`./src/content/pages/${f}`)]),
 );
+lastmodByPath.set('/running/', lastModified('./src/content/running/running.yaml'));
 
 export default defineConfig({
     site: 'https://maximerichard.dev',
