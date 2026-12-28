@@ -541,6 +541,10 @@ const ticker = [
             color 0.15s ease;
     }
 
+    .night__links a :global(svg) {
+        flex: none;
+    }
+
     .night__links a:hover {
         background: var(--plum);
         color: var(--black);
@@ -579,6 +583,12 @@ const ticker = [
         .hero__art {
             max-width: 440px;
             margin-inline: auto;
+        }
+    }
+
+    @media (max-width: 374px) {
+        .night__links {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 </style>

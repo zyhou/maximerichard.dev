@@ -11,6 +11,7 @@ export const site = {
 
 export const social = {
     x: { label: 'X', url: 'https://x.com/rmaximedev/' },
+    bluesky: { label: 'Bluesky', url: 'https://bsky.app/profile/maximerichard.dev' },
     github: { label: 'GitHub', url: 'https://github.com/zyhou/' },
     linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rmaximedev/' },
 } as const;
