@@ -3,7 +3,7 @@
 apero-web-nancy:
     order: 1
     title: Apéro Web Nancy
-    description: 'I run this Meetup: once a month, around 30-50 developers get together to talk tech over a beer.'
+    description: 'I run this Meetup: once a month, around 30-50 web and mobile developers get together to talk tech over a drink.'
     link: https://aperowebnancy.netlify.app/
     linkText: Visit the website
     image: ./apero_web_logo.png
