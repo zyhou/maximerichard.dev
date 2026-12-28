@@ -52,8 +52,22 @@ select {
     font: inherit;
 }
 
+p,
+li {
+    overflow-wrap: break-word;
+}
+
 p {
     text-wrap: pretty;
+}
+
+/** `anywhere` here: headings sized with `fit-content` ignore `break-word`. */
+h1,
+h2,
+h3,
+h4 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 img,
@@ -102,7 +116,6 @@ a {
     text-transform: uppercase;
     line-height: 0.92;
     letter-spacing: -0.045em;
-    text-wrap: balance;
 }
 
 .display--lg {
