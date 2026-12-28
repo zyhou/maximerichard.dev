@@ -21,13 +21,12 @@ export const GET: APIRoute = async ({ site: origin }) => {
         xmlns: { atom: 'http://www.w3.org/2005/Atom' },
         customData: `<language>en-us</language><atom:link href="${url('/reading/rss.xml')}" rel="self" type="application/rss+xml"/>`,
         items: links.slice(0, 50).map((link) => {
-            const note = link.note ? `<p>${escape(link.note)}</p>` : '';
             const back = url(`${link.page}#${link.id}`);
             return {
                 title: link.title,
                 link: link.url,
                 pubDate: new Date(link.date),
-                description: `${note}<p>${escape(link.source)} · <a href="${back}">On my reading list</a></p>`,
+                description: `<p>${escape(link.source)} · <a href="${back}">On my reading list</a></p>`,
             };
         }),
     });

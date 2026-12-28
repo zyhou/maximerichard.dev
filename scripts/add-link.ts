@@ -1,13 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 
 const local = process.argv.includes('--local');
-const [rawUrl = '', note = '', fallbackTitle = ''] = process.argv.slice(2).filter((arg) => arg !== '--local');
+const [rawUrl = '', fallbackTitle = ''] = process.argv.slice(2).filter((arg) => arg !== '--local');
 
 const root = `${import.meta.dirname}/..`;
-const folder = local ? root : `${homedir()}/.reading-links`;
-const git = (at: string, ...args: string[]) => execFileSync('git', ['-C', at, ...args], { encoding: 'utf8' }).trim();
+const git = (...args: string[]) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
 
 const decode = (text: string) =>
     text
@@ -35,36 +33,33 @@ async function main() {
     for (const key of Array.from(url.searchParams.keys())) if (key.startsWith('utm_')) url.searchParams.delete(key);
 
     if (!local) {
-        if (!existsSync(folder)) git(root, 'clone', git(root, 'remote', 'get-url', 'origin'), folder);
-        for (const key of ['user.name', 'user.email']) git(folder, 'config', key, git(root, 'config', key));
-        git(folder, 'pull', '--rebase');
-        if (!existsSync(`${folder}/src/lib/reading.ts`)) throw new Error('The Reading page is not on master yet');
+        if (git('branch', '--show-current') !== 'master') throw new Error('Switch to the master branch first');
+        git('pull', '--rebase', '--autostash');
     }
 
-    const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
-    const file = `${folder}/src/content/reading/${date.slice(0, 4)}.yaml`;
+    const date = Temporal.Now.plainDateISO('Europe/Paris').toString();
+    const file = `${root}/src/content/reading/${date.slice(0, 4)}.yaml`;
     const links = existsSync(file) ? readFileSync(file, 'utf8') : 'links:\n';
     if (links.includes(JSON.stringify(url.href))) throw new Error('This URL is already in the list');
 
     const title = (await fetchTitle(url.href)) || fallbackTitle;
-    if (!title) throw new Error('No title found: give it after the note');
+    if (!title) throw new Error('No title found: give it after the URL');
 
     const entry = [
         `    - title: ${JSON.stringify(title)}`,
         `      url: ${JSON.stringify(url.href)}`,
         `      date: ${date}`,
-        ...(note ? [`      note: ${JSON.stringify(note)}`] : []),
     ].join('\n');
-    mkdirSync(`${folder}/src/content/reading`, { recursive: true });
+    mkdirSync(`${root}/src/content/reading`, { recursive: true });
     writeFileSync(
         file,
         links.replace(/^links:.*$/m, () => `links:\n${entry}`),
     );
     if (local) return console.log(`Added "${title}"`);
 
-    git(folder, 'add', 'src/content/reading');
-    git(folder, 'commit', '-m', 'chore(reading): add a link');
-    git(folder, 'push');
+    git('add', file);
+    git('commit', '-m', 'chore(reading): add a link', '--', file);
+    git('push');
     console.log(`Pushed "${title}"`);
 }
 

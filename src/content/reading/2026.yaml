@@ -2,7 +2,6 @@ links:
     - title: "Article title 60"
       url: "https://example.com/2026/post-60"
       date: 2026-12-28
-      note: "Short personal note goes here."
     - title: "Article title that runs a little longer than usual 59"
       url: "https://example.com/2026/post-59"
       date: 2026-12-27
@@ -12,7 +11,6 @@ links:
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 57"
       url: "https://blog.example.com/2026/post-57"
       date: 2026-12-24
-      note: "Short personal note goes here."
     - title: "Article title 56"
       url: "https://docs.example.org/2026/post-56"
       date: 2026-12-23
@@ -22,7 +20,6 @@ links:
     - title: "Short title 54"
       url: "https://news.example.net/2026/post-54"
       date: 2026-12-21
-      note: "Short personal note goes here."
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 53"
       url: "https://news.example.net/2026/post-53"
       date: 2026-12-20
@@ -32,7 +29,6 @@ links:
     - title: "Article title that runs a little longer than usual 51"
       url: "https://example.com/2026/post-51"
       date: 2026-12-16
-      note: "Short personal note goes here."
     - title: "Short title 50"
       url: "https://blog.example.com/2026/post-50"
       date: 2026-12-15
@@ -42,7 +38,6 @@ links:
     - title: "Article title 48"
       url: "https://docs.example.org/2026/post-48"
       date: 2026-12-13
-      note: "Short personal note goes here."
     - title: "Article title that runs a little longer than usual 47"
       url: "https://docs.example.org/2026/post-47"
       date: 2026-12-12
@@ -52,7 +47,6 @@ links:
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 45"
       url: "https://news.example.net/2026/post-45"
       date: 2026-12-09
-      note: "Short personal note goes here."
     - title: "Article title 44"
       url: "https://example.com/2026/post-44"
       date: 2026-12-08
@@ -62,7 +56,6 @@ links:
     - title: "Short title 42"
       url: "https://blog.example.com/2026/post-42"
       date: 2026-12-06
-      note: "Short personal note goes here."
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 41"
       url: "https://blog.example.com/2026/post-41"
       date: 2026-12-05
@@ -72,7 +65,6 @@ links:
     - title: "Article title that runs a little longer than usual 39"
       url: "https://docs.example.org/2026/post-39"
       date: 2026-12-03
-      note: "Short personal note goes here."
     - title: "Short title 38"
       url: "https://news.example.net/2026/post-38"
       date: 2026-12-02
@@ -82,7 +74,6 @@ links:
     - title: "Article title 36"
       url: "https://example.com/2026/post-36"
       date: 2026-11-30
-      note: "Short personal note goes here."
     - title: "Article title that runs a little longer than usual 35"
       url: "https://example.com/2026/post-35"
       date: 2026-11-29
@@ -92,7 +83,6 @@ links:
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 33"
       url: "https://blog.example.com/2026/post-33"
       date: 2026-11-26
-      note: "Short personal note goes here."
     - title: "Article title 32"
       url: "https://docs.example.org/2026/post-32"
       date: 2026-11-25
@@ -102,7 +92,6 @@ links:
     - title: "Short title 30"
       url: "https://news.example.net/2026/post-30"
       date: 2026-11-23
-      note: "Short personal note goes here."
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 29"
       url: "https://news.example.net/2026/post-29"
       date: 2026-11-22
@@ -112,7 +101,6 @@ links:
     - title: "Article title that runs a little longer than usual 27"
       url: "https://example.com/2026/post-27"
       date: 2026-11-20
-      note: "Short personal note goes here."
     - title: "Short title 26"
       url: "https://blog.example.com/2026/post-26"
       date: 2026-11-19
@@ -122,7 +110,6 @@ links:
     - title: "Article title 24"
       url: "https://docs.example.org/2026/post-24"
       date: 2026-11-17
-      note: "Short personal note goes here."
     - title: "Article title that runs a little longer than usual 23"
       url: "https://docs.example.org/2026/post-23"
       date: 2026-11-16
@@ -132,7 +119,6 @@ links:
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 21"
       url: "https://news.example.net/2026/post-21"
       date: 2026-11-14
-      note: "Short personal note goes here."
     - title: "Article title 20"
       url: "https://example.com/2026/post-20"
       date: 2026-11-13
@@ -142,7 +128,6 @@ links:
     - title: "Short title 18"
       url: "https://blog.example.com/2026/post-18"
       date: 2026-11-11
-      note: "Short personal note goes here."
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 17"
       url: "https://blog.example.com/2026/post-17"
       date: 2026-11-10
@@ -152,7 +137,6 @@ links:
     - title: "Article title that runs a little longer than usual 15"
       url: "https://docs.example.org/2026/post-15"
       date: 2026-11-08
-      note: "Short personal note goes here."
     - title: "Short title 14"
       url: "https://news.example.net/2026/post-14"
       date: 2026-11-07
@@ -162,7 +146,6 @@ links:
     - title: "Article title 12"
       url: "https://example.com/2026/post-12"
       date: 2026-11-05
-      note: "Short personal note goes here."
     - title: "Article title that runs a little longer than usual 11"
       url: "https://example.com/2026/post-11"
       date: 2026-11-04
@@ -172,7 +155,6 @@ links:
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 9"
       url: "https://blog.example.com/2026/post-9"
       date: 2026-11-02
-      note: "Short personal note goes here."
     - title: "Article title 8"
       url: "https://docs.example.org/2026/post-8"
       date: 2026-11-01
@@ -182,7 +164,6 @@ links:
     - title: "Short title 6"
       url: "https://news.example.net/2026/post-6"
       date: 2026-10-30
-      note: "Short personal note goes here."
     - title: "A much longer placeholder article title that wraps onto two or three lines on a phone screen 5"
       url: "https://news.example.net/2026/post-5"
       date: 2026-10-29
@@ -192,7 +173,6 @@ links:
     - title: "Article title that runs a little longer than usual 3"
       url: "https://example.com/2026/post-3"
       date: 2026-10-27
-      note: "Short personal note goes here."
     - title: "Short title 2"
       url: "https://blog.example.com/2026/post-2"
       date: 2026-10-26

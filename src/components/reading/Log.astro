@@ -25,7 +25,7 @@ const coil =
     'M71.5 0V14C112 20 104 40 71.5 34C38 28 36 52 71.5 52C112 52 104 74 71.5 68C38 62 42 82 62 84Q71.5 85 71.5 96';
 const description = year
     ? `Articles and links Maxime Richard read or liked in ${year}, one a day.`
-    : 'One link a day: articles Maxime Richard read or liked, with the source and a short note. Also as an RSS feed.';
+    : 'One link a day: articles Maxime Richard read or liked, with the source. Also as an RSS feed.';
 ---
 
 <Page
@@ -77,7 +77,6 @@ const description = year
                     </a>
                 </h2>
                 <p class="source">{latest.source}</p>
-                {latest.note && <p class="latest__note">{latest.note}</p>}
                 <span class="latest__enter" aria-hidden="true">
                     ↵
                 </span>
@@ -110,7 +109,6 @@ const description = year
                                             </a>
                                         </h3>
                                         <p class="source">{link.source}</p>
-                                        {link.note && <p class="log__note">{link.note}</p>}
                                     </div>
                                 </li>
                             ))}
@@ -254,11 +252,6 @@ const description = year
         font-weight: 900;
         line-height: 1.15;
         letter-spacing: -0.025em;
-    }
-
-    .latest__note,
-    .log__note {
-        padding-top: 6px;
     }
 
     h2 a,
@@ -412,10 +405,6 @@ const description = year
         font-weight: 800;
         line-height: 1.4;
         text-wrap: pretty;
-    }
-
-    .log__note {
-        font-size: 0.95rem;
     }
 
     .esc {

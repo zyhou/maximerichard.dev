@@ -71,9 +71,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
             '',
             `Source: ${url('/reading/')}`,
             '',
-            ...readingYears
-                .flatMap((year) => year.links)
-                .map((link) => `- ${link.date}: [${link.title}](${link.url})${link.note ? `, ${link.note}` : ''}`),
+            ...readingYears.flatMap((year) => year.links).map((link) => `- ${link.date}: [${link.title}](${link.url})`),
         ].join('\n'),
         [
             '# Contact',

@@ -86,7 +86,6 @@ const reading = defineCollection({
                     title: z.string(),
                     url: z.url({ protocol: /^https?$/ }),
                     date: day,
-                    note: z.string().optional(),
                 }),
             )
             .default([]),
