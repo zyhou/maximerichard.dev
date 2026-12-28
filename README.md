@@ -12,6 +12,6 @@ pnpm format   # oxfmt
 
 - `src/pages`: home, running, contact, 404 and the dynamic route for MDX pages
 - `src/content/pages`: content (About, Info, Links, Uses) in MDX
-- `src/content/running/running.yaml`: races and shoes shown on `/running/`, checked at build time by `src/content.config.ts`
+- `src/content/{projects,running}/*.yaml`: data for the home page projects and `/running/`, checked at build time by `src/content.config.ts`
 - `src/components/CopyEmail.astro`: copy-email button (small script, no framework)
 - Netlify deploy: build, redirects and headers in `netlify.toml`

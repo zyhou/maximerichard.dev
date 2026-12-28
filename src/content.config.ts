@@ -2,16 +2,33 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const tint = z.enum(['plum', 'blueberry', 'mint', 'peach', 'mustard']);
+
 const pages = defineCollection({
     loader: glob({ pattern: '*.mdx', base: './src/content/pages' }),
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        tint: z.enum(['plum', 'blueberry', 'mint', 'peach', 'mustard']).default('plum'),
+        tint: tint.default('plum'),
         order: z.number(),
         nav: z.boolean().default(false),
         profile: z.boolean().default(false),
     }),
+});
+
+const projects = defineCollection({
+    loader: file('./src/content/projects/projects.yaml'),
+    schema: ({ image }) =>
+        z.object({
+            order: z.number(),
+            title: z.string(),
+            description: z.string(),
+            link: z.url(),
+            linkText: z.string(),
+            image: image(),
+            tint,
+            tilt: z.string().regex(/^-?\d+(\.\d+)?deg$/, 'Expected 1deg or -1.2deg'),
+        }),
 });
 
 const surface = z.enum(['road', 'trail']);
@@ -50,4 +67,4 @@ const running = defineCollection({
     }),
 });
 
-export const collections = { pages, running };
+export const collections = { pages, projects, running };

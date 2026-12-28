@@ -6,9 +6,11 @@ import Icons from '../components/Icons.astro';
 import Cat from '../components/esc/Cat.astro';
 import BandRunner from '../components/esc/BandRunner.astro';
 import NightEyes from '../components/esc/NightEyes.astro';
-import { projects } from '../projects';
+import { getOrderedProjects } from '../lib/projects';
 import { social } from '../site';
 import desk from '../assets/images/desk_me.jpg';
+
+const projects = await getOrderedProjects();
 
 const ticker = [
     'Staff Engineer',

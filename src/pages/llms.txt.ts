@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
-import { projects } from '../projects';
 import { site, social } from '../site';
 import { textHeaders } from '../lib/llms';
 import { getOrderedPages } from '../lib/pages';
+import { getOrderedProjects } from '../lib/projects';
 
 export const GET: APIRoute = async ({ site: origin }) => {
     const url = (path: string) => new URL(path, origin).href;
     const pages = await getOrderedPages();
+    const projects = await getOrderedProjects();
 
     const lines = [
         `# ${site.author}`,

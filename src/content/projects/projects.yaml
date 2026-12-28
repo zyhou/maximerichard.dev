@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../.astro/collections/projects.schema.json
+#
+# The projects on the home page, sorted by "order". The images are in this folder.
+# tint: plum, blueberry, mint, peach or mustard. tilt: angle of the card.
+
+apero-web-nancy:
+    order: 1
+    title: Apéro Web Nancy
+    description: 'I run this Meetup: once a month, around 30-50 developers get together to talk tech over a beer.'
+    link: https://aperowebnancy.netlify.app/
+    linkText: Visit the website
+    image: ./apero_web_logo.png
+    tint: plum
+    tilt: -1.2deg
+
+lorraine-tech-hub:
+    order: 2
+    title: Lorraine Tech Hub
+    description: I created and run a community Discord that brings together developers from Lorraine, a place to swap ideas and share.
+    link: https://discord.gg/Q8X8Bxq
+    linkText: Join the Discord
+    image: ./lorraine_tech_hub.png
+    tint: mint
+    tilt: 1deg
+
+gremlins-js:
+    order: 3
+    title: Gremlins.js
+    description: Monkey testing library that checks how robust web apps are by unleashing a horde of gremlins.
+    link: https://github.com/marmelab/gremlins.js
+    linkText: View on GitHub
+    image: ./gremlins.png
+    tint: peach
+    tilt: -0.8deg
