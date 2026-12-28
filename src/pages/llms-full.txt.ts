@@ -4,7 +4,6 @@ import { textHeaders, toPlainMarkdown } from '../lib/llms';
 import { getMusicYears } from '../lib/music';
 import { getOrderedPages } from '../lib/pages';
 import { getOrderedProjects } from '../lib/projects';
-import { getReadingYears } from '../lib/reading';
 import { getRunning } from '../lib/running';
 
 export const GET: APIRoute = async ({ site: origin }) => {
@@ -13,7 +12,6 @@ export const GET: APIRoute = async ({ site: origin }) => {
     const projects = await getOrderedProjects();
     const { races, shoes, start, personalBests } = await getRunning();
     const musicYears = await getMusicYears();
-    const readingYears = await getReadingYears();
 
     const sections = [
         [`# ${site.author}`, '', `> ${site.summary}`, '', site.description, '', `Site: ${url('/')}`].join('\n'),
@@ -71,7 +69,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
             '',
             `Source: ${url('/reading/')}`,
             '',
-            ...readingYears.flatMap((year) => year.links).map((link) => `- ${link.date}: [${link.title}](${link.url})`),
+            `The full list of links is in a separate file: ${url('/reading/llms.txt')}`,
         ].join('\n'),
         [
             '# Contact',

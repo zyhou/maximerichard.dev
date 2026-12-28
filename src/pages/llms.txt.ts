@@ -25,6 +25,7 @@ export const GET: APIRoute = async ({ site: origin }) => {
         `- [Running](${url('/running/')}): Road and trail race results, personal bests and running shoes.`,
         `- [Music](${url('/music/')}): Albums and playlists, year by year.`,
         `- [Reading](${url('/reading/')}): One link a day, what I read or liked. RSS: ${url('/reading/rss.xml')}`,
+        `- [All the reading links](${url('/reading/llms.txt')}): Every link since the start, by year.`,
         `- [Contact](${url('/contact/')}): Email address and social networks to get in touch.`,
         '',
         '## Communities and projects',
