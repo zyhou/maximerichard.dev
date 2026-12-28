@@ -14,7 +14,6 @@ url=$(osascript -e 'tell application "Google Chrome" to get URL of active tab of
     echo "No Chrome tab to read"
     exit 1
 }
-READING_FALLBACK_TITLE=$(osascript -e 'tell application "Google Chrome" to get title of active tab of front window')
-export READING_FALLBACK_TITLE
+title=$(osascript -e 'tell application "Google Chrome" to get title of active tab of front window')
 
-exec node "$(dirname "$0")/../add-link.ts" "$url" "${1:-}"
+exec node "$(dirname "$0")/../add-link.ts" "$url" "${1:-}" "$title"
