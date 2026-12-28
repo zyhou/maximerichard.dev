@@ -1,4 +1,4 @@
-// pnpm add-link <url> ["note"]            publish a link, then wait until it is online
+// pnpm add-link <url> ["note"]            publish a link: commit and push
 // pnpm add-link --local <url> ["note"]    only write the file, without git
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,13 +21,6 @@ const decode = (text: string) =>
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
         .replace(/&amp;/g, '&');
-
-function notify(message: string) {
-    console.log(message);
-    if (process.platform !== 'darwin') return;
-    const script = 'on run argv\ndisplay notification (item 1 of argv) with title "Reading"\nend run';
-    execFileSync('osascript', ['-e', script, message]);
-}
 
 async function fetchTitle(url: string) {
     const html = await fetch(url)
@@ -76,19 +69,10 @@ async function main() {
     git(folder, 'add', 'src/content/reading');
     git(folder, 'commit', '-m', 'chore(reading): add a link');
     git(folder, 'push');
-    console.log(`Pushed "${title}", waiting for the deployment...`);
-
-    for (let attempt = 0; attempt < 60; attempt++) {
-        await new Promise((resolve) => setTimeout(resolve, 10_000));
-        const feed = await fetch('https://maximerichard.dev/reading/rss.xml')
-            .then((response) => response.text())
-            .catch(() => '');
-        if (decode(feed).includes(url.href)) return notify(`Online: ${title}`);
-    }
-    notify(`Still not online, check Netlify: ${title}`);
+    console.log(`Pushed "${title}"`);
 }
 
 main().catch((error: Error) => {
-    notify(`Link not added: ${error.message}`);
+    console.log(`Link not added: ${error.message}`);
     process.exitCode = 1;
 });
